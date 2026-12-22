@@ -86,62 +86,72 @@ are sure are used. A run that no rule decides is `Unknown`: the rules do
 not try to be right for every title. The tests in `test_runinfo.py` hold
 titles of real runs with the right answer.
 
-1. 0 events: `Junk` (note `0 events`).
-2. "junk" is the last word of the title ("-> JUNK", "--> Junk", "]Junk"):
-   `Junk` (note `title: junk`). But if the run has 500000 events or more,
-   or is 5 minutes or longer, it is `Unknown`: it may hold good data. (A
-   run without stop time is judged by its events only.) The
-   two numbers are `LONG_JUNK_EVENTS` and `LONG_JUNK_SECONDS` in
-   `module/runinfo.py`.
-3. "junk" is in the title but is not the last word ("-> JUNK?"), or the
-   title has "->" ("-> DAQ check", "->laser tuning"): `Unknown`. What is
-   added after "->" may change what the run is.
-4. The body of the title names the production trigger ("Production
-   trigger", "production only trigger", "Production trig"): `Unknown`.
-5. The body has no word of the first table below, or the words of two or
-   more data types ("Production_CFT check"): `Unknown`.
-6. The word is "production" or "pedestal", but the body does not have
-   "Lambda production" or "Pedestal run", the two words one after the
-   other ("CH2 production run", "Lamdba production", "Pedestal(?) run"):
-   `Unknown`.
-7. The body has the words of exactly one data type, but the title and the
-   trigger parameter tell different things (second table below):
-   `Unknown`.
-8. Otherwise: the data type of the words in the body.
+Small and capital letters are the same everywhere. A word with a spelling
+mistake ("Pedetal", "Lamdba") is not found.
 
-The body is the title up to the start of the trigger description, without
-the words "expander scan". The trigger description starts at "[Trig",
-"(trig", "Trig:", "Trig.", "trig =" or the same with "Trigger"; before
-":", "=" and "." the misspellings "Tring", "Tirg" and "Tig" are read too.
-"Trigger check" and "max trig rate" are not a trigger description.
-"expander scan" tells a condition of a production run and not what the
-run is for.
+### Junk
 
-| word in the body | data type |
-|---|---|
-| production | `Production` |
-| pedestal | `Pedestal` |
-| cosmic | `Cosmic` |
-| brems | `Brems` |
-| calib... | `Calibration` |
-| a word that starts with check, study, test, scan | `Test` |
+Junk is looked at first. A run is `Junk` if one of these is true, whatever
+else its title says.
 
-Small and capital letters are the same. A word with a spelling mistake
-("Pedetal") is not found.
+- It has 0 events (note `0 events`).
+- "junk" is the last word of its title ("-> JUNK", "--> Junk", "]Junk")
+  and the run is short (note `title: junk`).
 
-| the title says | `Unknown` when |
-|---|---|
-| pedestal | the trigger parameter is not a clock file |
-| production | the trigger parameter is not a production file |
-| production | the title says the magnet is off |
-| cosmic | the trigger parameter is a clock file or a production file |
+A run with "junk" as the last word of its title is `Unknown` if it has
+500000 events or more, or is 5 minutes or longer: it may hold good data.
+A run without stop time is judged by its events only. The two numbers are
+`LONG_JUNK_EVENTS` and `LONG_JUNK_SECONDS` in `module/runinfo.py`.
 
-A clock file has a name that starts with "CLK" or "Clock"
-(`param/CLK_1kHz.txt`). A production file has "production" in its name or
-a name that starts with "HYPS_main" (`param/LambdaProduction_wCLK.txt`).
-If production data are taken with a trigger file of another name, add the
-name to `trigger_class` in `module/runinfo.py`. A run without trigger
-parameter (old runs) is not checked against it.
+### The other data types
+
+A run that is not junk gets its data type from the body of its title. The
+body must have what the table asks for, and no word of another data type.
+
+| data type | the body has | and |
+|---|---|---|
+| `Production` | "Lambda production", the two words one after the other | the trigger parameter is a production file; the title does not say the magnet is off |
+| `Pedestal` | "Pedestal run", the two words one after the other | the trigger parameter is a clock file |
+| `Cosmic` | "cosmic" | the trigger parameter is not a clock file and not a production file |
+| `Brems` | "brems" | |
+| `Calibration` | a word with "calib" | |
+| `Test` | a word that starts with "check", "study", "test" or "scan" | |
+
+A run without trigger parameter (old runs) is not checked against it.
+
+### Unknown
+
+A run that is not decided above is `Unknown`. The `note` column and
+`unknown_runs.toml` tell which of these was found:
+
+- "junk" as the last word of the title of a long run (see Junk)
+- "junk" in the title, but not as the last word ("-> JUNK?")
+- "->" in the title ("-> DAQ check", "->laser tuning"); what is added
+  after "->" may change what the run is
+- the name of the production trigger in the body ("Production trigger",
+  "production only trigger", "Production trig")
+- no word of the table in the body
+- words of two or more data types in the body ("Production_CFT check")
+- "production" or "pedestal" in the body, but not "Lambda production" or
+  "Pedestal run" ("CH2 production run", "Pedestal(?) run")
+- the word and the trigger parameter, or the magnet, tell different things
+  (the column "and" of the table)
+
+### Words used above
+
+- The body is the title up to the start of the trigger description,
+  without the words "expander scan". "expander scan" tells a condition of
+  a production run and not what the run is for.
+- The trigger description starts at "[Trig", "(trig", "Trig:", "Trig.",
+  "trig =" or the same with "Trigger"; before ":", "=" and "." the
+  misspellings "Tring", "Tirg" and "Tig" are read too. "Trigger check" and
+  "max trig rate" are not a trigger description.
+- A clock file has a name that starts with "CLK" or "Clock"
+  (`param/CLK_1kHz.txt`).
+- A production file has "production" in its name or a name that starts
+  with "HYPS_main" (`param/LambdaProduction_wCLK.txt`). If production data
+  are taken with a trigger file of another name, add the name to
+  `trigger_class` in `module/runinfo.py`.
 
 ## Runs with data type Unknown
 
@@ -163,18 +173,20 @@ Look at each run, write its data type to `config/override.toml`, and run
 `generate_runinfo.py` again. The file is written again each time; a run
 with an override is no longer in it. Do not edit the file.
 
-| reason | meaning |
+The reasons are:
+
+| reason | see above |
 |---|---|
-| `title says junk, but the run is long` | rule 2 |
-| `title has "junk", but not as the last word` | rule 3 |
-| `title has "->"` | rule 3 |
-| `title names the production trigger, which does not tell the data type` | rule 4 |
-| `title has no word that tells the data type` | rule 5 |
-| `title has words of more than one data type: ...` | rule 5 |
-| `title says production, but not "Lambda production"` | rule 6 |
-| `title says pedestal, but not "Pedestal run"` | rule 6 |
-| `title says ..., trigger is ...` | rule 7 |
-| `title says production with magnet off` | rule 7 |
+| `title says junk, but the run is long` | Junk |
+| `title has "junk", but not as the last word` | Unknown |
+| `title has "->"` | Unknown |
+| `title names the production trigger, which does not tell the data type` | Unknown |
+| `title has no word that tells the data type` | Unknown |
+| `title has words of more than one data type: ...` | Unknown |
+| `title says production, but not "Lambda production"` | the table |
+| `title says pedestal, but not "Pedestal run"` | the table |
+| `title says ..., trigger is ...` | the column "and" of the table |
+| `title says production with magnet off` | the column "and" of the table |
 
 ## How laser and magnet are guessed
 
