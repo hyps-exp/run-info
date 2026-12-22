@@ -1,0 +1,270 @@
+# Run info
+
+`generate_runinfo.py` makes `runinfo.csv`, a table with one line for each
+DAQ run taken with the recorder, from the DAQ run summary and four files
+written by hand.
+
+| file | written by | content |
+|---|---|---|
+| `runsummary.csv` | DAQ database | run summary of all runs; do not edit |
+| `filling.toml` | hand | periods of the accelerator filling mode |
+| `polarization.toml` | hand | periods of the laser polarization |
+| `override.toml` | hand | corrections of single runs |
+| `changes.toml` | hand | record of hardware changes |
+| `runinfo.csv` | `generate_runinfo.py` | the run info; do not edit |
+| `unknown_runs.toml` | `generate_runinfo.py` | the runs whose data type is `Unknown`, with the reason; do not edit |
+
+## Scripts
+
+| script | what it does |
+|---|---|
+| `generate_runinfo.py` | checks the inputs and writes `runinfo.csv` and `unknown_runs.toml` |
+| `check_inputs.py` | checks the inputs and writes nothing |
+| `list_runs.py` | prints runs chosen from `runinfo.csv` |
+| `test_runinfo.py` | tests of the rules: `python3 -m unittest -v test_runinfo` |
+
+What they share is in `module/runinfo.py`. Python 3.11 or later is needed.
+No package has to be installed.
+
+```
+./check_inputs.py            # after editing a TOML file
+./generate_runinfo.py        # then make runinfo.csv
+./list_runs.py -t Pedestal --laser off
+./list_runs.py -t Production -f A -p vertical -r 7000 7999
+./list_runs.py -t Junk --numbers
+```
+
+`check_inputs.py` and `generate_runinfo.py` print the number of runs of
+each data type. An error (a wrong input file) is printed with the file and
+the number of the entry, nothing is written, and the exit code is 1. A
+warning tells runs to look at and does not stop anything.
+
+`list_runs.py` reads `runinfo.csv` as it is. Make it again with
+`generate_runinfo.py` after changing an input file.
+
+To try with a part of the runs, give the first and the last run with `-r`.
+The input files are still checked for all runs; only what is printed and
+written is limited. `generate_runinfo.py` then writes
+`runinfo_<first>-<last>.csv` and `unknown_runs_<first>-<last>.toml`, so
+`runinfo.csv` and `unknown_runs.toml` are not replaced.
+
+## Which runs are in the run info
+
+A run is in `runinfo.csv` if its `Events` in the run summary is not empty,
+which means the recorder was on. The run summary takes `Events` from the
+log of the recorder. `include` in `override.toml` changes this for a run.
+
+Junk runs stay in the table with `data_type = Junk`.
+
+## Columns of runinfo.csv
+
+| column | content |
+|---|---|
+| `run` | run number |
+| `start`, `stop` | time, such as `2026-12-09T05:39:38` (`stop` can be empty) |
+| `duration_s` | length of the run in seconds (empty if no `stop`) |
+| `events` | number of events |
+| `trigger_param` | trigger parameter file, as in the run summary |
+| `title` | `Comment` of the run summary |
+| `data_type` | `Production`, `Cosmic`, `Pedestal`, `Calibration`, `Brems`, `Test`, `Junk` or `Unknown` |
+| `filling` | filling mode; empty outside the periods of `filling.toml` |
+| `polarization` | `vertical` or `horizontal`; empty outside the periods of `polarization.toml` |
+| `laser`, `magnet` | `on` or `off` if the title tells it; empty if it does not |
+| `data_type_source` | `auto` (guessed) or `override` |
+| `note` | the reason of a guess (`0 events`, `title: junk`, why a run is `Unknown`), then the `note` of `override.toml` |
+
+An empty `laser` or `magnet` means "not written in the title". It does not
+mean on, and it does not mean off.
+
+## How the data type is guessed
+
+The rules are in `guess_data_type` in `module/runinfo.py`. Only rules that
+are sure are used. A run that no rule decides is `Unknown`: the rules do
+not try to be right for every title. The tests in `test_runinfo.py` hold
+titles of real runs with the right answer.
+
+1. 0 events: `Junk` (note `0 events`).
+2. "junk" is the last word of the title ("-> JUNK", "--> Junk", "]Junk"):
+   `Junk` (note `title: junk`).
+3. "junk" is in the title but is not the last word ("-> JUNK?"):
+   `Unknown`.
+4. The body of the title names the production trigger ("Production
+   trigger", "production only trigger", "Production trig"): `Unknown`.
+5. The body has no word of the first table below, or the words of two or
+   more data types ("Production_CFT check"): `Unknown`.
+6. The body has the words of exactly one data type, but the title and the
+   trigger parameter tell different things (second table below):
+   `Unknown`.
+7. Otherwise: the data type of the words in the body.
+
+The body is the title up to the start of the trigger description, without
+the words "expander scan". The trigger description starts at "[Trig",
+"(trig", "Trig:", "Trig.", "trig =" or the same with "Trigger"; before
+":", "=" and "." the misspellings "Tring", "Tirg" and "Tig" are read too.
+"Trigger check" and "max trig rate" are not a trigger description.
+"expander scan" tells a condition of a production run and not what the
+run is for.
+
+| word in the body | data type |
+|---|---|
+| production | `Production` |
+| pedestal | `Pedestal` |
+| cosmic | `Cosmic` |
+| brems | `Brems` |
+| calib... | `Calibration` |
+| a word that starts with check, study, test, scan | `Test` |
+
+Small and capital letters are the same. A word with a spelling mistake
+("Pedetal") is not found.
+
+| the title says | `Unknown` when |
+|---|---|
+| pedestal | the trigger parameter is not a clock file |
+| production | the trigger parameter is not a production file |
+| production | the title says the magnet is off |
+| cosmic | the trigger parameter is a clock file or a production file |
+
+A clock file has a name that starts with "CLK" or "Clock"
+(`param/CLK_1kHz.txt`). A production file has "production" in its name or
+a name that starts with "HYPS_main" (`param/LambdaProduction_wCLK.txt`).
+If production data are taken with a trigger file of another name, add the
+name to `trigger_class` in `module/runinfo.py`. A run without trigger
+parameter (old runs) is not checked against it.
+
+## Runs with data type Unknown
+
+`generate_runinfo.py` prints one warning with the number of such runs and
+writes them to `unknown_runs.toml`:
+
+```toml
+[[unknown]]
+run = 2185
+reason = "title says production, trigger is not production"
+title = "(Under laser tuning) Lambda production, Pol=Vertical, C-mode"
+trigger_param = "param/TOFOR.txt"
+events = 1653
+```
+
+`events` is left out for a run taken without the recorder.
+
+Look at each run, write its data type to `override.toml`, and run
+`generate_runinfo.py` again. The file is written again each time; a run
+with an override is no longer in it. Do not edit the file.
+
+| reason | meaning |
+|---|---|
+| `title has "junk", but not as the last word` | rule 3 |
+| `title names the production trigger, which does not tell the data type` | rule 4 |
+| `title has no word that tells the data type` | rule 5 |
+| `title has words of more than one data type: ...` | rule 5 |
+| `title says ..., trigger is ...` | rule 6 |
+| `title says production with magnet off` | rule 6 |
+
+## How laser and magnet are guessed
+
+| column | `off` when the title has | `on` when the title has |
+|---|---|---|
+| `laser` | "w/o laser", "without laser", "laser off", "no laser" | "w/ laser", "with laser", "laser on" |
+| `magnet` | "w/o magnet", "w/o B field", "without magnetic field", "magnet off", "mag off" | "w/ magnet", "w/ B field", "w magnet", "magnet on" |
+
+If the title has both or none, the column is empty. Some titles tell it in
+words that are not in this table ("w/ Magnet and Laser"); their column
+stays empty. "MBS" is not the magnet.
+
+## Files written by hand
+
+Their format is defined in one place, `FORMATS` in `module/runinfo.py`,
+and checked by `read_entries`. A key that is not listed below is an error.
+
+### filling.toml and polarization.toml
+
+One line is one period.
+
+```toml
+filling = [
+  { runs = [7677, 7934], mode = "H" },
+  { runs = [7937, 8061], mode = "A" },
+  { runs = [8062, -1],   mode = "F" },
+]
+```
+
+```toml
+polarization = [
+  { runs = [4027, 4132], polarization = "horizontal" },
+  { runs = [4133, -1],   polarization = "vertical" },
+]
+```
+
+- `runs = [A, B]`: the value is used for runs A to B, both included. Runs
+  taken without the recorder can be written.
+- `B = -1` means "up to the latest run". Only the last period can have it.
+- `mode` is one of `A`, `B`, `C`, `D`, `F`, `H`. A new mode has to be
+  added to `FILLING_MODES` in `module/runinfo.py`.
+- `polarization` is `vertical` or `horizontal`.
+- Two periods must not overlap. A gap between periods is allowed: the runs
+  in it have an empty value.
+
+### override.toml
+
+One line corrects one run or a range of runs. A correction wins over the
+guesses and over the periods.
+
+```toml
+override = [
+  { runs = [7123],       data_type = "Junk", note = "magnet trip" },
+  { runs = [7775],       data_type = "Production", note = "title says junk, data are good" },
+  { runs = [7410, 7415], data_type = "Calibration" },
+  { runs = [7500],       laser = "off", magnet = "on" },
+  { runs = [7501],       include = false, note = "file is lost" },
+]
+```
+
+| key | needed | meaning |
+|---|---|---|
+| `runs = [A]` or `[A, B]` | always | one run, or runs A to B, both included |
+| `data_type` | no | data type of the runs |
+| `filling` | no | filling mode of the runs |
+| `polarization` | no | polarization of the runs |
+| `laser`, `magnet` | no | `"on"` or `"off"` |
+| `include` | no | `false`: leave the runs out; `true`: put in runs taken without the recorder |
+| `note` | no | why; written to the `note` column |
+
+- A line must set at least one key other than `runs` and `note`.
+- Two lines can name the same run if they do not set the same key to
+  different values.
+- A correction of a run taken without the recorder has no effect unless
+  `include = true` is set for the run.
+- The `note` column of a run is the reason of the guess followed by the
+  `note` written here. If `data_type` is set for the run, the reason of
+  the guess is dropped.
+
+### changes.toml
+
+One line is one hardware change. The scripts only check this file; the
+changes are not written to `runinfo.csv`.
+
+```toml
+change = [
+  { run = 7395, detector = "SDC", what = "HV 1800 -> 1750 V" },
+]
+```
+
+- `run`: the first run taken after the change. It can be a run taken
+  without the recorder.
+- `detector`: a name in capital letters. Use the file names of
+  `analysis-tools/calib-run-map` (`TOF`, `SDC`, ...) for the detectors.
+- `what`: what was changed.
+
+## Warnings
+
+- the number of runs with data type `Unknown` (the runs are in
+  `unknown_runs.toml`)
+- runs with a remark after "->" in the title (the arrow at the start, or
+  after a space, "]" or ")"), such as "-> DAQ check", whose type was
+  guessed and is not `Junk` or `Unknown` (the remark is not used; an
+  override of `data_type` ends the warning)
+- production runs with magnet off
+- production runs outside the periods of `filling.toml` or
+  `polarization.toml`
+- production runs whose title tells another mode ("A-mode") or another
+  polarization than the two files

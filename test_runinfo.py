@@ -1,0 +1,391 @@
+#!/usr/bin/env python3
+"""Tests of module/runinfo.py.
+
+Run them after changing the rules:
+    python3 -m unittest -v test_runinfo
+
+GUESS holds titles of real runs with the answer that is known to be right.
+Add a line when a title is found that the rules get wrong, then change
+the rules until all lines pass.
+"""
+
+import tempfile
+import tomllib
+import unittest
+from pathlib import Path
+
+from module.runinfo import (InputError, Run, find_warnings,
+                            guess_from_title, load_all, read_entries,
+                            unknown_runs, write_unknown_runs)
+
+P = 'param/LambdaProduction_wCLK.txt'
+CLK = 'param/CLK_1kHz.txt'
+
+# (title, trigger parameter, events, data type, laser, magnet)
+GUESS = [
+    # usual titles
+    ('Lambda production, F-mode, pol: vertical [Trig: LambdaProduction_wCLK]',
+     P, 8002131, 'Production', '', ''),
+    ('Pedestal run [Trig: CLK]', CLK, 371071, 'Pedestal', '', ''),
+    ('Cosmic run [Trig: BGO]', 'param/2025Oct/BGOOR.txt', 3205874,
+     'Cosmic', '', ''),
+    ('brems run [Trig: T0xTOF]', 'param/T0xTOF.txt', 100, 'Brems', '', ''),
+    ('Run for calibration [Trig: T0xeVetoxTOF/10]',
+     'param/T0xeVetoxTOF.txt', 100, 'Calibration', '', ''),
+    ('DAQ study for vme03 [Trig: CLK 1kHz]', CLK, 100, 'Test', '', ''),
+    ('pedestal run', '', 111308, 'Pedestal', '', ''),
+    # the expander scan is a condition of a production run
+    ('Lambda production, C-mode, vertical in expander scan '
+     '[Trig: LambdaProduction_wCLK]', P, 100, 'Production', '', ''),
+    ('Lambda production, H-mode, pol: vertical Under Expander Scan '
+     '[Trig: LambdaProduction_wCLK]', P, 100, 'Production', '', ''),
+    ('(During Expander Scan) Lambda Production [Trig: Production]',
+     'param/LambdaProduction.txt', 100, 'Production', '', ''),
+    # remarks in front do not change the type
+    ('(under laser tuning) (TOF Vth: 75mV) Lambda production, A-mode '
+     '[Trig: Production]', 'param/LambdaProduction.txt', 100,
+     'Production', '', ''),
+    ('[under laser tuning]Lambda production, C-mode, Pol=Vertical '
+     '[Trig: Production]', 'param/LambdaProduction.txt', 100,
+     'Production', '', ''),
+    # words of two data types: a person has to decide
+    ('rate check w/production x (Beam x TOF)/1000', '', 1006084,
+     'Unknown', '', ''),
+    ('Production_CFT check', P, 100, 'Unknown', '', ''),
+    ('Lambda production, H-mode, pol: vertical, RF TDC check '
+     '[Trig: LambdaProduction_wCLK]', P, 100, 'Unknown', '', ''),
+    ('BGO gain check, cosmic ray', '', 100, 'Unknown', '', ''),
+    # what follows the start of the trigger description is not used
+    ('TOF Vth study [Trig: Production only] Vth=75 mV',
+     'param/Production_only.txt', 100, 'Test', '', ''),
+    # "Trigger check" and "trig rate" are not a trigger description
+    ('Trigger check', '', 100, 'Test', '', ''),
+    ('Trigger rate study w/ laser', '', 100, 'Test', 'on', ''),
+    ('laser tuning for max trig rate, Lambda production',
+     'param/LambdaProduction.txt', 100, 'Production', '', ''),
+    # only the trigger is written: nothing tells what the run is for
+    ('[Trig: Production + T0x/eVetoxTOF]', 'param/LambdaProduction.txt',
+     100, 'Unknown', '', ''),
+    ('Magnet off run [Tring : Production only]',
+     'param/HYPS_production_only_woL2_20250413.txt', 100,
+     'Unknown', '', 'off'),
+    ('Magnet on run [Tring : Production only]',
+     'param/HYPS_production_only_woL2_20250413.txt', 100,
+     'Unknown', '', 'on'),
+    ('Production trigger w/ Level2', 'param/HYPS_main_20250410.txt', 100,
+     'Unknown', '', ''),
+    ('Magnet on production only trigger',
+     'param/HYPS_production_only_woL2_20250413.txt', 100,
+     'Unknown', '', 'on'),
+    ('Magnet off production only trigger',
+     'param/HYPS_production_only_woL2_20250413.txt', 5005678,
+     'Unknown', '', 'off'),
+    ('Brems run w/ production trigger', 'param/T0xTOF.txt', 100,
+     'Unknown', '', ''),
+    ('check w/ Production trig', '', 100, 'Unknown', '', ''),
+    ('Lambda production, C-mode, Pol=Horizontal [Tirg: Production_CFT]',
+     'param/Production_CFT.txt', 100, 'Production', '', ''),
+    # junk
+    ('Lambda production, H-mode, pol: vertical [Trig: LambdaProduction_wCLK]'
+     ' --> Junk', P, 8002232, 'Junk', '', ''),
+    ('Pedestal run [Trig: CLK] ->junk', CLK, 100, 'Junk', '', ''),
+    ('Cosmic run [Trig: BGO]Junk', 'param/BGOOR.txt', 100, 'Junk', '', ''),
+    ('JUNK', '', 100, 'Junk', '', ''),
+    # "junk" that is not the last word: a person has to decide
+    ('trigger check ->JUNK?', '', 100, 'Unknown', '', ''),
+    ('junk removed, Lambda production', P, 100, 'Unknown', '', ''),
+    ('Lambda production [Trig: Production]', 'param/LambdaProduction.txt',
+     0, 'Junk', '', ''),
+    # the title and the trigger parameter tell different things
+    ('pedestal run [Trig: CLK 1kHz]', P, 100, 'Unknown', '', ''),
+    ('Production run w/ Laser [Trig: CLK 1kHz]', 'param/2025July/Clock.txt',
+     251360, 'Unknown', 'on', ''),
+    ('cosmic run [Trig: CFT]', P, 100, 'Unknown', '', ''),
+    ('(Under laser tuning) Lambda production, Pol=Vertical, C-mode',
+     'param/TOFOR.txt', 100, 'Unknown', '', ''),
+    ('CH2 production run (trig = production + BeamxTOF/2000 + 10Hz clock)',
+     'param/HYPS_main.txt', 100, 'Production', '', ''),
+    # no word tells what the run is for
+    ('In expander scan, A-mode, Pol=Vertical [Trig: Production]',
+     'param/LambdaProduction.txt', 4500000, 'Unknown', '', ''),
+    ('Empty run during expander scan [Trig: Lambda production], B-mode',
+     'param/LambdaProduction.txt', 100, 'Unknown', '', ''),
+    # words that only look like the keywords
+    ('HV protection test', '', 100, 'Test', '', ''),
+    ('latest firmware, cosmic run', '', 100, 'Cosmic', '', ''),
+    ('tight gate, Lambda production', '', 100, 'Production', '', ''),
+    # laser and magnet
+    ('Pedestal run w/o Laser, w/o MBS [Trig: CLK 1kHz]', CLK, 217837,
+     'Pedestal', 'off', ''),
+    ('pedestal run (w/olaser, w/mag)', '', 100, 'Pedestal', 'off', 'on'),
+    ('Pedestal run w magnet, w/o laser [Trig: CLK 1kHz]', CLK, 100,
+     'Pedestal', 'off', 'on'),
+    ('CATCH cosmic run w/o Magnet [Trig: CFTOR]', 'param/CFTOR.txt', 100,
+     'Cosmic', '', 'off'),
+    ('calibration run for DCs w/ laser, w/o magnet [Trig: BeamxTOF]',
+     'param/BeamxTOF.txt', 100, 'Calibration', 'on', 'off'),
+    ('brems run w/o B field [Trig:T0xTOF] calibration', 'param/T0xTOF.txt',
+     100, 'Brems', '', 'off'),
+]
+
+SUMMARY_HEAD = 'Run Number,Start Time,Stop Time,Comment,Events,Trigger Param'
+
+
+class GuessTest(unittest.TestCase):
+    def test_guess(self):
+        for title, param, events, data_type, laser, magnet in GUESS:
+            run = Run(1, '2026-01-01T00:00:00', '', events, param, title)
+            guess_from_title(run)
+            with self.subTest(title=title):
+                self.assertEqual((run.data_type, run.laser, run.magnet),
+                                 (data_type, laser, magnet))
+
+    def test_reason(self):
+        cases = [
+            ('Lambda production', P, 0, '0 events'),
+            ('x -> JUNK', '', 5, 'title: junk'),
+            ('x -> JUNK?', '', 5,
+             'title has "junk", but not as the last word'),
+            ('T0xTOF', '', 5, 'title has no word that tells the data type'),
+            ('Production_CFT check', P, 5,
+             'title has words of more than one data type: Production, Test'),
+            ('pedestal run', P, 5,
+             'title says pedestal, trigger is not clock'),
+            ('Lambda production', CLK, 5,
+             'title says production, trigger is not production'),
+            ('cosmic run', CLK, 5, 'title says cosmic, trigger is clock'),
+            ('Lambda production w/o magnet', P, 5,
+             'title says production with magnet off'),
+            ('Production trigger w/ Level2', P, 5,
+             'title names the production trigger, which does not tell the '
+             'data type'),
+            ('Lambda production', P, 5, ''),
+        ]
+        for title, param, events, note in cases:
+            run = Run(1, '2026-01-01T00:00:00', '', events, param, title)
+            guess_from_title(run)
+            with self.subTest(title=title):
+                self.assertEqual(run.note, note)
+
+
+class FileTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
+        rows = [SUMMARY_HEAD]
+        for n in range(1, 21):
+            rows.append(f'{n},2026-01/01-00:{n:02}:00,2026-01/01-00:{n:02}:30,'
+                        f'Lambda production A-mode vertical,{1000 * n},'
+                        'param/LambdaProduction.txt')
+        rows.append('21,2026-01/01-01:00:00,,no recorder,,')
+        (self.dir / 'runsummary.csv').write_text('\n'.join(rows) + '\n')
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write(self, name, text):
+        (self.dir / name).write_text(text)
+
+    def test_right_files(self):
+        self.write('filling.toml', 'filling = [\n'
+                   ' { runs = [1, 10], mode = "A" },\n'
+                   ' { runs = [11, -1], mode = "H" },\n]\n')
+        self.write('polarization.toml', 'polarization = ['
+                   '{ runs = [1, 20], polarization = "vertical" }]\n')
+        self.write('override.toml', 'override = [\n'
+                   ' { runs = [3, 4], data_type = "Junk", note = "trip" },\n'
+                   ' { runs = [5], laser = "off", magnet = "on" },\n'
+                   ' { runs = [6], include = false },\n'
+                   ' { runs = [21], include = true },\n'
+                   ' { runs = [7], filling = "C" },\n]\n')
+        self.write('changes.toml', 'change = ['
+                   '{ run = 21, detector = "TOF", what = "HV" }]\n')
+        runs, n_changes = load_all(self.dir)
+        self.assertEqual(n_changes, 1)
+        self.assertEqual(runs[1].filling, 'A')
+        self.assertEqual(runs[11].filling, 'H')
+        self.assertEqual(runs[21].filling, 'H')
+        self.assertEqual(runs[7].filling, 'C')
+        self.assertEqual(runs[2].polarization, 'vertical')
+        self.assertEqual(runs[21].polarization, '')
+        self.assertEqual((runs[3].data_type, runs[3].data_type_source,
+                          runs[3].note), ('Junk', 'override', 'trip'))
+        self.assertEqual((runs[2].data_type, runs[2].data_type_source),
+                         ('Production', 'auto'))
+        self.assertEqual((runs[5].laser, runs[5].magnet), ('off', 'on'))
+        self.assertFalse(runs[6].included)
+        self.assertTrue(runs[21].included)
+        self.assertEqual(runs[1].duration, 30)
+        self.assertIsNone(runs[21].duration)
+
+    def test_wrong_files(self):
+        wrong = [
+            ('filling.toml', 'filling = [{ runs = [1, 5], mode = "a" }]'),
+            ('filling.toml', 'filling = [{ runs = [1, 5], mode = " A" }]'),
+            ('filling.toml', 'filling = [{ runs = [5, 1], mode = "A" }]'),
+            ('filling.toml', 'filling = [{ runs = [1], mode = "A" }]'),
+            ('filling.toml', 'filling = [{ runs = [1, 99], mode = "A" }]'),
+            ('filling.toml', 'filling = [{ runs = [1, 5], mod = "A" }]'),
+            ('filling.toml', 'filling = [{ runs = [1, 5] }]'),
+            ('filling.toml', 'fillings = [{ runs = [1, 5], mode = "A" }]'),
+            ('filling.toml', 'filling = [{ runs = [1, 5], mode = "A" },'
+                             ' { runs = [5, 9], mode = "H" }]'),
+            ('filling.toml', 'filling = [{ runs = [1, -1], mode = "A" },'
+                             ' { runs = [5, 9], mode = "H" }]'),
+            ('filling.toml', 'filling = [{ runs = [1, 5] mode = "A" }]'),
+            ('polarization.toml',
+             'polarization = [{ runs = [1, 5], polarization = "V" }]'),
+            ('override.toml', 'override = [{ runs = [1], laser = "ON" }]'),
+            ('override.toml', 'override = [{ runs = [1], filling = "" }]'),
+            ('override.toml', 'override = [{ runs = [1], note = "only" }]'),
+            ('override.toml', 'override = [{ runs = [1], include = "no" }]'),
+            ('override.toml', 'override = [{ runs = [1, 2, 3], laser = "on" }]'),
+            ('override.toml', 'override = [{ runs = [0], laser = "on" }]'),
+            ('override.toml', 'override = [{ runs = [99], laser = "on" }]'),
+            ('override.toml', 'override = [{ runs = [1], data_type = "junk" }]'),
+            ('override.toml', 'override = [{ runs = [1, 3], laser = "on" },'
+                              ' { runs = [2], laser = "off" }]'),
+            ('changes.toml',
+             'change = [{ run = 1, detector = "Tof", what = "x" }]'),
+            ('changes.toml',
+             'change = [{ run = 99, detector = "TOF", what = "x" }]'),
+            ('changes.toml',
+             'change = [{ run = 1, detector = "TOF", what = " " }]'),
+        ]
+        for name, text in wrong:
+            self.write(name, text + '\n')
+            with self.subTest(text=text):
+                with self.assertRaises(InputError):
+                    load_all(self.dir)
+            (self.dir / name).unlink()
+
+    def test_notes(self):
+        # run 3: guessed Unknown, with a reason
+        text = (self.dir / 'runsummary.csv').read_text().replace(
+            '3,2026-01/01-00:03:00,2026-01/01-00:03:30,'
+            'Lambda production A-mode vertical',
+            '3,2026-01/01-00:03:00,2026-01/01-00:03:30,T0xTOF')
+        self.write('runsummary.csv', text)
+        reason = 'title has no word that tells the data type'
+        cases = [
+            # the reason stays, the note written by hand follows
+            ('{ runs = [3], laser = "on", note = "a" }', f'{reason}; a'),
+            ('{ runs = [3], laser = "on" }', reason),
+            # data_type drops the reason, in any order of the lines
+            ('{ runs = [3], data_type = "Brems" }', ''),
+            ('{ runs = [3], data_type = "Brems", note = "b" },'
+             '{ runs = [3], data_type = "Brems", laser = "on" }', 'b'),
+            ('{ runs = [3], laser = "on", note = "b" },'
+             '{ runs = [3], data_type = "Brems" }', 'b'),
+            ('{ runs = [2, 4], data_type = "Junk", note = "trip" },'
+             '{ runs = [3], data_type = "Junk", laser = "on" }', 'trip'),
+            (f'{{ runs = [3], laser = "on", note = "{reason}" }}', reason),
+        ]
+        for entries, note in cases:
+            self.write('override.toml', f'override = [{entries}]\n')
+            with self.subTest(entries=entries):
+                self.assertEqual(load_all(self.dir)[0][3].note, note)
+
+    def test_wrong_summary(self):
+        good = (self.dir / 'runsummary.csv').read_text()
+        wrong = [
+            good + '22,2026-01/01-02:00:00\n',             # cut off
+            good + '22,2026-01/01-02:00:00,,"x,5,\n',       # open quote
+            good + '22,2026-01/01-02:00:00,,x,5,p,extra\n',
+            # a quote in the wrong place, with the right number of fields
+            good + '22,2026-01/01-02:00:00,,"x"y,5,p\n',
+            good + '20,2026-01/01-02:00:00,,x,5,p\n',       # twice
+            good + '22,,,x,5,p\n',                          # no start
+            good + '22,2026-01/01-02:00:00,,x,many,p\n',
+            good.replace('Events', 'Event'),
+        ]
+        for text in wrong:
+            self.write('runsummary.csv', text)
+            with self.subTest(text=text[-40:]):
+                with self.assertRaises(InputError):
+                    load_all(self.dir)
+        (self.dir / 'runsummary.csv').write_bytes(
+            b'\xef\xbb\xbf' + good.encode())
+        self.assertEqual(len(load_all(self.dir)[0]), 21)
+
+    def test_warnings(self):
+        text = (self.dir / 'runsummary.csv').read_text().replace(
+            '4,2026-01/01-00:04:00,2026-01/01-00:04:30,'
+            'Lambda production A-mode vertical',
+            '4,2026-01/01-00:04:00,2026-01/01-00:04:30,'
+            'Lambda production A-mode vertical [Trig: P] -> DAQ check')
+        text = text.replace(
+            '5,2026-01/01-00:05:00,2026-01/01-00:05:30,'
+            'Lambda production A-mode vertical',
+            '5,2026-01/01-00:05:00,2026-01/01-00:05:30,'
+            'RAYRAW test rayraw-1->v1')
+        self.write('runsummary.csv', text)
+        self.write('filling.toml',
+                   'filling = [{ runs = [1, 20], mode = "H" }]\n')
+        self.write('polarization.toml', 'polarization = ['
+                   '{ runs = [1, 10], polarization = "horizontal" }]\n')
+        self.write('override.toml',
+                   'override = [{ runs = [6], magnet = "off" }]\n')
+        # run 7 is Unknown: it is not in the warnings, see unknown_runs()
+        self.write('runsummary.csv', text.replace(
+            '7,2026-01/01-00:07:00,2026-01/01-00:07:30,'
+            'Lambda production A-mode vertical',
+            '7,2026-01/01-00:07:00,2026-01/01-00:07:30,T0xTOF'))
+        runs = load_all(self.dir)[0]
+        self.assertEqual([r.number for r in unknown_runs(runs)], [7])
+        warnings = find_warnings(runs)
+        starts = sorted(w.split(':')[0] for w in warnings)
+        self.assertEqual(len(warnings), 5, warnings)
+        self.assertTrue(any(w.startswith('1 runs with a remark after "->"')
+                            and w.endswith(': 4') for w in warnings), starts)
+        self.assertTrue(any(w.startswith('1 production runs with magnet off')
+                            and w.endswith(': 6') for w in warnings), starts)
+        self.assertTrue(any('another mode' in w and w.endswith(': 1-4, 6, 8-20')
+                            for w in warnings), starts)
+        self.assertTrue(any('another polarization' in w
+                            and w.endswith(': 1-4, 6, 8-10') for w in warnings),
+                        starts)
+        self.assertTrue(any('outside the periods of polarization.toml' in w
+                            and w.endswith(': 11-20') for w in warnings),
+                        starts)
+
+    def test_unknown_runs(self):
+        title = 'T0xTOF "a\\b" \x01\x7f ビーム'
+        text = (self.dir / 'runsummary.csv').read_text().replace(
+            '3,2026-01/01-00:03:00,2026-01/01-00:03:30,'
+            'Lambda production A-mode vertical',
+            '3,2026-01/01-00:03:00,2026-01/01-00:03:30,"'
+            + title.replace('"', '""') + '"')
+        (self.dir / 'runsummary.csv').write_text(text, encoding='utf-8')
+        # run 21 is Unknown too, but was taken without the recorder
+        path = self.dir / 'unknown_runs.toml'
+        self.assertEqual(write_unknown_runs(path, load_all(self.dir)[0]), 1)
+        with open(path, 'rb') as f:
+            self.assertEqual(tomllib.load(f), {'unknown': [{
+                'run': 3,
+                'reason': 'title has no word that tells the data type',
+                'title': title,
+                'trigger_param': 'param/LambdaProduction.txt',
+                'events': 3000}]})
+        # an override ends it; the file is written again, without runs
+        self.write('override.toml',
+                   'override = [{ runs = [3], data_type = "Brems" }]\n')
+        self.assertEqual(write_unknown_runs(path, load_all(self.dir)[0]), 0)
+        with open(path, 'rb') as f:
+            self.assertEqual(tomllib.load(f), {})
+        # a run taken without the recorder has no number of events
+        self.write('override.toml',
+                   'override = [{ runs = [3], data_type = "Brems" },'
+                   ' { runs = [21], include = true }]\n')
+        self.assertEqual(write_unknown_runs(path, load_all(self.dir)[0]), 1)
+        with open(path, 'rb') as f:
+            self.assertNotIn('events', tomllib.load(f)['unknown'][0])
+
+    def test_no_file(self):
+        self.assertEqual(read_entries(self.dir, 'override.toml'), [])
+        runs, n_changes = load_all(self.dir)
+        self.assertEqual((len(runs), n_changes), (21, 0))
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,19 @@
+# Periods of the laser polarization.
+# How to write it is described in README.md.
+# After editing, check it:  ./check_inputs.py
+#
+# DRAFT: these periods were made from the words "vertical" and "horizontal"
+# in the DAQ titles (first and last run whose title tells the polarization).
+# They are not verified. Correct the borders, then delete this note.
+# Runs before 1976 have no polarization in their titles and are not covered.
+
+polarization = [
+  { runs = [1976, 2024], polarization = "horizontal" },
+  { runs = [2025, 2101], polarization = "vertical" },
+  { runs = [2103, 2144], polarization = "horizontal" },
+  { runs = [2178, 2287], polarization = "vertical" },
+  { runs = [2650, 2668], polarization = "horizontal" },
+  { runs = [2669, 4024], polarization = "vertical" },
+  { runs = [4027, 4132], polarization = "horizontal" },
+  { runs = [4133, 8119], polarization = "vertical" },
+]

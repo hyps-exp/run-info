@@ -1,0 +1,15 @@
+# Corrections of single runs. They win over what generate_runinfo.py guesses.
+# How to write it is described in README.md.
+# After editing, check it:  ./check_inputs.py
+#
+# Examples:
+#   { runs = [7123],       data_type = "Junk", note = "HV trip" },
+#   { runs = [7410, 7415], data_type = "Calibration", note = "title was not changed" },
+#   { runs = [7500],       filling = "A", note = "mode changed during the period" },
+#   { runs = [7502],       laser = "off", magnet = "on", note = "not written in the title" },
+#   { runs = [7501],       include = false, note = "file is lost" },
+
+override = [
+  { runs = [1337], data_type = "Calibration", note = "magnet off run" },
+  { runs = [2711], data_type = "Pedestal", note = "clock trigger run, title says production" },
+]

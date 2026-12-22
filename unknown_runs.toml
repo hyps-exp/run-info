@@ -1,0 +1,573 @@
+# Runs whose data type is Unknown. Written by generate_runinfo.py;
+# do not edit. Look at each run and set its data type in
+# override.toml, such as
+#   { runs = [1234], data_type = "Production", note = "why" },
+#
+# 81 runs
+
+[[unknown]]
+run = 9
+reason = "title has words of more than one data type: Production, Test"
+title = "rate check w/production x (Beam x TOF)/1000"
+trigger_param = ""
+events = 1006084
+
+[[unknown]]
+run = 33
+reason = "title has no word that tells the data type"
+title = "magnet off T0xTOF trig"
+trigger_param = ""
+events = 1154394
+
+[[unknown]]
+run = 34
+reason = "title has no word that tells the data type"
+title = "magnet off T0xTOF/40 trig SDC1 2200V"
+trigger_param = ""
+events = 1802377
+
+[[unknown]]
+run = 35
+reason = "title has no word that tells the data type"
+title = "magnet off BeamxTOFxACbar x eeVetobar"
+trigger_param = ""
+events = 3112117
+
+[[unknown]]
+run = 39
+reason = "title has no word that tells the data type"
+title = "trig. production trigger (detector check)"
+trigger_param = ""
+events = 3364895
+
+[[unknown]]
+run = 41
+reason = "title has no word that tells the data type"
+title = "BeamxTOF/80 trig"
+trigger_param = ""
+events = 2142341
+
+[[unknown]]
+run = 42
+reason = "title has no word that tells the data type"
+title = "BeamxTOF, SDC Vth changed trig: BeamxTOF/80"
+trigger_param = ""
+events = 3005799
+
+[[unknown]]
+run = 185
+reason = "title has no word that tells the data type"
+title = "BeamxTOF trig:BeamxTOF/50"
+trigger_param = ""
+events = 308514
+
+[[unknown]]
+run = 186
+reason = "title has no word that tells the data type"
+title = "BeamxTOF trig:BeamxTOF/50"
+trigger_param = ""
+events = 2801114
+
+[[unknown]]
+run = 378
+reason = "title has no word that tells the data type"
+title = "BeamxTOF (Trig: BeamxTOF/50)"
+trigger_param = "param/BeamxTOF_20250120.txt"
+events = 1274206
+
+[[unknown]]
+run = 379
+reason = "title has no word that tells the data type"
+title = "BeamxTOF (Trig: BeamxTOF/50)"
+trigger_param = "param/BeamxTOF_20250120.txt"
+events = 10005988
+
+[[unknown]]
+run = 412
+reason = "title has no word that tells the data type"
+title = "BeamxTOF (BeamxTOF/50)"
+trigger_param = "param/BeamxTOF_20250120.txt"
+events = 3012667
+
+[[unknown]]
+run = 440
+reason = "title has no word that tells the data type"
+title = "BeamxTOF w/o magnet"
+trigger_param = "param/BeamxTOF_20250120.txt"
+events = 5005885
+
+[[unknown]]
+run = 441
+reason = "title has no word that tells the data type"
+title = "BeamxTOFxACbarxeevetobar w/o magnet"
+trigger_param = "param/only_production.txt"
+events = 301834
+
+[[unknown]]
+run = 442
+reason = "title has no word that tells the data type"
+title = "BeamxTOFxACbarxeevetobar w/o magnet"
+trigger_param = "param/only_production.txt"
+events = 2909378
+
+[[unknown]]
+run = 510
+reason = "title has words of more than one data type: Cosmic, Test"
+title = "BGO gain check, cosmic ray w/BGO trig."
+trigger_param = "param/Clock.txt"
+events = 25653
+
+[[unknown]]
+run = 520
+reason = "title has words of more than one data type: Cosmic, Test"
+title = "BGO gain check, cosmic ray w/BGO trig."
+trigger_param = "param/Clock.txt"
+events = 2789131
+
+[[unknown]]
+run = 574
+reason = "title says production, trigger is not production"
+title = "BGO trigger (VEASIROC Vth=production)"
+trigger_param = "param/BGO.txt"
+events = 5449
+
+[[unknown]]
+run = 575
+reason = "title says production, trigger is not production"
+title = "BGO trigger (VEASIROC Vth=production)"
+trigger_param = "param/BGO.txt"
+events = 18206
+
+[[unknown]]
+run = 597
+reason = "title has words of more than one data type: Pedestal, Test"
+title = "Counter pedestal check [Trig: Clk 1kHz]"
+trigger_param = "param/Clock.txt"
+events = 339975
+
+[[unknown]]
+run = 884
+reason = "title has no word that tells the data type"
+title = "BeamxTOF w/ Level2"
+trigger_param = "param/HYPS_main_20250410.txt"
+events = 23255
+
+[[unknown]]
+run = 885
+reason = "title names the production trigger, which does not tell the data type"
+title = "Production trigger w/ Level2"
+trigger_param = "param/HYPS_main_20250410.txt"
+events = 110
+
+[[unknown]]
+run = 886
+reason = "title names the production trigger, which does not tell the data type"
+title = "Production trigger w/ Level2"
+trigger_param = "param/HYPS_main_20250410.txt"
+events = 39
+
+[[unknown]]
+run = 887
+reason = "title names the production trigger, which does not tell the data type"
+title = "Production trigger w/ Level2"
+trigger_param = "param/HYPS_main_20250410.txt"
+events = 3552
+
+[[unknown]]
+run = 888
+reason = "title names the production trigger, which does not tell the data type"
+title = "Production trigger w/ Level2"
+trigger_param = "param/HYPS_main_20250410.txt"
+events = 37
+
+[[unknown]]
+run = 889
+reason = "title names the production trigger, which does not tell the data type"
+title = "Production trigger w/ Level2"
+trigger_param = "param/HYPS_main_20250410.txt"
+events = 4715
+
+[[unknown]]
+run = 890
+reason = "title has no word that tells the data type"
+title = "T0xTOF w/ Level2"
+trigger_param = "param/HYPS_main_20250410.txt"
+events = 520351
+
+[[unknown]]
+run = 891
+reason = "title has no word that tells the data type"
+title = "T0xTOF w/ Level2"
+trigger_param = "param/HYPS_main_20250410.txt"
+events = 104419
+
+[[unknown]]
+run = 892
+reason = "title has no word that tells the data type"
+title = "T0xTOF w/o Level2"
+trigger_param = "param/HYPS_main_20250410_woL2.txt"
+events = 100647
+
+[[unknown]]
+run = 1211
+reason = "title has no word that tells the data type"
+title = "T0xTOF [Trig: T0xTOF/50 w/o L2]"
+trigger_param = "param/T0xTOF_woL2_20250413.txt"
+events = 5007060
+
+[[unknown]]
+run = 1223
+reason = "title says production, trigger is not production"
+title = "Lambda Production [Trig: production + T0xTOF/400 w/o L2]"
+trigger_param = "param/Clock_20250413.txt"
+events = 37333
+
+[[unknown]]
+run = 1336
+reason = "title has no word that tells the data type"
+title = "Magnet off T0xTOF trigger"
+trigger_param = "param/T0xTOF_woL2_20250413.txt"
+events = 5006891
+
+[[unknown]]
+run = 1422
+reason = "title has \"junk\", but not as the last word"
+title = "CFT Hold timing scan (case: 2) [Trig: Production + T0x/eVetoxTOF/130] -> JUNK?"
+trigger_param = "param/HYPS_production_woL2_addeVeto_holdscan_20250418.txt"
+events = 127836
+
+[[unknown]]
+run = 1519
+reason = "title has no word that tells the data type"
+title = "Pedestarl run w/ beam [Trig: CLK 1kHz]"
+trigger_param = "param/Clock_20250413.txt"
+events = 102682
+
+[[unknown]]
+run = 1535
+reason = "title has words of more than one data type: Production, Test"
+title = "tagger HV check : Lambda production [Trig: Production + T0x/eVetoxTOF/130]"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 919493
+
+[[unknown]]
+run = 1729
+reason = "title has no word that tells the data type"
+title = "Magnet off run [Tring : T0xTOF]"
+trigger_param = "param/T0xTOF_woL2_20250413.txt"
+events = 5004540
+
+[[unknown]]
+run = 1730
+reason = "title has no word that tells the data type"
+title = "Magnet off run [Tring : Production only]"
+trigger_param = "param/HYPS_production_only_woL2_20250413.txt"
+events = 1888123
+
+[[unknown]]
+run = 1841
+reason = "title has words of more than one data type: Cosmic, Test"
+title = "CATCH cosmic (for DAQ check w/ L2) [Trig: phi1xphi2, L2: phi3xphi4]"
+trigger_param = "param/CFTphi1xphi2_L2test_20250502.txt"
+events = 398385
+
+[[unknown]]
+run = 1947
+reason = "title has no word that tells the data type"
+title = "[Trig: Production + T0x/eVetoxTOF]"
+trigger_param = "param/2025May/LambdaProduction.txt"
+events = 222556
+
+[[unknown]]
+run = 1965
+reason = "title says production, trigger is not production"
+title = "Lambda production [Trig: Production + T0x/eVetoxTOF]n -> DAQ check"
+trigger_param = "param/2025May/Clock.txt"
+events = 4918
+
+[[unknown]]
+run = 2167
+reason = "title has words of more than one data type: Production, Test"
+title = "Laser stability check and Lambda production [trig:production + T0 x evetobar xTOF]"
+trigger_param = "param/2025May/LambdaProduction.txt"
+events = 1551784
+
+[[unknown]]
+run = 2168
+reason = "title has words of more than one data type: Production, Test"
+title = "scaler check and Lambda production [trig:production + T0 x evetobar xTOF]"
+trigger_param = "param/2025May/LambdaProduction.txt"
+events = 81703
+
+[[unknown]]
+run = 2171
+reason = "title has words of more than one data type: Production, Test"
+title = "scaler check and Lambda production [trig:production + T0 x evetobar xTOF] -> trig check"
+trigger_param = "param/2025May/LambdaProduction.txt"
+events = 10581
+
+[[unknown]]
+run = 2185
+reason = "title says production, trigger is not production"
+title = "(Under laser tuning) Lambda production, Pol=Vertical, C-mode"
+trigger_param = "param/2025May/TOFOR.txt"
+events = 129243
+
+[[unknown]]
+run = 2288
+reason = "title has words of more than one data type: Brems, Test"
+title = "brems run check , C-mode [trig : T0 x TOF]"
+trigger_param = "param/2025May/T0xTOF.txt"
+events = 1653
+
+[[unknown]]
+run = 2429
+reason = "title has words of more than one data type: Brems, Test"
+title = "Tagger check w/brems"
+trigger_param = "param/2025July/T0xTOF.txt"
+events = 200211
+
+[[unknown]]
+run = 2430
+reason = "title has words of more than one data type: Brems, Test"
+title = "Tagger check w/brems HV_tuned 20250604"
+trigger_param = "param/2025July/T0xTOF.txt"
+events = 252716
+
+[[unknown]]
+run = 2474
+reason = "title has no word that tells the data type"
+title = "T0xTOF, A-mode [TOF Vth=75mV]"
+trigger_param = "param/2025July/T0xTOF.txt"
+events = 5003959
+
+[[unknown]]
+run = 2503
+reason = "title has words of more than one data type: Production, Test"
+title = "Production_CFT check [trig:production_CFTonly]"
+trigger_param = "param/2025July/LambdaProduction_CFTonly.txt"
+events = 1010449
+
+[[unknown]]
+run = 2622
+reason = "title has words of more than one data type: Production, Test"
+title = "(rate check)Lambda production [Trig: Production_CFT.txt]"
+trigger_param = "param/2025July/LambdaProduction_CFT.txt"
+events = 254173
+
+[[unknown]]
+run = 2806
+reason = "title has no word that tells the data type"
+title = "BeamxTOF [Trig: BeamxTOF/30]"
+trigger_param = "param/2025July/BeamxTOF.txt"
+events = 22734
+
+[[unknown]]
+run = 2807
+reason = "title has no word that tells the data type"
+title = "BeamxTOF [Trig: BeamxTOF/10]"
+trigger_param = "param/2025July/BeamxTOF.txt"
+events = 10005638
+
+[[unknown]]
+run = 2810
+reason = "title has words of more than one data type: Production, Test"
+title = "Lambda Production, C-mode, Pol=Vertical, RF TDC check [Trig: Production_CFT]"
+trigger_param = "param/2025July/LambdaProduction_CFT.txt"
+events = 208123
+
+[[unknown]]
+run = 2899
+reason = "title has words of more than one data type: Brems, Test"
+title = "Tagger check w/ Brems [Trig: T0xTOF]"
+trigger_param = "param/2025July/T0xTOF.txt"
+events = 102537
+
+[[unknown]]
+run = 3022
+reason = "title has no word that tells the data type"
+title = "In expander scan, A-mode, Pol=Vertical [Trig: Production]"
+trigger_param = "param/2025Oct/LambdaProduction.txt"
+events = 4526207
+
+[[unknown]]
+run = 3064
+reason = "title has words of more than one data type: Production, Test"
+title = "(during expander shift study)Lambda production, A-mode, Pol=vertical [Trig: Production]"
+trigger_param = "param/2025Oct/LambdaProduction.txt"
+events = 897616
+
+[[unknown]]
+run = 3065
+reason = "title has words of more than one data type: Production, Test"
+title = "(during expander shift study)Lambda production, A-mode, Pol=vertical [Trig: Production]"
+trigger_param = "param/2025Oct/LambdaProduction.txt"
+events = 3032980
+
+[[unknown]]
+run = 3162
+reason = "title has words of more than one data type: Production, Test"
+title = "laser tuning, TOF check, Lambda Production, A-mode, Pol=Vertical [Trig: Production]"
+trigger_param = "param/2025Oct/LambdaProduction.txt"
+events = 3014226
+
+[[unknown]]
+run = 3207
+reason = "title has no word that tells the data type"
+title = "without Magnetic field run [trig:production only]"
+trigger_param = "param/2025Oct/Production_only.txt"
+events = 5001610
+
+[[unknown]]
+run = 3209
+reason = "title has no word that tells the data type"
+title = "without Magnetic field run[trig:BeamxTOF]"
+trigger_param = "param/2025Oct/BeamxTOF.txt"
+events = 5004406
+
+[[unknown]]
+run = 3210
+reason = "title has words of more than one data type: Production, Test"
+title = "[under expander check]Lambda Production"
+trigger_param = "param/2025Oct/LambdaProduction.txt"
+events = 168086
+
+[[unknown]]
+run = 3212
+reason = "title has words of more than one data type: Production, Test"
+title = "[under expander check] Lambda production"
+trigger_param = "param/2025Oct/LambdaProduction.txt"
+events = 1904965
+
+[[unknown]]
+run = 3247
+reason = "title has no word that tells the data type"
+title = "without Magnetic Field run [Trig: Production]"
+trigger_param = "param/2025Oct/LambdaProduction.txt"
+events = 4004169
+
+[[unknown]]
+run = 3692
+reason = "title has no word that tells the data type"
+title = "T0xTOF, w/o magnet, C-mode, Pol=Vertical [Trig: BeamxTof]"
+trigger_param = "param/2025Oct/BeamxTOF.txt"
+events = 10005553
+
+[[unknown]]
+run = 3880
+reason = "title has no word that tells the data type"
+title = "Pedetal Run w/ Laser [Trig: CLK 1kHz]"
+trigger_param = "param/2025July/Clock.txt"
+events = 201065
+
+[[unknown]]
+run = 3968
+reason = "title says production, trigger is not production"
+title = "Lambda Production, B-mode, Pol=Vertical [Trig: Production]"
+trigger_param = "param/2025Oct/BeamxTOF.txt"
+events = 1409328
+
+[[unknown]]
+run = 4883
+reason = "title has no word that tells the data type"
+title = "Magnet off run, H-mode, Pol=Vertical [Trig: Lambda Production] [laser w/o control]"
+trigger_param = "param/LambdaProduction.txt"
+events = 2145942
+
+[[unknown]]
+run = 4884
+reason = "title has no word that tells the data type"
+title = "Magnet off run, H-mode, Pol=Vertical [Trig: Lambda Production] [laser w/ control]"
+trigger_param = "param/LambdaProduction.txt"
+events = 3360699
+
+[[unknown]]
+run = 4972
+reason = "title has words of more than one data type: Brems, Test"
+title = "Brems run for Tagger check [Trig: T0xTOF]"
+trigger_param = "param/T0xTOF.txt"
+events = 1000651
+
+[[unknown]]
+run = 5017
+reason = "title has no word that tells the data type"
+title = "CATCH comis run w/o Magnet [Trig: CFTOR]"
+trigger_param = "param/CFTOR.txt"
+events = 737774
+
+[[unknown]]
+run = 5039
+reason = "title has no word that tells the data type"
+title = "Empty run [Trig: Lambda production], B-mode, Pol=Vertical"
+trigger_param = "param/LambdaProduction.txt"
+events = 5001888
+
+[[unknown]]
+run = 5040
+reason = "title has no word that tells the data type"
+title = "Empty run during expander scan [Trig: Lambda production], B-mode, Pol=Vertical"
+trigger_param = "param/LambdaProduction.txt"
+events = 454833
+
+[[unknown]]
+run = 5041
+reason = "title has no word that tells the data type"
+title = "Empty run during expander scan [Trig: Lambda production], B-mode, Pol=Vertical"
+trigger_param = "param/LambdaProduction.txt"
+events = 341663
+
+[[unknown]]
+run = 5500
+reason = "title has no word that tells the data type"
+title = "Magnet off [trig:production]"
+trigger_param = "param/LambdaProduction.txt"
+events = 20930
+
+[[unknown]]
+run = 5501
+reason = "title has no word that tells the data type"
+title = "Magnet off [trig:production]"
+trigger_param = "param/LambdaProduction.txt"
+events = 5222734
+
+[[unknown]]
+run = 6277
+reason = "title has words of more than one data type: Production, Test"
+title = "[Laser current scan] Lambda Production, C-mode, Pol=Vertical [Trig: Lambda Production]"
+trigger_param = "param/LambdaProduction.txt"
+events = 2953102
+
+[[unknown]]
+run = 6903
+reason = "title says cosmic, trigger is clock"
+title = "cosmic run [Trig:CFTOR]"
+trigger_param = "param/CLK_1kHz.txt"
+events = 1058815
+
+[[unknown]]
+run = 7157
+reason = "title has no word that tells the data type"
+title = "Magnet off [Trig: Production_BeamxTOF]"
+trigger_param = "param/Production_BeamxTOF.txt"
+events = 354331
+
+[[unknown]]
+run = 7194
+reason = "title has words of more than one data type: Production, Test"
+title = "Lambda production, C-mode, vertical, in laser current study [Trig: LambdaProduction_wCLK]"
+trigger_param = "param/LambdaProduction_wCLK.txt"
+events = 1311256
+
+[[unknown]]
+run = 7404
+reason = "title says pedestal, trigger is not clock"
+title = "pedestal run [Trig: CLK 1kHz]"
+trigger_param = "param/LambdaProduction_wCLK.txt"
+events = 1093775
+
+[[unknown]]
+run = 7405
+reason = "title says cosmic, trigger is production"
+title = "cosmic run [Trig: CFT]"
+trigger_param = "param/LambdaProduction_wCLK.txt"
+events = 51707

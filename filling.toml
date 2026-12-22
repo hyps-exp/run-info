@@ -1,0 +1,45 @@
+# Periods of the accelerator filling mode.
+# How to write it is described in README.md.
+# After editing, check it:  ./check_inputs.py
+#
+# DRAFT: these periods were made from the "X-mode" words in the DAQ titles
+# (first and last run whose title tells the mode). They are not verified.
+# Correct the borders with the accelerator schedule, then delete this note.
+# Runs before 1993 have no mode in their titles and are not covered.
+
+filling = [
+  { runs = [1993, 2144], mode = "H" },
+  { runs = [2178, 2290], mode = "C" },
+  { runs = [2462, 2466], mode = "H" },
+  { runs = [2467, 2480], mode = "A" },
+  { runs = [2481, 2549], mode = "H" },
+  { runs = [2650, 2810], mode = "C" },
+  { runs = [2926, 3206], mode = "A" },
+  { runs = [3213, 3465], mode = "B" },
+  { runs = [3468, 3655], mode = "A" },
+  { runs = [3656, 3732], mode = "C" },
+  { runs = [3733, 3887], mode = "F" },
+  { runs = [3888, 3998], mode = "B" },
+  { runs = [3999, 4259], mode = "H" },
+  { runs = [4284, 4479], mode = "C" },
+  { runs = [4482, 4756], mode = "A" },
+  { runs = [4760, 4918], mode = "H" },
+  { runs = [5039, 5123], mode = "B" },
+  { runs = [5124, 5315], mode = "A" },
+  { runs = [5319, 5711], mode = "B" },
+  { runs = [5724, 6001], mode = "H" },
+  { runs = [6007, 6153], mode = "A" },
+  { runs = [6156, 6272], mode = "D" },
+  { runs = [6276, 6461], mode = "C" },
+  { runs = [6474, 6496], mode = "A" },
+  { runs = [6498, 6609], mode = "C" },
+  { runs = [6612, 6709], mode = "A" },
+  { runs = [6711, 6842], mode = "H" },
+  { runs = [6998, 7156], mode = "A" },
+  { runs = [7163, 7403], mode = "C" },
+  { runs = [7418, 7590], mode = "F" },
+  { runs = [7591, 7676], mode = "A" },
+  { runs = [7677, 7934], mode = "H" },
+  { runs = [7937, 8061], mode = "A" },
+  { runs = [8062, 8119], mode = "F" },
+]

@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Check the inputs of the run info. Nothing is written.
+
+The same check as in generate_runinfo.py is done on runsummary.csv,
+filling.toml, polarization.toml, override.toml and changes.toml. Then the
+number of runs of each data type and the warnings are printed. If an input
+is wrong, one line tells the file and the number of the entry, and the exit
+code is 1.
+
+Examples:
+    ./check_inputs.py
+    ./check_inputs.py -r 7000 7100    count and warn only for these runs
+"""
+
+import argparse
+import sys
+from pathlib import Path
+from typing import Optional
+
+from module.runinfo import (InputError, find_warnings, load_all,
+                            print_summary, select_runs, unknown_runs)
+
+
+# _____________________________________________________________________________
+def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    parser.add_argument('-d', '--directory', type=Path,
+                        default=Path(__file__).resolve().parent,
+                        help='directory of the input and output files')
+    parser.add_argument('-r', '--runs', type=int, nargs=2, default=None,
+                        metavar=('FIRST', 'LAST'),
+                        help='count and warn only for the runs FIRST to LAST')
+    return parser.parse_args(argv)
+
+
+# _____________________________________________________________________________
+def main(argv: Optional[list[str]] = None) -> int:
+    args = parse_args(argv)
+    try:
+        # The input files are always checked for all runs. Only what is
+        # printed and written is limited to the given runs.
+        runs, n_changes = load_all(args.directory)
+        runs = select_runs(runs, args.runs)
+    except (InputError, OSError) as e:
+        print(f'error: {e}', file=sys.stderr)
+        return 1
+    print_summary(runs, n_changes)
+    for warning in find_warnings(runs):
+        print(f'warning: {warning}', file=sys.stderr)
+    n_unknown = len(unknown_runs(runs))
+    if n_unknown:
+        print(f'warning: {n_unknown} runs with data type Unknown; '
+              'generate_runinfo.py writes the list of them',
+              file=sys.stderr)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
