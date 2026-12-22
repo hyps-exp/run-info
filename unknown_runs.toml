@@ -3,7 +3,7 @@
 # config/override.toml, such as
 #   { runs = [1234], data_type = "Production", note = "why" },
 #
-# 412 runs
+# 451 runs
 
 [[unknown]]
 run = 9
@@ -1061,6 +1061,13 @@ reason = "title says production, but not \"Lambda production\""
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 10003163
+
+[[unknown]]
+run = 238
+reason = "title has \"->\""
+title = "Detector check trig:production+BeamxTOF+clock10Hz --> Production run"
+trigger_param = ""
+events = 3502448
 
 [[unknown]]
 run = 239
@@ -2379,11 +2386,60 @@ trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
 events = 10005522
 
 [[unknown]]
+run = 1390
+reason = "title has \"->\""
+title = "Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->SDC3 study"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 454985
+
+[[unknown]]
+run = 1391
+reason = "title has \"->\""
+title = "Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->SDC3 study"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 614202
+
+[[unknown]]
+run = 1392
+reason = "title has \"->\""
+title = "Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->SDC3 study"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 937470
+
+[[unknown]]
+run = 1393
+reason = "title has \"->\""
+title = "Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->SDC3 study"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 676895
+
+[[unknown]]
+run = 1394
+reason = "title has \"->\""
+title = "Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->SDC3 study"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 1031039
+
+[[unknown]]
 run = 1422
 reason = "title has \"junk\", but not as the last word"
 title = "CFT Hold timing scan (case: 2) [Trig: Production + T0x/eVetoxTOF/130] -> JUNK?"
 trigger_param = "param/HYPS_production_woL2_addeVeto_holdscan_20250418.txt"
 events = 127836
+
+[[unknown]]
+run = 1437
+reason = "title has \"->\""
+title = "Lambda production [Trig: Production + T0x/eVetoxTOF/130] -> under laser tuning"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 1416853
+
+[[unknown]]
+run = 1465
+reason = "title has \"->\""
+title = "Lambda production [Trig : Production + T0x/eVetoxTOF/130] -> under laser tuning"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 1096392
 
 [[unknown]]
 run = 1478
@@ -2393,11 +2449,25 @@ trigger_param = "param/HYPS_main_20250410.txt"
 events = 292177
 
 [[unknown]]
+run = 1493
+reason = "title has \"->\""
+title = "Lambda production w/ L2 [Trig: Production + T0x/eVetoxTOF/130] -> under laser tuning"
+trigger_param = "param/HYPS_production_L2_addeVeto_20250419.txt"
+events = 78810
+
+[[unknown]]
 run = 1519
 reason = "title has no word that tells the data type"
 title = "Pedestarl run w/ beam [Trig: CLK 1kHz]"
 trigger_param = "param/Clock_20250413.txt"
 events = 102682
+
+[[unknown]]
+run = 1524
+reason = "title has \"->\""
+title = "Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->laser tuning"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 437661
 
 [[unknown]]
 run = 1535
@@ -2407,11 +2477,74 @@ trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
 events = 919493
 
 [[unknown]]
+run = 1566
+reason = "title has \"->\""
+title = "Lambda production [Trig: Production + T0x/eVetoxTOF/130] -> Under laser tuning"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 7160639
+
+[[unknown]]
+run = 1600
+reason = "title has \"->\""
+title = "Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->Laser tuning"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 2214832
+
+[[unknown]]
+run = 1602
+reason = "title has \"->\""
+title = "Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->laser tuning"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 620495
+
+[[unknown]]
+run = 1626
+reason = "title has \"->\""
+title = "Lambda production [Trig: Production + T0x/eVetoxTOF/130] -> Under laser tuning"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 473451
+
+[[unknown]]
+run = 1628
+reason = "title has \"->\""
+title = "Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->laser tuning"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 1771270
+
+[[unknown]]
+run = 1633
+reason = "title has \"->\""
+title = "Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->laser tuning"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 1062519
+
+[[unknown]]
+run = 1650
+reason = "title has \"->\""
+title = "Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->laser tuning"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 365986
+
+[[unknown]]
+run = 1656
+reason = "title has \"->\""
+title = "Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->laser tuning"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 1313811
+
+[[unknown]]
 run = 1674
 reason = "title says pedestal, but not \"Pedestal run\""
 title = "Pedestal(?) run [Trig: CLK 1kHz]"
 trigger_param = "param/Clock_20250413.txt"
 events = 152683
+
+[[unknown]]
+run = 1681
+reason = "title has \"->\""
+title = "Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->laser tuning"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 348547
 
 [[unknown]]
 run = 1698
@@ -2519,6 +2652,27 @@ trigger_param = "param/HYPS_production_woL2_20250413.txt"
 events = 6174353
 
 [[unknown]]
+run = 1717
+reason = "title has \"->\""
+title = "Lambda production [Trig: Production + T0x/eVetoxTOF/130]->laser tuning"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 10001845
+
+[[unknown]]
+run = 1719
+reason = "title has \"->\""
+title = "Lambda production [Trig: Production + T0x/eVetoxTOF/130]->laser tuning"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 214671
+
+[[unknown]]
+run = 1721
+reason = "title has \"->\""
+title = "Lambda production [Trig: Production + T0x/eVetoxTOF/130]->laser tuning"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 132042
+
+[[unknown]]
 run = 1729
 reason = "title has no word that tells the data type"
 title = "Magnet off run [Tring : T0xTOF]"
@@ -2540,6 +2694,13 @@ trigger_param = "param/CFTphi1xphi2_L2test_20250502.txt"
 events = 398385
 
 [[unknown]]
+run = 1848
+reason = "title has \"->\""
+title = "CFT cosmic [Trig: phi1xphi2] -> Multiplicity Check"
+trigger_param = "param/CFTphi1xphi2_20250429.txt"
+events = 21312
+
+[[unknown]]
 run = 1947
 reason = "title has no word that tells the data type"
 title = "[Trig: Production + T0x/eVetoxTOF]"
@@ -2548,10 +2709,17 @@ events = 222556
 
 [[unknown]]
 run = 1965
-reason = "title says production, trigger is not production"
+reason = "title has \"->\""
 title = "Lambda production [Trig: Production + T0x/eVetoxTOF]n -> DAQ check"
 trigger_param = "param/2025May/Clock.txt"
 events = 4918
+
+[[unknown]]
+run = 2047
+reason = "title has \"->\""
+title = "(During Expander Scan) Lambda Production [Trig: Production + T0x/eVetoxTOF] -> eVeto check"
+trigger_param = "param/2025May/LambdaProduction.txt"
+events = 823996
 
 [[unknown]]
 run = 2167
@@ -2569,7 +2737,7 @@ events = 81703
 
 [[unknown]]
 run = 2171
-reason = "title has words of more than one data type: Production, Test"
+reason = "title has \"->\""
 title = "scaler check and Lambda production [trig:production + T0 x evetobar xTOF] -> trig check"
 trigger_param = "param/2025May/LambdaProduction.txt"
 events = 10581
@@ -2708,6 +2876,41 @@ trigger_param = "param/2025Oct/LambdaProduction.txt"
 events = 3032980
 
 [[unknown]]
+run = 3123
+reason = "title has \"->\""
+title = "Lambda Production, A-mode, Pol=Vertical [Trig: Production] -> Laser Tuning"
+trigger_param = "param/2025Oct/LambdaProduction.txt"
+events = 836249
+
+[[unknown]]
+run = 3133
+reason = "title has \"->\""
+title = "Lambda production, A-mode, Pol=Vertical [Trig: Production] -> Laser Tuning"
+trigger_param = "param/2025Oct/LambdaProduction.txt"
+events = 1216716
+
+[[unknown]]
+run = 3134
+reason = "title has \"->\""
+title = "Lambda production, A-mode, Pol=Vertical [Trig: Production] -> DAQ Eff. check"
+trigger_param = "param/2025Oct/LambdaProduction.txt"
+events = 480609
+
+[[unknown]]
+run = 3151
+reason = "title has \"->\""
+title = "Lambda Production, A-mode, Pol=Vertical [Trig: Production] -> Under Laser Tuning"
+trigger_param = "param/2025Oct/LambdaProduction.txt"
+events = 10001112
+
+[[unknown]]
+run = 3152
+reason = "title has \"->\""
+title = "Lambda Production, A-mode, Pol=Vertical [Trig: Production] -> Under Laser Tuning"
+trigger_param = "param/2025Oct/LambdaProduction.txt"
+events = 238621
+
+[[unknown]]
 run = 3162
 reason = "title has words of more than one data type: Production, Test"
 title = "laser tuning, TOF check, Lambda Production, A-mode, Pol=Vertical [Trig: Production]"
@@ -2769,6 +2972,20 @@ reason = "title says production, trigger is not production"
 title = "Lambda Production, B-mode, Pol=Vertical [Trig: Production]"
 trigger_param = "param/2025Oct/BeamxTOF.txt"
 events = 1409328
+
+[[unknown]]
+run = 4627
+reason = "title has \"->\""
+title = "Lambda Production, A-mode, Pol=Vertical [Trig: Lambda Production] -> DAQ check"
+trigger_param = "param/LambdaProduction.txt"
+events = 35960
+
+[[unknown]]
+run = 4783
+reason = "title has \"->\""
+title = "Lambda Production, H-mode, Pol=Vertical [Trig: Lambda Production] -> Laser down"
+trigger_param = "param/LambdaProduction.txt"
+events = 416327
 
 [[unknown]]
 run = 4883
@@ -2841,6 +3058,27 @@ trigger_param = "param/LambdaProduction.txt"
 events = 5222734
 
 [[unknown]]
+run = 5829
+reason = "title has \"->\""
+title = "Lambda Production, H-mode, Pol=Vertical [Trig: Lambda Production] -> DAQ check"
+trigger_param = "param/LambdaProduction.txt"
+events = 49069
+
+[[unknown]]
+run = 5830
+reason = "title has \"->\""
+title = "Lambda Production, H-mode, Pol=Vertical [Trig: Lambda Production] -> DAQ check"
+trigger_param = "param/LambdaProduction.txt"
+events = 1154931
+
+[[unknown]]
+run = 6157
+reason = "title has \"->\""
+title = "Lambda Production, D-mode, Pol=Vertical [Trig: Lambda Production] -> Under Trig. rate check"
+trigger_param = "param/LambdaProduction.txt"
+events = 852022
+
+[[unknown]]
 run = 6277
 reason = "title has words of more than one data type: Production, Test"
 title = "[Laser current scan] Lambda Production, C-mode, Pol=Vertical [Trig: Lambda Production]"
@@ -2853,6 +3091,41 @@ reason = "title says cosmic, trigger is clock"
 title = "cosmic run [Trig:CFTOR]"
 trigger_param = "param/CLK_1kHz.txt"
 events = 1058815
+
+[[unknown]]
+run = 6932
+reason = "title has \"->\""
+title = "RAYRAW test rayraw-1->v1 rayraw-2->v2[Trig:CLK1kHz]"
+trigger_param = "param/CLK_1kHz.txt"
+events = 12614
+
+[[unknown]]
+run = 6935
+reason = "title has \"->\""
+title = "RAYRAW test rayraw-1->v1 rayraw-2->v2 [Trig: CLK 1kHz]"
+trigger_param = "param/CLK_1kHz.txt"
+events = 8679
+
+[[unknown]]
+run = 6944
+reason = "title has \"->\""
+title = "RAYRAW test rayraw-trg-alpha rayraw-1->v2 rayraw-2->v2 [Trig: CLK 1kHz]"
+trigger_param = "param/CLK_1kHz.txt"
+events = 36423
+
+[[unknown]]
+run = 6945
+reason = "title has \"->\""
+title = "RAYRAW test rayraw-trg-alpha rayraw-1->v2 rayraw-2->v2 [Trig: CLK 1kHz]"
+trigger_param = "param/CLK_1kHz.txt"
+events = 22898
+
+[[unknown]]
+run = 6946
+reason = "title has \"->\""
+title = "RAYRAW test rayraw-trg-bugfix rayraw-1->v2 rayraw-2->v2 [Trig: CLK 1kHz]"
+trigger_param = "param/CLK_1kHz.txt"
+events = 103319
 
 [[unknown]]
 run = 7157

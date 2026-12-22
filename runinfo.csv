@@ -195,7 +195,7 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 235,2025-01-25T09:30:34,2025-01-25T09:31:27,53,0,,DAQ test trig.:clock,Junk,,,,,auto,0 events
 236,2025-01-25T10:05:45,2025-01-25T10:06:08,23,15160,,DAQ test trig=clock,Test,,,,,auto,
 237,2025-01-25T10:08:45,2025-01-25T10:09:24,39,52137,,Detector check trig:production+BeamxTOF+clock10Hz,Test,,,,,auto,
-238,2025-01-25T10:09:36,2025-01-25T10:29:18,1182,3502448,,Detector check trig:production+BeamxTOF+clock10Hz --> Production run,Test,,,,,auto,
+238,2025-01-25T10:09:36,2025-01-25T10:29:18,1182,3502448,,Detector check trig:production+BeamxTOF+clock10Hz --> Production run,Unknown,,,,,auto,"title has ""->"""
 239,2025-01-25T10:30:15,2025-01-25T10:40:54,639,2856540,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,"title says production, but not ""Lambda production"""
 240,2025-01-25T10:41:24,2025-01-25T11:06:08,1484,5763189,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,"title says production, but not ""Lambda production"""
 241,2025-01-25T11:08:08,2025-01-25T11:08:35,27,0,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Junk,,,,,auto,0 events
@@ -660,11 +660,11 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 1387,2025-04-17T22:45:04,2025-04-17T22:49:04,240,215787,param/Clock_20250413.txt,Pedestal run [Trig: CLK 1kHz],Pedestal,,,,,auto,
 1388,2025-04-17T22:49:55,2025-04-17T23:57:02,4027,10005239,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1389,2025-04-17T23:59:56,2025-04-18T00:04:37,281,714437,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
-1390,2025-04-18T00:08:11,2025-04-18T00:11:43,212,454985,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->SDC3 study,Production,,,,,auto,
-1391,2025-04-18T00:12:23,2025-04-18T00:16:26,243,614202,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->SDC3 study,Production,,,,,auto,
-1392,2025-04-18T00:26:23,2025-04-18T00:32:31,368,937470,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->SDC3 study,Production,,,,,auto,
-1393,2025-04-18T00:39:36,2025-04-18T00:44:13,277,676895,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->SDC3 study,Production,,,,,auto,
-1394,2025-04-18T00:46:22,2025-04-18T00:58:12,710,1031039,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->SDC3 study,Production,,,,,auto,
+1390,2025-04-18T00:08:11,2025-04-18T00:11:43,212,454985,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->SDC3 study,Unknown,,,,,auto,"title has ""->"""
+1391,2025-04-18T00:12:23,2025-04-18T00:16:26,243,614202,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->SDC3 study,Unknown,,,,,auto,"title has ""->"""
+1392,2025-04-18T00:26:23,2025-04-18T00:32:31,368,937470,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->SDC3 study,Unknown,,,,,auto,"title has ""->"""
+1393,2025-04-18T00:39:36,2025-04-18T00:44:13,277,676895,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->SDC3 study,Unknown,,,,,auto,"title has ""->"""
+1394,2025-04-18T00:46:22,2025-04-18T00:58:12,710,1031039,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->SDC3 study,Unknown,,,,,auto,"title has ""->"""
 1395,2025-04-18T01:00:03,2025-04-18T01:33:41,2018,4922450,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1396,2025-04-18T01:34:58,2025-04-18T02:40:00,3902,10000854,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1397,2025-04-18T02:40:16,2025-04-18T03:48:37,4101,10002030,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
@@ -690,7 +690,7 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 1434,2025-04-18T20:48:51,2025-04-18T21:09:12,1221,23289,param/HYPS_production_only_woL2_20250413.txt,Brems run [Trig: Production only],Brems,,,,,auto,
 1435,2025-04-18T21:09:52,2025-04-18T21:13:51,239,5203,param/HYPS_production_woL2_addeVeto_20250414.txt,Brems run [Trig: Production + T0x/eVeto+TOF/10],Brems,,,,,auto,
 1436,2025-04-18T21:14:11,2025-04-18T21:30:26,975,20038,param/HYPS_production_woL2_20250413.txt,Brems run [Trig: Production + T0xTOF/50],Brems,,,,,auto,
-1437,2025-04-18T21:31:14,2025-04-18T22:23:06,3112,1416853,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] -> under laser tuning,Production,,,,,auto,
+1437,2025-04-18T21:31:14,2025-04-18T22:23:06,3112,1416853,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] -> under laser tuning,Unknown,,,,,auto,"title has ""->"""
 1438,2025-04-18T22:25:53,2025-04-18T22:48:27,1354,2758315,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1440,2025-04-18T23:05:55,2025-04-18T23:06:13,18,26260,param/HYPS_production_woL2_20250413.txt,Lambda production [Trig: Production + T0xTOF/200],Production,,,,,auto,
 1441,2025-04-18T23:06:24,2025-04-19T00:14:26,4082,10004767,param/HYPS_production_woL2_20250413.txt,Lambda production [Trig: Production + T0xTOF/200],Production,,,,,auto,
@@ -715,7 +715,7 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 1462,2025-04-19T14:38:20,2025-04-19T14:38:53,33,0,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig : Production + T0xeevetovarxTOF/130],Junk,,,,,auto,0 events
 1463,2025-04-19T14:39:16,2025-04-19T14:40:16,60,0,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig : Production + T0xeevetovarxTOF/130],Junk,,,,,auto,0 events
 1464,2025-04-19T14:42:41,2025-04-19T15:33:06,3025,7304560,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig : Production + T0xeevetovarxTOF/130],Production,,,,,auto,
-1465,2025-04-19T15:36:38,2025-04-19T15:48:04,686,1096392,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig : Production + T0x/eVetoxTOF/130] -> under laser tuning,Production,,,,,auto,
+1465,2025-04-19T15:36:38,2025-04-19T15:48:04,686,1096392,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig : Production + T0x/eVetoxTOF/130] -> under laser tuning,Unknown,,,,,auto,"title has ""->"""
 1466,2025-04-19T15:48:20,2025-04-19T16:54:04,3944,10005369,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig : Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1467,2025-04-19T16:55:24,2025-04-19T17:56:54,3690,10001487,param/HYPS_production_woL2_20250413.txt,Lambda production [Trig : Production + T0xTOF/400],Production,,,,,auto,
 1468,2025-04-19T17:57:33,2025-04-19T19:01:16,3823,10002748,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig : Production + T0x/eVetoxTOF/400],Production,,,,,auto,
@@ -727,7 +727,7 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 1478,2025-04-19T23:15:03,2025-04-19T23:20:15,312,292177,param/HYPS_main_20250410.txt,Lambda production w/ L2 [Trig: Production + T0x/eVetoxTOF/130] -> JUNK,Unknown,,,,,auto,"title says junk, but the run is long"
 1479,2025-04-19T23:20:35,2025-04-20T00:01:28,2453,6300840,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1491,2025-04-20T00:33:31,2025-04-20T00:35:32,121,102022,param/Clock_20250413.txt,Pedestal run [Trig: CLK 1kHz],Pedestal,,,,,auto,
-1493,2025-04-20T00:37:43,2025-04-20T00:40:06,143,78810,param/HYPS_production_L2_addeVeto_20250419.txt,Lambda production w/ L2 [Trig: Production + T0x/eVetoxTOF/130] -> under laser tuning,Production,,,,,auto,
+1493,2025-04-20T00:37:43,2025-04-20T00:40:06,143,78810,param/HYPS_production_L2_addeVeto_20250419.txt,Lambda production w/ L2 [Trig: Production + T0x/eVetoxTOF/130] -> under laser tuning,Unknown,,,,,auto,"title has ""->"""
 1494,2025-04-20T00:40:17,2025-04-20T00:55:44,927,440405,param/HYPS_production_L2_addeVeto_20250419.txt,Lambda production w/ L2 [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1495,2025-04-20T00:56:15,2025-04-20T01:19:17,1382,1002154,param/HYPS_production_L2_addeVeto_20250419.txt,Lambda production w/ L2 [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1498,2025-04-20T01:34:05,2025-04-20T02:55:31,4886,10003139,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
@@ -753,7 +753,7 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 1520,2025-04-20T23:21:59,2025-04-20T23:22:12,13,11599,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] -> JUNK,Junk,,,,,auto,title: junk
 1522,2025-04-20T23:24:40,2025-04-21T00:41:00,4580,10003984,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1523,2025-04-21T00:41:15,2025-04-21T01:28:01,2806,5930640,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
-1524,2025-04-21T01:28:16,2025-04-21T01:46:08,1072,437661,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->laser tuning,Production,,,,,auto,
+1524,2025-04-21T01:28:16,2025-04-21T01:46:08,1072,437661,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->laser tuning,Unknown,,,,,auto,"title has ""->"""
 1525,2025-04-21T01:46:19,2025-04-21T03:00:07,4428,10001795,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1526,2025-04-21T03:00:17,2025-04-21T04:18:27,4690,10004485,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1527,2025-04-21T04:18:37,2025-04-21T05:37:35,4738,10001262,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
@@ -794,7 +794,7 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 1563,2025-04-22T12:48:53,2025-04-22T13:31:20,2547,4630408,param/HYPS_production_woL2_addeVeto_20250414.txt,Under laser tuning : Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1564,2025-04-22T13:31:30,2025-04-22T14:46:21,4491,10003757,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1565,2025-04-22T14:46:32,2025-04-22T16:04:18,4666,10001645,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
-1566,2025-04-22T16:05:50,2025-04-22T18:01:30,6940,7160639,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] -> Under laser tuning,Production,,,,,auto,
+1566,2025-04-22T16:05:50,2025-04-22T18:01:30,6940,7160639,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] -> Under laser tuning,Unknown,,,,,auto,"title has ""->"""
 1567,2025-04-22T18:02:26,2025-04-22T19:31:48,5362,10003511,param/HYPS_production_woL2_20250413.txt,Lambda production [Trig: Production + T0xTOF/400],Production,,,,,auto,
 1568,2025-04-22T19:32:18,2025-04-22T21:02:12,5394,10002772,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1573,2025-04-22T21:17:01,2025-04-22T22:43:18,5177,10003235,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
@@ -824,9 +824,9 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 1597,2025-04-23T22:44:40,2025-04-23T22:44:51,11,3441,param/Clock_20250413.txt,Pedestal run [Trig: CLK 1kHz] -> JUNK,Junk,,,,,auto,title: junk
 1598,2025-04-23T22:45:39,2025-04-23T22:49:20,221,201606,param/Clock_20250413.txt,Pedestal run [Trig: CLK 1kHz],Pedestal,,,,,auto,
 1599,2025-04-23T22:50:24,2025-04-24T00:23:20,5576,10001467,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
-1600,2025-04-24T00:23:39,2025-04-24T00:46:02,1343,2214832,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->Laser tuning,Production,,,,,auto,
+1600,2025-04-24T00:23:39,2025-04-24T00:46:02,1343,2214832,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->Laser tuning,Unknown,,,,,auto,"title has ""->"""
 1601,2025-04-24T00:46:15,2025-04-24T01:29:22,2587,4312436,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
-1602,2025-04-24T01:29:33,2025-04-24T01:36:53,440,620495,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->laser tuning,Production,,,,,auto,
+1602,2025-04-24T01:29:33,2025-04-24T01:36:53,440,620495,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->laser tuning,Unknown,,,,,auto,"title has ""->"""
 1603,2025-04-24T01:37:06,2025-04-24T03:14:17,5831,10001391,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1604,2025-04-24T03:14:40,2025-04-24T04:47:31,5571,10004093,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1605,2025-04-24T04:47:41,2025-04-24T06:16:19,5318,10001508,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
@@ -850,14 +850,14 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 1623,2025-04-24T20:58:21,2025-04-24T22:42:06,6225,10002168,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1624,2025-04-24T22:43:13,2025-04-24T22:46:05,172,152712,param/Clock_20250413.txt,Pedestal run [Trig: CLK 1kHz],Pedestal,,,,,auto,
 1625,2025-04-24T22:46:43,2025-04-24T23:25:58,2355,3639937,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
-1626,2025-04-24T23:26:09,2025-04-24T23:31:43,334,473451,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] -> Under laser tuning,Production,,,,,auto,
+1626,2025-04-24T23:26:09,2025-04-24T23:31:43,334,473451,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] -> Under laser tuning,Unknown,,,,,auto,"title has ""->"""
 1627,2025-04-24T23:31:55,2025-04-25T00:27:24,3329,5269077,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
-1628,2025-04-25T00:27:36,2025-04-25T00:48:56,1280,1771270,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->laser tuning,Production,,,,,auto,
+1628,2025-04-25T00:27:36,2025-04-25T00:48:56,1280,1771270,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->laser tuning,Unknown,,,,,auto,"title has ""->"""
 1629,2025-04-25T00:49:07,2025-04-25T02:25:11,5764,10002291,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1630,2025-04-25T02:25:21,2025-04-25T02:26:19,58,0,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Junk,,,,,auto,0 events
 1631,2025-04-25T02:26:54,2025-04-25T04:02:31,5737,10003294,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1632,2025-04-25T04:02:42,2025-04-25T05:40:03,5841,10002614,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
-1633,2025-04-25T05:40:14,2025-04-25T05:50:57,643,1062519,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->laser tuning,Production,,,,,auto,
+1633,2025-04-25T05:40:14,2025-04-25T05:50:57,643,1062519,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->laser tuning,Unknown,,,,,auto,"title has ""->"""
 1634,2025-04-25T05:51:09,2025-04-25T07:35:08,6239,10000868,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1635,2025-04-25T07:35:19,2025-04-25T08:57:18,4919,7691702,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1636,2025-04-25T09:09:51,2025-04-25T09:32:53,1382,1916453,param/HYPS_production_woL2_addeVeto_20250414.txt,Under laser tuning : Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
@@ -872,13 +872,13 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 1647,2025-04-25T21:25:44,2025-04-25T23:04:34,5930,10001684,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1648,2025-04-25T23:05:24,2025-04-25T23:09:07,223,202004,param/Clock_20250413.txt,Pedestal run [Trig: CLK 1kHz],Pedestal,,,,,auto,
 1649,2025-04-25T23:09:57,2025-04-25T23:43:32,2015,3012890,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
-1650,2025-04-25T23:43:43,2025-04-25T23:48:30,287,365986,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->laser tuning,Production,,,,,auto,
+1650,2025-04-25T23:43:43,2025-04-25T23:48:30,287,365986,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->laser tuning,Unknown,,,,,auto,"title has ""->"""
 1651,2025-04-25T23:48:46,2025-04-25T23:49:14,28,0,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Junk,,,,,auto,0 events
 1652,2025-04-25T23:49:57,2025-04-26T01:29:11,5954,10000600,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1653,2025-04-26T01:29:25,2025-04-26T03:06:47,5842,10002467,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1654,2025-04-26T03:06:58,2025-04-26T04:50:57,6239,10002145,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1655,2025-04-26T04:51:08,2025-04-26T05:29:57,2329,3444067,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
-1656,2025-04-26T05:30:09,2025-04-26T05:50:42,1233,1313811,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->laser tuning,Production,,,,,auto,
+1656,2025-04-26T05:30:09,2025-04-26T05:50:42,1233,1313811,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->laser tuning,Unknown,,,,,auto,"title has ""->"""
 1657,2025-04-26T05:50:58,2025-04-26T05:51:25,27,0,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Junk,,,,,auto,0 events
 1658,2025-04-26T05:52:08,2025-04-26T07:44:34,6746,10000831,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1659,2025-04-26T07:44:45,2025-04-26T08:24:37,2392,3559126,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
@@ -900,7 +900,7 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 1678,2025-04-27T01:24:25,2025-04-27T03:07:58,6213,10003364,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1679,2025-04-27T03:08:08,2025-04-27T04:48:06,5998,10001471,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1680,2025-04-27T04:48:17,2025-04-27T06:32:37,6260,10003454,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
-1681,2025-04-27T06:32:47,2025-04-27T06:37:23,276,348547,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->laser tuning,Production,,,,,auto,
+1681,2025-04-27T06:32:47,2025-04-27T06:37:23,276,348547,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] ->laser tuning,Unknown,,,,,auto,"title has ""->"""
 1682,2025-04-27T06:37:37,2025-04-27T08:27:07,6570,10000935,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1683,2025-04-27T08:27:18,2025-04-27T08:28:39,81,82391,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1684,2025-04-27T08:28:58,2025-04-27T10:09:23,6025,10001064,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
@@ -936,11 +936,11 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 1714,2025-04-28T17:41:20,2025-04-28T18:23:22,2522,4067993,param/HYPS_production_woL2_20250413.txt,Lambda production [Trig: Production + T0xTOF/400],Production,,,,,auto,
 1715,2025-04-28T18:23:37,2025-04-28T20:11:39,6482,10001591,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1716,2025-04-28T20:11:49,2025-04-28T22:05:01,6792,10001992,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
-1717,2025-04-28T22:05:12,2025-04-29T00:00:20,6908,10001845,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130]->laser tuning,Production,,,,,auto,
+1717,2025-04-28T22:05:12,2025-04-29T00:00:20,6908,10001845,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130]->laser tuning,Unknown,,,,,auto,"title has ""->"""
 1718,2025-04-29T00:00:33,2025-04-29T00:01:01,28,0,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130]->laser tuning,Junk,,,,,auto,0 events
-1719,2025-04-29T00:01:54,2025-04-29T00:04:23,149,214671,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130]->laser tuning,Production,,,,,auto,
+1719,2025-04-29T00:01:54,2025-04-29T00:04:23,149,214671,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130]->laser tuning,Unknown,,,,,auto,"title has ""->"""
 1720,2025-04-29T00:04:37,2025-04-29T02:04:54,7217,10000757,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
-1721,2025-04-29T02:05:09,2025-04-29T02:06:55,106,132042,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130]->laser tuning,Production,,,,,auto,
+1721,2025-04-29T02:05:09,2025-04-29T02:06:55,106,132042,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130]->laser tuning,Unknown,,,,,auto,"title has ""->"""
 1722,2025-04-29T02:07:07,2025-04-29T03:57:47,6640,10001839,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1723,2025-04-29T03:58:00,2025-04-29T05:54:27,6987,10000933,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1724,2025-04-29T05:54:38,2025-04-29T07:51:21,7003,10001110,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
@@ -979,7 +979,7 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 1843,2025-05-05T16:54:25,2025-05-11T23:11:16,541011,11323518,param/CFTphi1xphi2_20250429.txt,CFT cosmic [Trig: phi1xphi2],Cosmic,,,,,auto,
 1844,2025-05-13T17:22:59,2025-05-14T13:12:20,71361,1486313,param/CFTphi1xphi2_20250429.txt,CFT cosmic [Trig: phi1xphi2],Cosmic,,,,,auto,
 1845,2025-05-14T13:14:14,2025-05-14T13:17:07,173,3451,param/CFTphi1xphi2_20250429.txt,CFT cosmic [Trig: phi1xphi2],Cosmic,,,,,auto,
-1848,2025-05-14T13:34:32,2025-05-14T13:52:32,1080,21312,param/CFTphi1xphi2_20250429.txt,CFT cosmic [Trig: phi1xphi2] -> Multiplicity Check,Cosmic,,,,,auto,
+1848,2025-05-14T13:34:32,2025-05-14T13:52:32,1080,21312,param/CFTphi1xphi2_20250429.txt,CFT cosmic [Trig: phi1xphi2] -> Multiplicity Check,Unknown,,,,,auto,"title has ""->"""
 1849,2025-05-14T14:01:45,2025-05-14T14:02:01,16,0,param/CFTphi1xphi2_20250429.txt,CFT cosmic [Trig: phi1xphi2] -> Multiplicity Check -> JUNK,Junk,,,,,auto,0 events
 1851,2025-05-14T14:18:45,2025-05-14T15:01:00,2535,4870,param/CFTphi1xphi2_20250429.txt,CFT cosmic [Trig: phi1xphi2],Cosmic,,,,,auto,
 1896,2025-05-16T21:12:51,2025-05-16T21:22:01,550,408648,param/2025May/LambdaProduction.txt,Lambda production [Trig: Production + T0x/eVetoxTOF],Production,,,,,auto,
@@ -1040,7 +1040,7 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 1962,2025-05-20T13:05:55,2025-05-20T13:27:58,1323,700890,param/2025May/LambdaProduction.txt,Lambda production [Trig: Production + T0x/eVetoxTOF] under laser tuning,Production,,,,,auto,
 1963,2025-05-20T13:28:14,2025-05-20T14:47:31,4757,7124379,param/2025May/LambdaProduction.txt,Lambda production [Trig: Production + T0x/eVetoxTOF],Production,,,,,auto,
 1964,2025-05-20T14:47:44,2025-05-20T14:49:17,93,0,param/2025May/LambdaProduction.txt,Lambda production [Trig: Production + T0x/eVetoxTOF],Junk,,,,,auto,0 events
-1965,2025-05-20T15:08:36,2025-05-20T15:08:48,12,4918,param/2025May/Clock.txt,Lambda production [Trig: Production + T0x/eVetoxTOF]n -> DAQ check,Unknown,,,,,auto,"title says production, trigger is not production"
+1965,2025-05-20T15:08:36,2025-05-20T15:08:48,12,4918,param/2025May/Clock.txt,Lambda production [Trig: Production + T0x/eVetoxTOF]n -> DAQ check,Unknown,,,,,auto,"title has ""->"""
 1966,2025-05-20T15:10:40,2025-05-20T15:28:57,1097,633004,param/2025May/LambdaProduction.txt,(Under Laser Tuning) Lambda production [Trig: Production + T0x/eVetoxTOF],Production,,,,,auto,
 1967,2025-05-20T15:29:09,2025-05-20T16:41:39,4350,6861351,param/2025May/LambdaProduction.txt,Lambda production [Trig: Production + T0x/eVetoxTOF],Production,,,,,auto,
 1968,2025-05-20T16:41:53,2025-05-20T16:48:03,370,448723,param/2025May/LambdaProduction.txt,(Under Laser Tuning) Lambda production [Trig: Production + T0x/eVetoxTOF],Production,,,,,auto,
@@ -1122,7 +1122,7 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 2044,2025-05-22T15:42:12,2025-05-22T15:45:07,175,153618,param/2025May/Clock.txt,"Pedestal Run w/o Laser, w/ MBS [Trig:CLK 1kHz]",Pedestal,,,off,,auto,
 2045,2025-05-22T15:45:36,2025-05-22T15:49:26,230,206114,param/2025May/Clock.txt,"Pedestal Run w/o Laser, w/o MBS [Trig:CLK 1kHz]",Pedestal,,,off,,auto,
 2046,2025-05-22T15:54:52,2025-05-22T18:25:58,9066,8021712,param/2025May/LambdaProduction.txt,During Expander Scan) Lambda Production [Trig: Production + T0x/eVetoxTOF],Production,,,,,auto,
-2047,2025-05-22T18:26:50,2025-05-22T18:36:34,584,823996,param/2025May/LambdaProduction.txt,(During Expander Scan) Lambda Production [Trig: Production + T0x/eVetoxTOF] -> eVeto check,Production,,,,,auto,
+2047,2025-05-22T18:26:50,2025-05-22T18:36:34,584,823996,param/2025May/LambdaProduction.txt,(During Expander Scan) Lambda Production [Trig: Production + T0x/eVetoxTOF] -> eVeto check,Unknown,,,,,auto,"title has ""->"""
 2048,2025-05-22T18:40:04,2025-05-22T20:59:34,8370,10003212,param/2025May/LambdaProduction.txt,(During Expander Scan) Lambda Production [Trig: Production + T0x/eVetoxTOF],Production,,,,,auto,
 2049,2025-05-22T21:07:31,2025-05-22T23:42:24,9293,10000360,param/2025May/LambdaProduction.txt,(During Expander Scan) Lambda Production [Trig: Production + T0x/eVetoxTOF],Production,,,,,auto,
 2050,2025-05-22T23:43:28,2025-05-23T00:28:53,2725,1538906,param/2025May/LambdaProduction.txt,(During Expander Scan) Lambda Production [Trig: Production + T0x/eVetoxTOF],Production,,,,,auto,
@@ -1226,7 +1226,7 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 2168,2025-05-27T06:18:59,2025-05-27T06:20:49,110,81703,param/2025May/LambdaProduction.txt,scaler check and Lambda production [trig:production + T0 x evetobar xTOF],Unknown,,,,,auto,"title has words of more than one data type: Production, Test"
 2169,2025-05-27T06:42:47,2025-05-27T06:43:21,34,0,param/2025May/LambdaProduction.txt,scaler check and Lambda production [trig:production + T0 x evetobar xTOF] -> trig check,Junk,,,,,auto,0 events
 2170,2025-05-27T06:43:31,2025-05-27T06:44:03,32,0,param/2025May/LambdaProduction.txt,scaler check and Lambda production [trig:production + T0 x evetobar xTOF] -> trig check,Junk,,,,,auto,0 events
-2171,2025-05-27T06:44:20,2025-05-27T06:44:41,21,10581,param/2025May/LambdaProduction.txt,scaler check and Lambda production [trig:production + T0 x evetobar xTOF] -> trig check,Unknown,,,,,auto,"title has words of more than one data type: Production, Test"
+2171,2025-05-27T06:44:20,2025-05-27T06:44:41,21,10581,param/2025May/LambdaProduction.txt,scaler check and Lambda production [trig:production + T0 x evetobar xTOF] -> trig check,Unknown,,,,,auto,"title has ""->"""
 2172,2025-05-27T06:46:19,2025-05-27T06:46:52,33,0,param/2025May/Clock.txt,pedestal run w/laser [trig: Clock 1kHz],Junk,,,on,,auto,0 events
 2173,2025-05-27T06:47:06,2025-05-27T06:48:29,83,0,param/2025May/Clock.txt,pedestal run w/laser [trig: Clock 1kHz],Junk,,,on,,auto,0 events
 2174,2025-05-27T06:48:39,2025-05-27T06:49:07,28,0,param/2025May/Clock.txt,pedestal run w/laser [trig: Clock 1kHz],Junk,,,on,,auto,0 events
@@ -1886,10 +1886,10 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 3110,2025-10-11T22:01:01,2025-10-11T22:01:23,22,0,param/2025Oct/TriggerCheck.txt,Trigger check -> JUNK,Junk,,,,,auto,0 events
 3111,2025-10-11T22:01:43,2025-10-11T22:04:37,174,664120,param/2025Oct/TriggerCheck.txt,Trigger check,Test,,,,,auto,
 3112,2025-10-11T22:15:46,2025-10-11T22:16:26,40,0,param/2025Oct/LambdaProduction.txt,Check,Junk,,,,,auto,0 events
-3123,2025-10-11T23:07:32,2025-10-11T23:16:19,527,836249,param/2025Oct/LambdaProduction.txt,"Lambda Production, A-mode, Pol=Vertical [Trig: Production] -> Laser Tuning",Production,,,,,auto,
+3123,2025-10-11T23:07:32,2025-10-11T23:16:19,527,836249,param/2025Oct/LambdaProduction.txt,"Lambda Production, A-mode, Pol=Vertical [Trig: Production] -> Laser Tuning",Unknown,,,,,auto,"title has ""->"""
 3124,2025-10-11T23:16:39,2025-10-11T23:18:03,84,0,param/2025Oct/LambdaProduction.txt,"Lambda Production, A-mode, Pol=Vertical [Trig: Production] -> JUNK",Junk,,,,,auto,0 events
-3133,2025-10-11T23:51:49,2025-10-12T00:11:15,1166,1216716,param/2025Oct/LambdaProduction.txt,"Lambda production, A-mode, Pol=Vertical [Trig: Production] -> Laser Tuning",Production,,,,,auto,
-3134,2025-10-12T00:11:24,2025-10-12T00:19:05,461,480609,param/2025Oct/LambdaProduction.txt,"Lambda production, A-mode, Pol=Vertical [Trig: Production] -> DAQ Eff. check",Production,,,,,auto,
+3133,2025-10-11T23:51:49,2025-10-12T00:11:15,1166,1216716,param/2025Oct/LambdaProduction.txt,"Lambda production, A-mode, Pol=Vertical [Trig: Production] -> Laser Tuning",Unknown,,,,,auto,"title has ""->"""
+3134,2025-10-12T00:11:24,2025-10-12T00:19:05,461,480609,param/2025Oct/LambdaProduction.txt,"Lambda production, A-mode, Pol=Vertical [Trig: Production] -> DAQ Eff. check",Unknown,,,,,auto,"title has ""->"""
 3135,2025-10-12T00:21:11,2025-10-12T00:50:07,1736,5000519,param/2025Oct/LambdaProduction.txt,"Lambda production, A-mode, Pol=Vertical [Trig: Production]",Production,,,,,auto,
 3136,2025-10-12T00:50:17,2025-10-12T01:18:02,1665,5003112,param/2025Oct/LambdaProduction.txt,"Lambda production, A-mode, Pol=Vertical [Trig: Production]",Production,,,,,auto,
 3137,2025-10-12T01:18:11,2025-10-12T01:46:52,1721,5002409,param/2025Oct/LambdaProduction.txt,"Lambda production, A-mode, Pol=Vertical [Trig: Production]",Production,,,,,auto,
@@ -1900,8 +1900,8 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 3148,2025-10-12T04:12:09,2025-10-12T04:13:31,82,186361,param/2025Oct/LambdaProduction.txt,"(Under Laser Tuning) Lambda Production, A-mode, Pol=Vertical [Trig: Production]",Production,,,,,auto,
 3149,2025-10-12T04:13:41,2025-10-12T04:45:23,1902,4454123,param/2025Oct/LambdaProduction.txt,"Lambda Production, A-mode, Pol=Vertical [Trig: Production]",Production,,,,,auto,
 3150,2025-10-12T04:46:14,2025-10-12T04:55:08,534,903189,param/2025Oct/LambdaProduction.txt,"(Under Laser Tuning) Lambda Production, A-mode, Pol=Vertical [Trig: Production]",Production,,,,,auto,
-3151,2025-10-12T04:55:19,2025-10-12T06:18:51,5012,10001112,param/2025Oct/LambdaProduction.txt,"Lambda Production, A-mode, Pol=Vertical [Trig: Production] -> Under Laser Tuning",Production,,,,,auto,
-3152,2025-10-12T06:19:20,2025-10-12T06:21:08,108,238621,param/2025Oct/LambdaProduction.txt,"Lambda Production, A-mode, Pol=Vertical [Trig: Production] -> Under Laser Tuning",Production,,,,,auto,
+3151,2025-10-12T04:55:19,2025-10-12T06:18:51,5012,10001112,param/2025Oct/LambdaProduction.txt,"Lambda Production, A-mode, Pol=Vertical [Trig: Production] -> Under Laser Tuning",Unknown,,,,,auto,"title has ""->"""
+3152,2025-10-12T06:19:20,2025-10-12T06:21:08,108,238621,param/2025Oct/LambdaProduction.txt,"Lambda Production, A-mode, Pol=Vertical [Trig: Production] -> Under Laser Tuning",Unknown,,,,,auto,"title has ""->"""
 3153,2025-10-12T06:21:33,2025-10-12T06:54:22,1969,4337367,param/2025Oct/LambdaProduction.txt,"Lambda Production, A-mode, Pol=Vertical [Trig: Production]",Production,,,,,auto,
 3154,2025-10-12T06:55:09,2025-10-12T07:00:27,318,446249,param/2025Oct/LambdaProduction.txt,"(Under laser tuning)Lambda Production, A-mode, Pol=Vertical [Trig: Production]",Production,,,,,auto,
 3155,2025-10-12T07:00:49,2025-10-12T07:38:25,2256,5001192,param/2025Oct/LambdaProduction.txt,"Lambda Production, A-mode, Pol=Vertical [Trig: Production]",Production,,,,,auto,
@@ -3309,7 +3309,7 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 4617,2026-02-09T15:35:47,2026-02-09T16:56:13,4826,10002699,param/LambdaProduction.txt,"Lambda Production, A-mode, Pol=Vertical [Trig: Lambda Production]",Production,,,,,auto,
 4618,2026-02-09T16:56:23,2026-02-09T17:16:18,1195,1894736,param/LambdaProduction.txt,"Lambda Production, A-mode, Pol=Vertical [Trig: Lambda Production]",Production,,,,,auto,
 4626,2026-02-09T17:53:18,2026-02-09T18:02:57,579,1360487,param/LambdaProduction.txt,"Lambda Production, A-mode, Pol=Vertical [Trig: Lambda Production]",Production,,,,,auto,
-4627,2026-02-09T18:03:21,2026-02-09T18:03:47,26,35960,param/LambdaProduction.txt,"Lambda Production, A-mode, Pol=Vertical [Trig: Lambda Production] -> DAQ check",Production,,,,,auto,
+4627,2026-02-09T18:03:21,2026-02-09T18:03:47,26,35960,param/LambdaProduction.txt,"Lambda Production, A-mode, Pol=Vertical [Trig: Lambda Production] -> DAQ check",Unknown,,,,,auto,"title has ""->"""
 4628,2026-02-09T18:05:24,2026-02-09T19:25:35,4811,10002453,param/LambdaProduction.txt,"Lambda Production, A-mode, Pol=Vertical [Trig: Lambda Production]",Production,,,,,auto,
 4629,2026-02-09T19:25:46,2026-02-09T20:42:56,4630,10003998,param/LambdaProduction.txt,"Lambda Production, A-mode, Pol=Vertical [Trig: Lambda Production]",Production,,,,,auto,
 4630,2026-02-09T20:43:07,2026-02-09T21:59:30,4583,10003049,param/LambdaProduction.txt,"Lambda Production, A-mode, Pol=Vertical [Trig: Lambda Production]",Production,,,,,auto,
@@ -3465,7 +3465,7 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 4780,2026-02-17T18:43:20,2026-02-17T19:48:00,3880,10000457,param/LambdaProduction.txt,"Lambda Production, H-mode, Pol=Vertical [Trig: Lambda Production]",Production,,,,,auto,
 4781,2026-02-17T19:48:11,2026-02-17T20:56:05,4074,10003257,param/LambdaProduction.txt,"Lambda Production, H-mode, Pol=Vertical [Trig: Lambda Production]",Production,,,,,auto,
 4782,2026-02-17T20:56:15,2026-02-17T22:11:05,4490,10001586,param/LambdaProduction.txt,"Lambda Production, H-mode, Pol=Vertical [Trig: Lambda Production]",Production,,,,,auto,
-4783,2026-02-17T22:11:15,2026-02-17T22:15:31,256,416327,param/LambdaProduction.txt,"Lambda Production, H-mode, Pol=Vertical [Trig: Lambda Production] -> Laser down",Production,,,,,auto,
+4783,2026-02-17T22:11:15,2026-02-17T22:15:31,256,416327,param/LambdaProduction.txt,"Lambda Production, H-mode, Pol=Vertical [Trig: Lambda Production] -> Laser down",Unknown,,,,,auto,"title has ""->"""
 4784,2026-02-17T22:51:36,2026-02-18T00:03:05,4289,10003018,param/LambdaProduction.txt,"Lambda Production, H-mode, Pol=Vertical [Trig: Lambda Production]",Production,,,,,auto,
 4785,2026-02-18T00:03:16,2026-02-18T01:10:45,4049,10003666,param/LambdaProduction.txt,"Lambda Production, H-mode, Pol=Vertical [Trig: Lambda Production]",Production,,,,,auto,
 4786,2026-02-18T01:10:56,2026-02-18T02:20:58,4202,10004631,param/LambdaProduction.txt,"Lambda Production, H-mode, Pol=Vertical [Trig: Lambda Production]",Production,,,,,auto,
@@ -4317,8 +4317,8 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 5826,2026-05-30T09:39:23,2026-05-30T10:54:51,4528,10003871,param/LambdaProduction.txt,"Lambda Production, H-mode, Pol=Vertical [Trig: Lambda Production]",Production,,,,,auto,
 5827,2026-05-30T10:56:33,2026-05-30T11:46:50,3017,6529160,param/LambdaProduction.txt,"Lambda Production, H-mode, Pol=Vertical [Trig: Lambda Production]",Production,,,,,auto,
 5828,2026-05-30T11:48:17,2026-05-30T12:17:44,1767,3856453,param/LambdaProduction.txt,"Lambda Production, H-mode, Pol=Vertical [Trig: Lambda Production]",Production,,,,,auto,
-5829,2026-05-30T12:17:55,2026-05-30T12:18:41,46,49069,param/LambdaProduction.txt,"Lambda Production, H-mode, Pol=Vertical [Trig: Lambda Production] -> DAQ check",Production,,,,,auto,
-5830,2026-05-30T12:19:00,2026-05-30T12:27:45,525,1154931,param/LambdaProduction.txt,"Lambda Production, H-mode, Pol=Vertical [Trig: Lambda Production] -> DAQ check",Production,,,,,auto,
+5829,2026-05-30T12:17:55,2026-05-30T12:18:41,46,49069,param/LambdaProduction.txt,"Lambda Production, H-mode, Pol=Vertical [Trig: Lambda Production] -> DAQ check",Unknown,,,,,auto,"title has ""->"""
+5830,2026-05-30T12:19:00,2026-05-30T12:27:45,525,1154931,param/LambdaProduction.txt,"Lambda Production, H-mode, Pol=Vertical [Trig: Lambda Production] -> DAQ check",Unknown,,,,,auto,"title has ""->"""
 5831,2026-05-30T12:27:57,2026-05-30T13:44:47,4610,10093781,param/LambdaProduction.txt,"Lambda Production, H-mode, Pol=Vertical [Trig: Lambda Production]",Production,,,,,auto,
 5832,2026-05-30T13:45:08,2026-05-30T15:01:38,4590,10001919,param/LambdaProduction.txt,"Lambda Production, H-mode, Pol=Vertical [Trig: Lambda Production]",Production,,,,,auto,
 5833,2026-05-30T15:01:50,2026-05-30T16:19:00,4630,10003767,param/LambdaProduction.txt,"Lambda Production, H-mode, Pol=Vertical [Trig: Lambda Production]",Production,,,,,auto,
@@ -4644,7 +4644,7 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 6154,2026-06-16T10:17:08,2026-06-16T10:20:50,222,201729,param/CLK_1kHz.txt,Pedestal run w/o Laser [Trig: CLK 1kHz],Pedestal,,,off,,auto,
 6155,2026-06-16T10:27:14,2026-06-16T10:31:07,233,206468,param/CLK_1kHz.txt,Pedestal run w/ Laser [Trig: CLK 1kHz],Pedestal,,,on,,auto,
 6156,2026-06-16T10:32:14,2026-06-16T10:58:04,1550,3488390,param/LambdaProduction.txt,"Lambda Production, D-mode, Pol=Vertical [Trig: Lambda Production]",Production,,,,,auto,
-6157,2026-06-16T10:58:51,2026-06-16T11:05:41,410,852022,param/LambdaProduction.txt,"Lambda Production, D-mode, Pol=Vertical [Trig: Lambda Production] -> Under Trig. rate check",Production,,,,,auto,
+6157,2026-06-16T10:58:51,2026-06-16T11:05:41,410,852022,param/LambdaProduction.txt,"Lambda Production, D-mode, Pol=Vertical [Trig: Lambda Production] -> Under Trig. rate check",Unknown,,,,,auto,"title has ""->"""
 6158,2026-06-16T11:05:52,2026-06-16T12:22:07,4575,10003207,param/LambdaProduction.txt,"Lambda Production, D-mode, Pol=Vertical [Trig: Lambda Production]",Production,,,,,auto,
 6159,2026-06-16T12:22:18,2026-06-16T13:37:08,4490,10002664,param/LambdaProduction.txt,"Lambda Production, D-mode, Pol=Vertical [Trig: Lambda Production]",Production,,,,,auto,
 6160,2026-06-16T13:37:18,2026-06-16T13:37:54,36,28283,param/LambdaProduction.txt,"Lambda Production, D-mode, Pol=Vertical [Trig: Lambda Production] -> JUNK",Junk,,,,,auto,title: junk
@@ -5348,12 +5348,12 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 6912,2026-09-28T12:12:05,2026-09-28T12:12:41,36,0,param/CLK_1kHz.txt,RAYRAW test new FW [Trig:TOFOR],Junk,,,,,auto,0 events
 6913,2026-09-28T12:13:12,2026-09-28T12:15:36,144,362271,param/CLK_1kHz.txt,RAYRAW test new FW [Trig:TOFOR],Test,,,,,auto,
 6916,2026-09-28T13:50:37,2026-09-28T14:03:09,752,2113194,param/CLK_1kHz.txt,RAYRAW test new FW [Trig:TOFOR],Test,,,,,auto,
-6932,2026-09-29T00:03:05,2026-09-29T00:03:31,26,12614,param/CLK_1kHz.txt,RAYRAW test rayraw-1->v1 rayraw-2->v2[Trig:CLK1kHz],Test,,,,,auto,
+6932,2026-09-29T00:03:05,2026-09-29T00:03:31,26,12614,param/CLK_1kHz.txt,RAYRAW test rayraw-1->v1 rayraw-2->v2[Trig:CLK1kHz],Unknown,,,,,auto,"title has ""->"""
 6933,2026-09-29T04:47:39,2026-09-29T04:48:05,26,0,param/CLK_1kHz.txt,RAYRAW test rayraw-1->v1 rayraw-2->v2 [Trig: CLK 1kHz],Junk,,,,,auto,0 events
-6935,2026-09-29T04:57:11,2026-09-29T10:03:54,18403,8679,param/CLK_1kHz.txt,RAYRAW test rayraw-1->v1 rayraw-2->v2 [Trig: CLK 1kHz],Test,,,,,auto,
-6944,2026-09-29T13:51:30,2026-09-29T13:52:44,74,36423,param/CLK_1kHz.txt,RAYRAW test rayraw-trg-alpha rayraw-1->v2 rayraw-2->v2 [Trig: CLK 1kHz],Test,,,,,auto,
-6945,2026-09-29T13:59:35,2026-09-29T14:00:08,33,22898,param/CLK_1kHz.txt,RAYRAW test rayraw-trg-alpha rayraw-1->v2 rayraw-2->v2 [Trig: CLK 1kHz],Test,,,,,auto,
-6946,2026-09-29T14:19:47,2026-09-29T14:22:00,133,103319,param/CLK_1kHz.txt,RAYRAW test rayraw-trg-bugfix rayraw-1->v2 rayraw-2->v2 [Trig: CLK 1kHz],Test,,,,,auto,
+6935,2026-09-29T04:57:11,2026-09-29T10:03:54,18403,8679,param/CLK_1kHz.txt,RAYRAW test rayraw-1->v1 rayraw-2->v2 [Trig: CLK 1kHz],Unknown,,,,,auto,"title has ""->"""
+6944,2026-09-29T13:51:30,2026-09-29T13:52:44,74,36423,param/CLK_1kHz.txt,RAYRAW test rayraw-trg-alpha rayraw-1->v2 rayraw-2->v2 [Trig: CLK 1kHz],Unknown,,,,,auto,"title has ""->"""
+6945,2026-09-29T13:59:35,2026-09-29T14:00:08,33,22898,param/CLK_1kHz.txt,RAYRAW test rayraw-trg-alpha rayraw-1->v2 rayraw-2->v2 [Trig: CLK 1kHz],Unknown,,,,,auto,"title has ""->"""
+6946,2026-09-29T14:19:47,2026-09-29T14:22:00,133,103319,param/CLK_1kHz.txt,RAYRAW test rayraw-trg-bugfix rayraw-1->v2 rayraw-2->v2 [Trig: CLK 1kHz],Unknown,,,,,auto,"title has ""->"""
 6947,2026-09-29T14:47:19,2026-09-29T14:57:15,596,0,param/CFT.txt,RAYRAW test Phi34 rayraw-trg-bugfix v2 [Trig: CFTOR],Junk,,,,,auto,0 events
 6948,2026-09-29T15:15:47,2026-09-29T15:18:29,162,26729,param/CFT.txt,RAYRAW test Phi34 rayraw-trg-bugfix v2 [Trig: CFTOR],Test,,,,,auto,
 6968,2026-09-29T22:13:16,2026-09-29T23:11:52,3516,602180,param/CFT.txt,RAYRAW cosmic [Trig: CFT],Cosmic,,,,,auto,

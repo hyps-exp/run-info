@@ -93,8 +93,9 @@ titles of real runs with the right answer.
    run without stop time is judged by its events only.) The
    two numbers are `LONG_JUNK_EVENTS` and `LONG_JUNK_SECONDS` in
    `module/runinfo.py`.
-3. "junk" is in the title but is not the last word ("-> JUNK?"):
-   `Unknown`.
+3. "junk" is in the title but is not the last word ("-> JUNK?"), or the
+   title has "->" ("-> DAQ check", "->laser tuning"): `Unknown`. What is
+   added after "->" may change what the run is.
 4. The body of the title names the production trigger ("Production
    trigger", "production only trigger", "Production trig"): `Unknown`.
 5. The body has no word of the first table below, or the words of two or
@@ -166,6 +167,7 @@ with an override is no longer in it. Do not edit the file.
 |---|---|
 | `title says junk, but the run is long` | rule 2 |
 | `title has "junk", but not as the last word` | rule 3 |
+| `title has "->"` | rule 3 |
 | `title names the production trigger, which does not tell the data type` | rule 4 |
 | `title has no word that tells the data type` | rule 5 |
 | `title has words of more than one data type: ...` | rule 5 |
@@ -278,10 +280,6 @@ change = [
 
 - the number of runs with data type `Unknown` (the runs are in
   `unknown_runs.toml`)
-- runs with a remark after "->" in the title (the arrow at the start, or
-  after a space, "]" or ")"), such as "-> DAQ check", whose type was
-  guessed and is not `Junk` or `Unknown` (the remark is not used; an
-  override of `data_type` ends the warning)
 - production runs with magnet off
 - production runs outside the periods of `filling.toml` or
   `polarization.toml`

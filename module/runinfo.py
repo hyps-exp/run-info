@@ -158,8 +158,6 @@ RE_TRIGGER_PART = re.compile(
 RE_TRIGGER_NAME = re.compile(r'production(?:[\s_]+only)?\s+trig', re.I)
 # words that tell a condition of the run and not what the run is for
 RE_CONDITION = re.compile(r'expander\s+scan', re.I)
-# a remark added after the title, such as "-> DAQ check"
-RE_ARROW = re.compile(r'(?:^|[\s\])])-+>\s*\S')
 # The words that tell the data type. The body must have the words of one
 # data type only.
 KEYWORDS = (
@@ -289,6 +287,10 @@ def guess_data_type(run: Run) -> tuple[str, str]:
     if 'junk' in run.title.lower():
         # "JUNK?", "junk removed": a person has to decide
         return 'Unknown', 'title has "junk", but not as the last word'
+    if '->' in run.title:
+        # "-> DAQ check", "-> under laser tuning": something was added to
+        # the title, which may change what the run is
+        return 'Unknown', 'title has "->"'
     body = title_body(run.title)
     if RE_TRIGGER_NAME.search(body):
         return 'Unknown', ('title names the production trigger, which does '
@@ -614,12 +616,6 @@ def find_warnings(runs: dict[int, Run]) -> list[tuple[str, list[int]]]:
     for run in runs.values():
         if not run.included:
             continue
-        if run.data_type_source == 'auto' \
-                and run.data_type not in ('Junk', 'Unknown') \
-                and RE_ARROW.search(run.title):
-            add('runs with a remark after "->" in the title (not used; set '
-                f'the data type in {CONFIG_DIR}/override.toml if it is '
-                'wrong)', run)
         if run.data_type != 'Production':
             continue
         if run.magnet == 'off':

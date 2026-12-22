@@ -95,6 +95,12 @@ GUESS = [
     # a long run with "junk" may hold good data: a person has to decide
     ('Lambda production, H-mode, pol: vertical [Trig: LambdaProduction_wCLK]'
      ' --> Junk', P, 500000, 'Unknown', '', ''),
+    # "->" that is not followed by "junk": a person has to decide
+    ('Lambda Production, A-mode, Pol=Vertical [Trig: Lambda Production] '
+     '-> DAQ check', P, 100, 'Unknown', '', ''),
+    ('Lambda production [Trig: Production + T0x/eVetoxTOF/130]->laser tuning',
+     'param/LambdaProduction.txt', 100, 'Unknown', '', ''),
+    ('RAYRAW test rayraw-1->v1', '', 100, 'Unknown', '', ''),
     # "junk" that is not the last word: a person has to decide
     ('trigger check ->JUNK?', '', 100, 'Unknown', '', ''),
     ('junk removed, Lambda production', P, 100, 'Unknown', '', ''),
@@ -182,6 +188,7 @@ class GuessTest(unittest.TestCase):
             ('x -> JUNK', '', 5, 'title: junk'),
             ('x -> JUNK?', '', 5,
              'title has "junk", but not as the last word'),
+            ('Lambda production -> DAQ check', P, 5, 'title has "->"'),
             ('T0xTOF', '', 5, 'title has no word that tells the data type'),
             ('Production_CFT check', P, 5,
              'title has words of more than one data type: Production, Test'),
@@ -354,17 +361,7 @@ class FileTest(unittest.TestCase):
         self.assertEqual(len(load_all(self.dir)[0]), 21)
 
     def test_warnings(self):
-        text = (self.dir / 'runsummary.csv').read_text().replace(
-            '4,2026-01/01-00:04:00,2026-01/01-00:04:30,'
-            'Lambda production A-mode vertical',
-            '4,2026-01/01-00:04:00,2026-01/01-00:04:30,'
-            'Lambda production A-mode vertical [Trig: P] -> DAQ check')
-        text = text.replace(
-            '5,2026-01/01-00:05:00,2026-01/01-00:05:30,'
-            'Lambda production A-mode vertical',
-            '5,2026-01/01-00:05:00,2026-01/01-00:05:30,'
-            'RAYRAW test rayraw-1->v1')
-        self.write('runsummary.csv', text)
+        text = (self.dir / 'runsummary.csv').read_text()
         self.write('filling.toml',
                    'filling = [{ runs = [1, 20], mode = "H" }]\n')
         self.write('polarization.toml', 'polarization = ['
@@ -381,10 +378,9 @@ class FileTest(unittest.TestCase):
         warnings = dict(find_warnings(runs))
         # a part of the text of each warning -> its runs
         expected = {
-            'a remark after "->"': [4],
             'production runs with magnet off': [6],
-            'another mode': [1, 2, 3, 4, 6] + list(range(8, 21)),
-            'another polarization': [1, 2, 3, 4, 6, 8, 9, 10],
+            'another mode': list(range(1, 7)) + list(range(8, 21)),
+            'another polarization': [1, 2, 3, 4, 5, 6, 8, 9, 10],
             'outside the periods of polarization.toml': list(range(11, 21)),
         }
         self.assertEqual(len(warnings), len(expected), warnings)
