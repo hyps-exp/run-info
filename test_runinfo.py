@@ -14,9 +14,9 @@ import tomllib
 import unittest
 from pathlib import Path
 
-from module.runinfo import (InputError, Run, find_warnings,
-                            format_warning, guess_from_title, load_all, read_entries,
-                            unknown_runs, write_unknown_runs)
+from module.runinfo import (CONFIG_DIR, InputError, Run, find_warnings,
+                            format_warning, guess_from_title, load_all,
+                            read_entries, unknown_runs, write_unknown_runs)
 
 P = 'param/LambdaProduction_wCLK.txt'
 CLK = 'param/CLK_1kHz.txt'
@@ -224,7 +224,12 @@ class FileTest(unittest.TestCase):
         self.tmp.cleanup()
 
     def write(self, name, text):
-        (self.dir / name).write_text(text)
+        """Write runsummary.csv, or a file written by hand in config/."""
+        path = self.dir / name
+        if name.endswith('.toml'):
+            path = self.dir / CONFIG_DIR / name
+            path.parent.mkdir(exist_ok=True)
+        path.write_text(text)
 
     def test_right_files(self):
         self.write('filling.toml', 'filling = [\n'
@@ -297,7 +302,7 @@ class FileTest(unittest.TestCase):
             with self.subTest(text=text):
                 with self.assertRaises(InputError):
                     load_all(self.dir)
-            (self.dir / name).unlink()
+            (self.dir / CONFIG_DIR / name).unlink()
 
     def test_notes(self):
         # run 3: guessed Unknown, with a reason
@@ -428,6 +433,15 @@ class FileTest(unittest.TestCase):
         self.assertEqual(write_unknown_runs(path, load_all(self.dir)[0]), 1)
         with open(path, 'rb') as f:
             self.assertNotIn('events', tomllib.load(f)['unknown'][0])
+
+    def test_file_in_old_place(self):
+        for name in ('filling.toml', 'polarization.toml', 'override.toml',
+                     'changes.toml'):
+            (self.dir / name).write_text('')
+            with self.subTest(name=name):
+                with self.assertRaisesRegex(InputError, f'^{name}: found in'):
+                    load_all(self.dir)
+            (self.dir / name).unlink()
 
     def test_no_file(self):
         self.assertEqual(read_entries(self.dir, 'override.toml'), [])

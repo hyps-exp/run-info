@@ -1,6 +1,6 @@
 # Runs whose data type is Unknown. Written by generate_runinfo.py;
 # do not edit. Look at each run and set its data type in
-# override.toml, such as
+# config/override.toml, such as
 #   { runs = [1234], data_type = "Production", note = "why" },
 #
 # 412 runs

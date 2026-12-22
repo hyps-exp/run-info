@@ -3,18 +3,19 @@
 
 Inputs (in the directory given with -d, default: the directory of this
 script):
-    runsummary.csv  run summary exported from the DAQ database
-    filling.toml    periods of the accelerator filling mode
-    polarization.toml  periods of the laser polarization
-    override.toml   corrections of single runs
-    changes.toml    record of hardware changes
+    runsummary.csv            run summary exported from the DAQ database
+    config/filling.toml       periods of the accelerator filling mode
+    config/polarization.toml  periods of the laser polarization
+    config/override.toml      corrections of single runs
+    config/changes.toml       record of hardware changes
 Outputs:
     runinfo.csv        one line for each run taken with the recorder
     unknown_runs.toml  the runs whose data type could not be told, with
-                       the reason; set their data type in override.toml
+                       the reason; set their data type in
+                       config/override.toml
 
 The inputs are checked first. If one is wrong, nothing is written. How to
-write the four TOML files is described in README.md.
+write the four TOML files in config/ is described in README.md.
 
 Examples:
     ./generate_runinfo.py
@@ -75,7 +76,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     print(f'wrote {n} runs to {path}')
     if n_unknown:
         print(f'warning: {n_unknown} runs with data type Unknown; see '
-              f'{unknown_path} and set their data type in override.toml',
+              f'{unknown_path} and set their data type in '
+              'config/override.toml',
               file=sys.stderr)
     return 0
 

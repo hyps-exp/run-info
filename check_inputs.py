@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Check the inputs of the run info. Nothing is written.
 
-The same check as in generate_runinfo.py is done on runsummary.csv,
-filling.toml, polarization.toml, override.toml and changes.toml. Then the
-number of runs of each data type and the warnings are printed. If an input
-is wrong, one line tells the file and the number of the entry, and the exit
-code is 1.
+The same check as in generate_runinfo.py is done on runsummary.csv and on
+the files in config/: filling.toml, polarization.toml, override.toml and
+changes.toml. Then the number of runs of each data type and the warnings
+are printed. If an input is wrong, one line tells the file and the number
+of the entry, and the exit code is 1.
 
 A warning tells the number of runs and the first and the last of them.
 With -l it lists all of them.

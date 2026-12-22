@@ -26,6 +26,8 @@ FILLING_MODES = ('A', 'B', 'C', 'D', 'F', 'H')
 POLARIZATIONS = ('vertical', 'horizontal')
 ON_OFF = ('on', 'off')
 OPEN_ENDED = -1
+# the directory of the files written by hand (FORMATS)
+CONFIG_DIR = 'config'
 # A run with "junk" in its title that is this long may hold good data; a
 # person has to decide. The trigger rate is 2.5 kHz at most and can be as
 # low as 800 Hz, so both the events and the time are looked at.
@@ -414,8 +416,12 @@ def read_entries(directory: Path, name: str) -> list[dict[str, Any]]:
     Only what the file tells by itself is checked here: the table, the
     keys and their values.
     """
-    path = directory / name
+    path = directory / CONFIG_DIR / name
     form = FORMATS[name]
+    if (directory / name).exists():
+        # a file left in the old place would not be read, without a word
+        raise InputError(f'{name}: found in {directory}; the file that is '
+                         f'read is {CONFIG_DIR}/{name}')
     if not path.exists():
         return []
     try:
@@ -611,8 +617,9 @@ def find_warnings(runs: dict[int, Run]) -> list[tuple[str, list[int]]]:
         if run.data_type_source == 'auto' \
                 and run.data_type not in ('Junk', 'Unknown') \
                 and RE_ARROW.search(run.title):
-            add('runs with a remark after "->" in the title (not used; '
-                'set the data type in override.toml if it is wrong)', run)
+            add('runs with a remark after "->" in the title (not used; set '
+                f'the data type in {CONFIG_DIR}/override.toml if it is '
+                'wrong)', run)
         if run.data_type != 'Production':
             continue
         if run.magnet == 'off':
@@ -696,7 +703,7 @@ def write_unknown_runs(path: Path, runs: dict[int, Run]) -> int:
     lines = [
         '# Runs whose data type is Unknown. Written by generate_runinfo.py;',
         '# do not edit. Look at each run and set its data type in',
-        '# override.toml, such as',
+        f'# {CONFIG_DIR}/override.toml, such as',
         '#   { runs = [1234], data_type = "Production", note = "why" },',
         '#',
         f'# {len(unknown)} runs',

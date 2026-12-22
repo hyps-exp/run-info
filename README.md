@@ -2,15 +2,15 @@
 
 `generate_runinfo.py` makes `runinfo.csv`, a table with one line for each
 DAQ run taken with the recorder, from the DAQ run summary and four files
-written by hand.
+written by hand, which are in the directory `config`.
 
 | file | written by | content |
 |---|---|---|
 | `runsummary.csv` | DAQ database | run summary of all runs; do not edit |
-| `filling.toml` | hand | periods of the accelerator filling mode |
-| `polarization.toml` | hand | periods of the laser polarization |
-| `override.toml` | hand | corrections of single runs |
-| `changes.toml` | hand | record of hardware changes |
+| `config/filling.toml` | hand | periods of the accelerator filling mode |
+| `config/polarization.toml` | hand | periods of the laser polarization |
+| `config/override.toml` | hand | corrections of single runs |
+| `config/changes.toml` | hand | record of hardware changes |
 | `runinfo.csv` | `generate_runinfo.py` | the run info; do not edit |
 | `unknown_runs.toml` | `generate_runinfo.py` | the runs whose data type is `Unknown`, with the reason; do not edit |
 
@@ -158,7 +158,7 @@ events = 1653
 
 `events` is left out for a run taken without the recorder.
 
-Look at each run, write its data type to `override.toml`, and run
+Look at each run, write its data type to `config/override.toml`, and run
 `generate_runinfo.py` again. The file is written again each time; a run
 with an override is no longer in it. Do not edit the file.
 
@@ -186,6 +186,11 @@ words that are not in this table ("w/ Magnet and Laser"); their column
 stays empty. "MBS" is not the magnet.
 
 ## Files written by hand
+
+The four files are in the directory `config` (`CONFIG_DIR` in
+`module/runinfo.py`). A file that does not exist is read as a file without
+entries. A file with one of the four names next to `runsummary.csv`, not
+in `config`, is an error: it would not be read.
 
 Their format is defined in one place, `FORMATS` in `module/runinfo.py`,
 and checked by `read_entries`. A key that is not listed below is an error.
