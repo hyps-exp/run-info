@@ -3,7 +3,7 @@
 # override.toml, such as
 #   { runs = [1234], data_type = "Production", note = "why" },
 #
-# 410 runs
+# 412 runs
 
 [[unknown]]
 run = 9
@@ -2344,6 +2344,13 @@ trigger_param = "param/T0xTOF_woL2_20250413.txt"
 events = 5006891
 
 [[unknown]]
+run = 1337
+reason = "title names the production trigger, which does not tell the data type"
+title = "Magnet off production only trigger"
+trigger_param = "param/HYPS_production_only_woL2_20250413.txt"
+events = 5005678
+
+[[unknown]]
 run = 1380
 reason = "title says junk, but the run is long"
 title = "Lambda production [Trig: Production + T0x/eVetoxTOF/130] -> JUNK"
@@ -2636,6 +2643,13 @@ reason = "title has words of more than one data type: Production, Test"
 title = "(rate check)Lambda production [Trig: Production_CFT.txt]"
 trigger_param = "param/2025July/LambdaProduction_CFT.txt"
 events = 254173
+
+[[unknown]]
+run = 2711
+reason = "title says production, but not \"Lambda production\""
+title = "Production run w/ Laser [Trig: CLK 1kHz]"
+trigger_param = "param/2025July/Clock.txt"
+events = 251360
 
 [[unknown]]
 run = 2806

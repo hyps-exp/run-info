@@ -10,6 +10,4 @@
 #   { runs = [7501],       include = false, note = "file is lost" },
 
 override = [
-  { runs = [1337], data_type = "Calibration", note = "magnet off run" },
-  { runs = [2711], data_type = "Pedestal", note = "clock trigger run, title says production" },
 ]
