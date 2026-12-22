@@ -85,7 +85,11 @@ titles of real runs with the right answer.
 
 1. 0 events: `Junk` (note `0 events`).
 2. "junk" is the last word of the title ("-> JUNK", "--> Junk", "]Junk"):
-   `Junk` (note `title: junk`).
+   `Junk` (note `title: junk`). But if the run has 500000 events or more,
+   or is 5 minutes or longer, it is `Unknown`: it may hold good data. (A
+   run without stop time is judged by its events only.) The
+   two numbers are `LONG_JUNK_EVENTS` and `LONG_JUNK_SECONDS` in
+   `module/runinfo.py`.
 3. "junk" is in the title but is not the last word ("-> JUNK?"):
    `Unknown`.
 4. The body of the title names the production trigger ("Production
@@ -157,6 +161,7 @@ with an override is no longer in it. Do not edit the file.
 
 | reason | meaning |
 |---|---|
+| `title says junk, but the run is long` | rule 2 |
 | `title has "junk", but not as the last word` | rule 3 |
 | `title names the production trigger, which does not tell the data type` | rule 4 |
 | `title has no word that tells the data type` | rule 5 |

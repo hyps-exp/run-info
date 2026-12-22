@@ -87,10 +87,14 @@ GUESS = [
      'param/Production_CFT.txt', 100, 'Production', '', ''),
     # junk
     ('Lambda production, H-mode, pol: vertical [Trig: LambdaProduction_wCLK]'
-     ' --> Junk', P, 8002232, 'Junk', '', ''),
+     ' --> Junk', P, 24593, 'Junk', '', ''),
     ('Pedestal run [Trig: CLK] ->junk', CLK, 100, 'Junk', '', ''),
     ('Cosmic run [Trig: BGO]Junk', 'param/BGOOR.txt', 100, 'Junk', '', ''),
     ('JUNK', '', 100, 'Junk', '', ''),
+    ('Trigger check -> JUNK', '', 499999, 'Junk', '', ''),
+    # a long run with "junk" may hold good data: a person has to decide
+    ('Lambda production, H-mode, pol: vertical [Trig: LambdaProduction_wCLK]'
+     ' --> Junk', P, 500000, 'Unknown', '', ''),
     # "junk" that is not the last word: a person has to decide
     ('trigger check ->JUNK?', '', 100, 'Unknown', '', ''),
     ('junk removed, Lambda production', P, 100, 'Unknown', '', ''),
@@ -106,6 +110,7 @@ GUESS = [
      'param/HYPS_main.txt', 100, 'Unknown', '', ''),
     ('Lamdba production [Trig: Production + T0x/eVetoxTOF/130]',
      'param/LambdaProduction.txt', 100, 'Unknown', '', ''),
+    ('Lambda productions', P, 100, 'Unknown', '', ''),
     ('Production run w/ Laser [Trig: CLK 1kHz]', 'param/2025July/Clock.txt',
      251360, 'Unknown', 'on', ''),
     ('pedestal (w/laser, w/o mag)', CLK, 100, 'Unknown', 'on', 'off'),
@@ -145,6 +150,31 @@ class GuessTest(unittest.TestCase):
             with self.subTest(title=title):
                 self.assertEqual((run.data_type, run.laser, run.magnet),
                                  (data_type, laser, magnet))
+
+    def test_long_junk(self):
+        # (stop, events, data type); the run starts at 00:00:00
+        cases = [
+            ('2026-01-01T00:04:59', 499999, 'Junk'),
+            ('2026-01-01T00:05:00', 100, 'Unknown'),
+            ('2026-01-01T00:00:30', 500000, 'Unknown'),
+            ('', 499999, 'Junk'),           # no stop time
+            ('', 500000, 'Unknown'),
+            # taken without the recorder: no number of events
+            ('2026-01-01T00:04:59', None, 'Junk'),
+            ('2026-01-01T00:05:00', None, 'Unknown'),
+            ('2026-01-01T02:00:00', 0, 'Junk'),     # 0 events comes first
+        ]
+        for stop, events, data_type in cases:
+            run = Run(1, '2026-01-01T00:00:00', stop, events, P,
+                      'Lambda production -> JUNK')
+            guess_from_title(run)
+            with self.subTest(stop=stop, events=events):
+                self.assertEqual(run.data_type, data_type)
+        self.assertEqual(run.note, '0 events')
+        run = Run(1, '2026-01-01T00:00:00', '2026-01-01T00:05:00', 100, P,
+                  'Lambda production -> JUNK')
+        guess_from_title(run)
+        self.assertEqual(run.note, 'title says junk, but the run is long')
 
     def test_reason(self):
         cases = [

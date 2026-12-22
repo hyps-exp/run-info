@@ -26,6 +26,11 @@ FILLING_MODES = ('A', 'B', 'C', 'D', 'F', 'H')
 POLARIZATIONS = ('vertical', 'horizontal')
 ON_OFF = ('on', 'off')
 OPEN_ENDED = -1
+# A run with "junk" in its title that is this long may hold good data; a
+# person has to decide. The trigger rate is 2.5 kHz at most and can be as
+# low as 800 Hz, so both the events and the time are looked at.
+LONG_JUNK_EVENTS = 500_000
+LONG_JUNK_SECONDS = 300
 SUMMARY_COLUMNS = ('Run Number', 'Start Time', 'Stop Time', 'Comment',
                    'Events', 'Trigger Param')
 OUTPUT_COLUMNS = ('run', 'start', 'stop', 'duration_s', 'events',
@@ -274,6 +279,10 @@ def guess_data_type(run: Run) -> tuple[str, str]:
     if run.events == 0:
         return 'Junk', '0 events'
     if RE_JUNK_END.search(run.title):
+        duration = run.duration
+        if run.events is not None and run.events >= LONG_JUNK_EVENTS \
+                or duration is not None and duration >= LONG_JUNK_SECONDS:
+            return 'Unknown', 'title says junk, but the run is long'
         return 'Junk', 'title: junk'
     if 'junk' in run.title.lower():
         # "JUNK?", "junk removed": a person has to decide

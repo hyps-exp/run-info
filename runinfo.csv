@@ -407,11 +407,11 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 541,2025-03-17T16:13:24,2025-03-17T16:40:25,1621,26381,param/CFTphi1xphi2.txt,CATCH cosmic [Trig: CFT phi1 x phi2],Cosmic,,,,,auto,
 543,2025-03-17T16:55:23,2025-03-18T09:29:59,59676,979633,param/CFTphi1xphi2.txt,CATCH cosmic [Trig: CFT phi1 x phi2],Cosmic,,,,,auto,
 544,2025-03-19T10:32:18,2025-03-19T13:38:13,11155,273211,param/CFTphi1xphi2.txt,CATCH cosmic [Trig: CFT phi1 x phi2],Cosmic,,,,,auto,
-552,2025-03-19T17:47:12,2025-03-19T18:12:07,1495,232809,param/CFTphi1xphi2.txt,CATCH cosmic for BIAS adjustment [Trig:CFT phi1 x phi2] -> JUNK,Junk,,,,,auto,title: junk
+552,2025-03-19T17:47:12,2025-03-19T18:12:07,1495,232809,param/CFTphi1xphi2.txt,CATCH cosmic for BIAS adjustment [Trig:CFT phi1 x phi2] -> JUNK,Unknown,,,,,auto,"title says junk, but the run is long"
 553,2025-03-19T18:15:31,2025-03-19T18:38:53,1402,2447103,param/CFTphi1xphi2.txt,CATCH cosmic for BIAS adjustment [Trig:CFT phi1 x phi2],Cosmic,,,,,auto,
 559,2025-03-19T19:35:17,2025-03-19T19:41:18,361,603669,param/CFTphi1xphi2.txt,CATCH cosmic for BIAS adjustment [Trig:CFT phi1 x phi2],Cosmic,,,,,auto,
 561,2025-03-19T19:48:17,2025-03-19T19:48:29,12,119,param/CFTphi1xphi2.txt,CATCH cosmic for BIAS adjustment [Trig: CFT phi1 x phi2] -> JUNK,Junk,,,,,auto,title: junk
-562,2025-03-19T19:48:43,2025-03-19T19:57:04,501,7527,param/CFTphi1xphi2.txt,CATCH cosmic for BIAS adjustment [Trig: CFT phi1 x phi2]-> JUNK,Junk,,,,,auto,title: junk
+562,2025-03-19T19:48:43,2025-03-19T19:57:04,501,7527,param/CFTphi1xphi2.txt,CATCH cosmic for BIAS adjustment [Trig: CFT phi1 x phi2]-> JUNK,Unknown,,,,,auto,"title says junk, but the run is long"
 563,2025-03-19T19:57:27,2025-03-20T10:00:39,50592,707295,param/CFTphi1xphi2.txt,CATCH cosmic for BIAS adjustment [Trig: CFT phi1 x phi2],Cosmic,,,,,auto,
 567,2025-03-21T11:28:23,2025-03-21T16:52:07,19424,406860,param/CFTphi1xphi2.txt,CATCH cosmic for BIAS adjustment [Trig: CFT phi1 x phi2],Cosmic,,,,,auto,
 568,2025-03-21T20:12:39,2025-03-22T10:01:03,49704,1075692,param/CFTphi1xphi2.txt,CATCH cosmic for BIAS adjustment [Trig: CFT phi1 x phi2],Cosmic,,,,,auto,
@@ -650,10 +650,10 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 1377,2025-04-17T14:16:58,2025-04-17T15:22:18,3920,10004514,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1378,2025-04-17T15:22:29,2025-04-17T16:12:25,2996,10003082,param/HYPS_production_woL2_20250413.txt,Lambda production [Trig: Production + T0xTOF/130],Production,,,,,auto,
 1379,2025-04-17T16:12:35,2025-04-17T16:13:04,29,16221,param/HYPS_production_woL2_20250413.txt,Lambda production [Trig: Production + T0xTOF/130] -> JUNK,Junk,,,,,auto,title: junk
-1380,2025-04-17T16:13:25,2025-04-17T17:14:57,3692,10005294,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] -> JUNK,Junk,,,,,auto,title: junk
-1381,2025-04-17T17:15:07,2025-04-17T18:20:59,3952,10005957,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] -> JUNK,Junk,,,,,auto,title: junk
-1382,2025-04-17T18:21:10,2025-04-17T19:25:09,3839,10003571,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] -> JUNK,Junk,,,,,auto,title: junk
-1383,2025-04-17T19:25:20,2025-04-17T20:29:50,3870,10005522,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] -> JUNK,Junk,,,,,auto,title: junk
+1380,2025-04-17T16:13:25,2025-04-17T17:14:57,3692,10005294,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] -> JUNK,Unknown,,,,,auto,"title says junk, but the run is long"
+1381,2025-04-17T17:15:07,2025-04-17T18:20:59,3952,10005957,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] -> JUNK,Unknown,,,,,auto,"title says junk, but the run is long"
+1382,2025-04-17T18:21:10,2025-04-17T19:25:09,3839,10003571,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] -> JUNK,Unknown,,,,,auto,"title says junk, but the run is long"
+1383,2025-04-17T19:25:20,2025-04-17T20:29:50,3870,10005522,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130] -> JUNK,Unknown,,,,,auto,"title says junk, but the run is long"
 1384,2025-04-17T20:30:00,2025-04-17T21:37:34,4054,10004476,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1385,2025-04-17T21:37:44,2025-04-17T22:43:24,3940,10003209,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1386,2025-04-17T22:43:35,2025-04-17T22:43:58,23,1425,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
@@ -724,7 +724,7 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 1472,2025-04-19T21:33:13,2025-04-19T21:46:42,809,2034007,param/HYPS_production_woL2_addeVeto_20250414.txt,CFT Hold timing scan (case: 1) [Trig : Production + T0x/eVetoxTOF/130],Test,,,,,auto,
 1473,2025-04-19T21:47:14,2025-04-19T21:57:44,630,1597504,param/HYPS_production_woL2_addeVeto_20250414.txt,CFT Hold timing scan (case: 2) [Trig : Production + T0x/eVetoxTOF/130],Test,,,,,auto,
 1474,2025-04-19T21:58:48,2025-04-19T22:12:35,827,2006079,param/HYPS_production_woL2_addeVeto_20250414.txt,CFT Hold timing scan (case: 3) [Trig : Production + T0x/eVetoxTOF/130],Test,,,,,auto,
-1478,2025-04-19T23:15:03,2025-04-19T23:20:15,312,292177,param/HYPS_main_20250410.txt,Lambda production w/ L2 [Trig: Production + T0x/eVetoxTOF/130] -> JUNK,Junk,,,,,auto,title: junk
+1478,2025-04-19T23:15:03,2025-04-19T23:20:15,312,292177,param/HYPS_main_20250410.txt,Lambda production w/ L2 [Trig: Production + T0x/eVetoxTOF/130] -> JUNK,Unknown,,,,,auto,"title says junk, but the run is long"
 1479,2025-04-19T23:20:35,2025-04-20T00:01:28,2453,6300840,param/HYPS_production_woL2_addeVeto_20250414.txt,Lambda production [Trig: Production + T0x/eVetoxTOF/130],Production,,,,,auto,
 1491,2025-04-20T00:33:31,2025-04-20T00:35:32,121,102022,param/Clock_20250413.txt,Pedestal run [Trig: CLK 1kHz],Pedestal,,,,,auto,
 1493,2025-04-20T00:37:43,2025-04-20T00:40:06,143,78810,param/HYPS_production_L2_addeVeto_20250419.txt,Lambda production w/ L2 [Trig: Production + T0x/eVetoxTOF/130] -> under laser tuning,Production,,,,,auto,
@@ -1376,7 +1376,7 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 2442,2025-07-09T05:30:20,2025-07-09T05:31:40,80,1803,param/2025July/LambdaProduction.txt,Detector check,Test,,,,,auto,
 2443,2025-07-09T05:36:32,2025-07-09T05:37:07,35,1219,param/2025July/LambdaProduction.txt,Detector check,Test,,,,,auto,
 2444,2025-07-09T05:41:51,2025-07-09T05:42:04,13,0,param/2025July/LambdaProduction.txt,Detector check,Junk,,,,,auto,0 events
-2462,2025-07-09T07:33:47,2025-07-09T08:09:57,2170,1068215,param/2025July/LambdaProduction.txt,"(Under Laser Tuning) Lambda production, H-mode -> JUNK",Junk,H,,,,auto,title: junk
+2462,2025-07-09T07:33:47,2025-07-09T08:09:57,2170,1068215,param/2025July/LambdaProduction.txt,"(Under Laser Tuning) Lambda production, H-mode -> JUNK",Unknown,H,,,,auto,"title says junk, but the run is long"
 2463,2025-07-09T08:14:02,2025-07-09T08:21:36,454,304544,param/2025July/LambdaProduction.txt,"(Under Laser Tuning) Lambda production, H-mode",Production,H,,,,auto,
 2465,2025-07-09T08:39:22,2025-07-09T08:43:13,231,132349,param/2025July/LambdaProduction.txt,"(Under Laser Tuning) Lambda production, H-mode",Production,H,,,,auto,
 2466,2025-07-09T08:43:29,2025-07-09T09:39:30,3361,2010418,param/2025July/LambdaProduction.txt,"Lambda production, H-mode",Production,H,,,,auto,
@@ -1459,8 +1459,8 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 2554,2025-07-11T17:23:46,2025-07-11T17:34:40,654,90833,param/2025July/T0xTOF.txt,Brems run [Trig: T0xTOF],Brems,,,,,auto,
 2555,2025-07-11T17:41:09,2025-07-11T17:46:15,306,41628,param/2025July/T0xTOF.txt,Brems run [Trig: T0xTOF],Brems,,,,,auto,
 2557,2025-07-11T19:21:11,2025-07-11T21:22:41,7290,1014194,param/2025July/T0xTOF.txt,Brems run [Trig: T0xTOF],Brems,,,,,auto,
-2558,2025-07-11T21:41:12,2025-07-11T21:53:08,716,98372,param/2025July/T0xTOF.txt,Brems run [Trig: T0xTOF] -> JUNK,Junk,,,,,auto,title: junk
-2561,2025-07-11T22:55:15,2025-07-11T23:08:49,814,107906,param/2025July/T0xTOF.txt,Brems run [Trig: T0xTOF] -> JUNK,Junk,,,,,auto,title: junk
+2558,2025-07-11T21:41:12,2025-07-11T21:53:08,716,98372,param/2025July/T0xTOF.txt,Brems run [Trig: T0xTOF] -> JUNK,Unknown,,,,,auto,"title says junk, but the run is long"
+2561,2025-07-11T22:55:15,2025-07-11T23:08:49,814,107906,param/2025July/T0xTOF.txt,Brems run [Trig: T0xTOF] -> JUNK,Unknown,,,,,auto,"title says junk, but the run is long"
 2569,2025-07-12T09:20:07,2025-07-12T10:37:02,4615,10003406,param/2025July/T0xTOF.txt,Brems run w/o B Field [Trig:T0xTOF] calibration,Brems,,,,off,auto,
 2570,2025-07-12T10:37:11,2025-07-12T11:55:08,4677,10000964,param/2025July/T0xTOF.txt,Brems run w/o B Field [Trig:T0xTOF] calibration,Brems,,,,off,auto,
 2571,2025-07-12T11:55:18,2025-07-12T13:12:46,4648,10004677,param/2025July/T0xTOF.txt,Brems run w/o B Field [Trig:T0xTOF] calibration,Brems,,,,off,auto,
@@ -1714,7 +1714,7 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 2926,2025-10-07T03:19:51,2025-10-07T03:33:16,805,2520173,param/2025Oct/LambdaProduction.txt,"(Under Laser Tuning) Lambda Production, A-mode, Pol=Vertical [Trig: Production]",Production,A,vertical,,,auto,
 2927,2025-10-07T03:33:27,2025-10-07T03:34:47,80,0,param/2025Oct/LambdaProduction.txt,"Lambda Production, A-mode, Pol=Vertical [Trig: Production] -> JUNK",Junk,A,vertical,,,auto,0 events
 2928,2025-10-07T03:36:10,2025-10-07T03:46:34,624,952930,param/2025Oct/LambdaProduction.txt,"Lambda Production, A-mode, Pol=Vertical [Trig: Production]",Production,A,vertical,,,auto,
-2929,2025-10-07T03:48:09,2025-10-07T03:56:40,511,1734837,param/2025Oct/TriggerCheck.txt,"(Under Laser Tuning) Lambda Production, A-mode, Pol=Vertical [Trig: Production] -> JUNK",Junk,A,vertical,,,auto,title: junk
+2929,2025-10-07T03:48:09,2025-10-07T03:56:40,511,1734837,param/2025Oct/TriggerCheck.txt,"(Under Laser Tuning) Lambda Production, A-mode, Pol=Vertical [Trig: Production] -> JUNK",Unknown,A,vertical,,,auto,"title says junk, but the run is long"
 2930,2025-10-07T03:56:54,2025-10-07T04:00:41,227,802457,param/2025Oct/TriggerCheck.txt,Trigger Rate check,Test,A,vertical,,,auto,
 2931,2025-10-07T04:01:13,2025-10-07T04:16:57,944,1061641,param/2025Oct/LambdaProduction.txt,"Lambda Production, A-mode, Pol=Vertical [Trig: Prodcuction]",Production,A,vertical,,,auto,
 2932,2025-10-07T04:49:56,2025-10-07T04:50:37,41,22589,param/2025Oct/LambdaProduction.txt,"Lambda Production, A-mode, Pol=Vertical [Trig: Prodcuction]->JUNK",Junk,A,vertical,,,auto,title: junk
@@ -3990,7 +3990,7 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 5440,2026-04-30T10:06:43,2026-04-30T10:07:31,48,0,param/CLK_1kHz.txt,"Pedestal run w Magnet, w/o Laser [Trig: CLK 1kHz]",Junk,B,vertical,off,on,auto,0 events
 5441,2026-04-30T10:07:38,2026-04-30T10:08:25,47,0,param/CLK_1kHz.txt,"Pedestal run w Magnet, w/o Laser [Trig: CLK 1kHz] ->JUNK",Junk,B,vertical,off,on,auto,0 events
 5442,2026-04-30T10:09:05,2026-04-30T10:13:41,276,250617,param/CLK_1kHz.txt,"Pedestal run w Magnet, w/o Laser [Trig: CLK 1kHz]",Pedestal,B,vertical,off,on,auto,
-5443,2026-04-30T14:11:12,2026-04-30T14:24:58,826,12798,param/2026Jan/CFTOR.txt,"cosmic ray run w/o Magnet, w/o Laser [Trig: CFTOR] -> JUNK",Junk,B,vertical,off,off,auto,title: junk
+5443,2026-04-30T14:11:12,2026-04-30T14:24:58,826,12798,param/2026Jan/CFTOR.txt,"cosmic ray run w/o Magnet, w/o Laser [Trig: CFTOR] -> JUNK",Unknown,B,vertical,off,off,auto,"title says junk, but the run is long"
 5444,2026-04-30T14:26:04,2026-05-01T19:22:56,104212,1670082,param/CFT.txt,"CATCH cosmic ray run w/o Magnet, w/o Laser [Trig: CFT]",Cosmic,B,vertical,off,off,auto,
 5472,2026-05-02T19:36:27,2026-05-02T19:37:34,67,58839,param/CLK_1kHz.txt,DAQ tag check w/ All Nodes [Trig: CLK 1kHz],Test,B,vertical,,,auto,
 5499,2026-05-15T14:37:18,2026-05-15T14:41:05,227,202141,param/2026Jan/CLK_1kHz.txt,Pedestal run w/ laser [CLOCK],Pedestal,B,vertical,on,,auto,
@@ -6109,7 +6109,7 @@ run,start,stop,duration_s,events,trigger_param,title,data_type,filling,polarizat
 7772,2026-11-15T04:47:13,2026-11-15T06:09:24,4931,8003492,param/LambdaProduction_wCLK.txt,"Lambda production, H-mode, pol: vertical [Trig: LambdaProduction_wCLK]",Production,H,vertical,,,auto,
 7773,2026-11-15T06:09:35,2026-11-15T07:32:10,4955,8001130,param/LambdaProduction_wCLK.txt,"Lambda production, H-mode, pol: vertical [Trig: LambdaProduction_wCLK]",Production,H,vertical,,,auto,
 7774,2026-11-15T07:32:20,2026-11-15T07:33:10,50,43811,param/LambdaProduction_wCLK.txt,"Lambda production, H-mode, pol: vertical [Trig: LambdaProduction_wCLK] --> Junk",Junk,H,vertical,,,auto,title: junk
-7775,2026-11-15T07:34:04,2026-11-15T08:56:50,4966,8002232,param/LambdaProduction_wCLK.txt,"Lambda production, H-mode, pol: vertical [Trig: LambdaProduction_wCLK] --> Junk",Junk,H,vertical,,,auto,title: junk
+7775,2026-11-15T07:34:04,2026-11-15T08:56:50,4966,8002232,param/LambdaProduction_wCLK.txt,"Lambda production, H-mode, pol: vertical [Trig: LambdaProduction_wCLK] --> Junk",Unknown,H,vertical,,,auto,"title says junk, but the run is long"
 7776,2026-11-15T08:57:00,2026-11-15T10:19:31,4951,8001716,param/LambdaProduction_wCLK.txt,"Lambda production, H-mode, pol: vertical [Trig: LambdaProduction_wCLK]",Production,H,vertical,,,auto,
 7777,2026-11-15T10:19:40,2026-11-15T11:41:27,4907,8001312,param/LambdaProduction_wCLK.txt,"Lambda production, H-mode, pol: vertical [Trig: LambdaProduction_wCLK]",Production,H,vertical,,,auto,
 7778,2026-11-15T11:41:37,2026-11-15T13:04:37,4980,8001287,param/LambdaProduction_wCLK.txt,"Lambda production, H-mode, pol: vertical [Trig: LambdaProduction_wCLK]",Production,H,vertical,,,auto,

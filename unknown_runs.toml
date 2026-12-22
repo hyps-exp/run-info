@@ -3,7 +3,7 @@
 # override.toml, such as
 #   { runs = [1234], data_type = "Production", note = "why" },
 #
-# 397 runs
+# 410 runs
 
 [[unknown]]
 run = 9
@@ -2225,6 +2225,20 @@ trigger_param = "param/Clock.txt"
 events = 2789131
 
 [[unknown]]
+run = 552
+reason = "title says junk, but the run is long"
+title = "CATCH cosmic for BIAS adjustment [Trig:CFT phi1 x phi2] -> JUNK"
+trigger_param = "param/CFTphi1xphi2.txt"
+events = 232809
+
+[[unknown]]
+run = 562
+reason = "title says junk, but the run is long"
+title = "CATCH cosmic for BIAS adjustment [Trig: CFT phi1 x phi2]-> JUNK"
+trigger_param = "param/CFTphi1xphi2.txt"
+events = 7527
+
+[[unknown]]
 run = 574
 reason = "title says production, but not \"Lambda production\""
 title = "BGO trigger (VEASIROC Vth=production)"
@@ -2330,11 +2344,46 @@ trigger_param = "param/T0xTOF_woL2_20250413.txt"
 events = 5006891
 
 [[unknown]]
+run = 1380
+reason = "title says junk, but the run is long"
+title = "Lambda production [Trig: Production + T0x/eVetoxTOF/130] -> JUNK"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 10005294
+
+[[unknown]]
+run = 1381
+reason = "title says junk, but the run is long"
+title = "Lambda production [Trig: Production + T0x/eVetoxTOF/130] -> JUNK"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 10005957
+
+[[unknown]]
+run = 1382
+reason = "title says junk, but the run is long"
+title = "Lambda production [Trig: Production + T0x/eVetoxTOF/130] -> JUNK"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 10003571
+
+[[unknown]]
+run = 1383
+reason = "title says junk, but the run is long"
+title = "Lambda production [Trig: Production + T0x/eVetoxTOF/130] -> JUNK"
+trigger_param = "param/HYPS_production_woL2_addeVeto_20250414.txt"
+events = 10005522
+
+[[unknown]]
 run = 1422
 reason = "title has \"junk\", but not as the last word"
 title = "CFT Hold timing scan (case: 2) [Trig: Production + T0x/eVetoxTOF/130] -> JUNK?"
 trigger_param = "param/HYPS_production_woL2_addeVeto_holdscan_20250418.txt"
 events = 127836
+
+[[unknown]]
+run = 1478
+reason = "title says junk, but the run is long"
+title = "Lambda production w/ L2 [Trig: Production + T0x/eVetoxTOF/130] -> JUNK"
+trigger_param = "param/HYPS_main_20250410.txt"
+events = 292177
 
 [[unknown]]
 run = 1519
@@ -2547,6 +2596,13 @@ trigger_param = "param/2025July/T0xTOF.txt"
 events = 252716
 
 [[unknown]]
+run = 2462
+reason = "title says junk, but the run is long"
+title = "(Under Laser Tuning) Lambda production, H-mode -> JUNK"
+trigger_param = "param/2025July/LambdaProduction.txt"
+events = 1068215
+
+[[unknown]]
 run = 2474
 reason = "title has no word that tells the data type"
 title = "T0xTOF, A-mode [TOF Vth=75mV]"
@@ -2559,6 +2615,20 @@ reason = "title has words of more than one data type: Production, Test"
 title = "Production_CFT check [trig:production_CFTonly]"
 trigger_param = "param/2025July/LambdaProduction_CFTonly.txt"
 events = 1010449
+
+[[unknown]]
+run = 2558
+reason = "title says junk, but the run is long"
+title = "Brems run [Trig: T0xTOF] -> JUNK"
+trigger_param = "param/2025July/T0xTOF.txt"
+events = 98372
+
+[[unknown]]
+run = 2561
+reason = "title says junk, but the run is long"
+title = "Brems run [Trig: T0xTOF] -> JUNK"
+trigger_param = "param/2025July/T0xTOF.txt"
+events = 107906
 
 [[unknown]]
 run = 2622
@@ -2594,6 +2664,13 @@ reason = "title has words of more than one data type: Brems, Test"
 title = "Tagger check w/ Brems [Trig: T0xTOF]"
 trigger_param = "param/2025July/T0xTOF.txt"
 events = 102537
+
+[[unknown]]
+run = 2929
+reason = "title says junk, but the run is long"
+title = "(Under Laser Tuning) Lambda Production, A-mode, Pol=Vertical [Trig: Production] -> JUNK"
+trigger_param = "param/2025Oct/TriggerCheck.txt"
+events = 1734837
 
 [[unknown]]
 run = 3022
@@ -2729,6 +2806,13 @@ trigger_param = "param/LambdaProduction.txt"
 events = 341663
 
 [[unknown]]
+run = 5443
+reason = "title says junk, but the run is long"
+title = "cosmic ray run w/o Magnet, w/o Laser [Trig: CFTOR] -> JUNK"
+trigger_param = "param/2026Jan/CFTOR.txt"
+events = 12798
+
+[[unknown]]
 run = 5500
 reason = "title has no word that tells the data type"
 title = "Magnet off [trig:production]"
@@ -2783,3 +2867,10 @@ reason = "title says cosmic, trigger is production"
 title = "cosmic run [Trig: CFT]"
 trigger_param = "param/LambdaProduction_wCLK.txt"
 events = 51707
+
+[[unknown]]
+run = 7775
+reason = "title says junk, but the run is long"
+title = "Lambda production, H-mode, pol: vertical [Trig: LambdaProduction_wCLK] --> Junk"
+trigger_param = "param/LambdaProduction_wCLK.txt"
+events = 8002232
