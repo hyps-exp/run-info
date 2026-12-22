@@ -15,7 +15,7 @@ import unittest
 from pathlib import Path
 
 from module.runinfo import (InputError, Run, find_warnings,
-                            guess_from_title, load_all, read_entries,
+                            format_warning, guess_from_title, load_all, read_entries,
                             unknown_runs, write_unknown_runs)
 
 P = 'param/LambdaProduction_wCLK.txt'
@@ -373,21 +373,29 @@ class FileTest(unittest.TestCase):
             '7,2026-01/01-00:07:00,2026-01/01-00:07:30,T0xTOF'))
         runs = load_all(self.dir)[0]
         self.assertEqual([r.number for r in unknown_runs(runs)], [7])
-        warnings = find_warnings(runs)
-        starts = sorted(w.split(':')[0] for w in warnings)
-        self.assertEqual(len(warnings), 5, warnings)
-        self.assertTrue(any(w.startswith('1 runs with a remark after "->"')
-                            and w.endswith(': 4') for w in warnings), starts)
-        self.assertTrue(any(w.startswith('1 production runs with magnet off')
-                            and w.endswith(': 6') for w in warnings), starts)
-        self.assertTrue(any('another mode' in w and w.endswith(': 1-4, 6, 8-20')
-                            for w in warnings), starts)
-        self.assertTrue(any('another polarization' in w
-                            and w.endswith(': 1-4, 6, 8-10') for w in warnings),
-                        starts)
-        self.assertTrue(any('outside the periods of polarization.toml' in w
-                            and w.endswith(': 11-20') for w in warnings),
-                        starts)
+        warnings = dict(find_warnings(runs))
+        # a part of the text of each warning -> its runs
+        expected = {
+            'a remark after "->"': [4],
+            'production runs with magnet off': [6],
+            'another mode': [1, 2, 3, 4, 6] + list(range(8, 21)),
+            'another polarization': [1, 2, 3, 4, 6, 8, 9, 10],
+            'outside the periods of polarization.toml': list(range(11, 21)),
+        }
+        self.assertEqual(len(warnings), len(expected), warnings)
+        for part, numbers in expected.items():
+            found = [n for text, n in warnings.items() if part in text]
+            with self.subTest(part=part):
+                self.assertEqual(found, [numbers])
+
+    def test_format_warning(self):
+        self.assertEqual(format_warning('x', [3, 1, 2, 7], all_runs=True),
+                         '4 x: 1-3, 7')
+        self.assertEqual(format_warning('x', [3, 1, 2, 7], all_runs=False),
+                         '4 x: from run 1 to run 7')
+        self.assertEqual(format_warning('x', [7], all_runs=False),
+                         '1 x: run 7')
+        self.assertEqual(format_warning('x', [7], all_runs=True), '1 x: 7')
 
     def test_unknown_runs(self):
         title = 'T0xTOF "a\\b" \x01\x7f ビーム'

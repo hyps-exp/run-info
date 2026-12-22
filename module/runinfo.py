@@ -594,9 +594,10 @@ def compact(numbers: list[int]) -> str:
 
 
 # _____________________________________________________________________________
-def find_warnings(runs: dict[int, Run]) -> list[str]:
+def find_warnings(runs: dict[int, Run]) -> list[tuple[str, list[int]]]:
     """Find what a human should look at. Nothing here stops the build.
 
+    Returns (what is wrong, the run numbers) for each kind of warning.
     Runs with data type Unknown are not listed here; see unknown_runs().
     """
     found: dict[str, list[int]] = {}
@@ -631,8 +632,23 @@ def find_warnings(runs: dict[int, Run]) -> list[str]:
             if written and written != run.polarization:
                 add('production runs whose title tells another polarization '
                     'than polarization.toml', run)
-    return [f'{len(numbers)} {text}: {compact(numbers)}'
-            for text, numbers in found.items()]
+    return list(found.items())
+
+
+# _____________________________________________________________________________
+def format_warning(text: str, numbers: list[int], all_runs: bool) -> str:
+    """One line for a warning: the number of runs and where they are.
+
+    With all_runs the run numbers are written out; without it only the
+    first and the last, to keep the line short.
+    """
+    if all_runs:
+        where = compact(numbers)
+    elif len(numbers) == 1:
+        where = f'run {numbers[0]}'
+    else:
+        where = f'from run {min(numbers)} to run {max(numbers)}'
+    return f'{len(numbers)} {text}: {where}'
 
 
 # _____________________________________________________________________________

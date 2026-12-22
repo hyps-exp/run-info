@@ -28,6 +28,7 @@ No package has to be installed.
 
 ```
 ./check_inputs.py            # after editing a TOML file
+./check_inputs.py -l         # the same, with all runs of each warning
 ./generate_runinfo.py        # then make runinfo.csv
 ./list_runs.py -t Pedestal --laser off
 ./list_runs.py -t Production -f A -p vertical -r 7000 7999
@@ -37,7 +38,9 @@ No package has to be installed.
 `check_inputs.py` and `generate_runinfo.py` print the number of runs of
 each data type. An error (a wrong input file) is printed with the file and
 the number of the entry, nothing is written, and the exit code is 1. A
-warning tells runs to look at and does not stop anything.
+warning tells runs to look at and does not stop anything. It is one short
+line with the number of runs, the first and the last of them;
+`./check_inputs.py -l` lists all of them.
 
 `list_runs.py` reads `runinfo.csv` as it is. Make it again with
 `generate_runinfo.py` after changing an input file.

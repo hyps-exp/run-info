@@ -27,9 +27,9 @@ import sys
 from pathlib import Path
 from typing import Optional
 
-from module.runinfo import (InputError, find_warnings, load_all,
-                            print_summary, select_runs, write_run_info,
-                            write_unknown_runs)
+from module.runinfo import (InputError, find_warnings, format_warning,
+                            load_all, print_summary, select_runs,
+                            write_run_info, write_unknown_runs)
 
 
 # _____________________________________________________________________________
@@ -41,7 +41,7 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
                         help='directory of the input and output files')
     parser.add_argument('-r', '--runs', type=int, nargs=2, default=None,
                         metavar=('FIRST', 'LAST'),
-                        help='write only the runs FIRST to LAST (for a test),\n'
+                        help='write only runs FIRST to LAST (for a test),\n'
                              'to runinfo_FIRST-LAST.csv and\n'
                              'unknown_runs_FIRST-LAST.toml')
     return parser.parse_args(argv)
@@ -59,8 +59,10 @@ def main(argv: Optional[list[str]] = None) -> int:
         print(f'error: {e}', file=sys.stderr)
         return 1
     print_summary(runs, n_changes)
-    for warning in find_warnings(runs):
-        print(f'warning: {warning}', file=sys.stderr)
+    # short warnings; ./check_inputs.py -l lists the runs
+    for text, numbers in find_warnings(runs):
+        print(f'warning: {format_warning(text, numbers, all_runs=False)}',
+              file=sys.stderr)
     tail = '' if args.runs is None else f'_{args.runs[0]}-{args.runs[1]}'
     path = args.directory / f'runinfo{tail}.csv'
     unknown_path = args.directory / f'unknown_runs{tail}.toml'
