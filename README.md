@@ -92,10 +92,14 @@ titles of real runs with the right answer.
    trigger", "production only trigger", "Production trig"): `Unknown`.
 5. The body has no word of the first table below, or the words of two or
    more data types ("Production_CFT check"): `Unknown`.
-6. The body has the words of exactly one data type, but the title and the
+6. The word is "production" or "pedestal", but the body does not have
+   "Lambda production" or "Pedestal run", the two words one after the
+   other ("CH2 production run", "Lamdba production", "Pedestal(?) run"):
+   `Unknown`.
+7. The body has the words of exactly one data type, but the title and the
    trigger parameter tell different things (second table below):
    `Unknown`.
-7. Otherwise: the data type of the words in the body.
+8. Otherwise: the data type of the words in the body.
 
 The body is the title up to the start of the trigger description, without
 the words "expander scan". The trigger description starts at "[Trig",
@@ -157,8 +161,10 @@ with an override is no longer in it. Do not edit the file.
 | `title names the production trigger, which does not tell the data type` | rule 4 |
 | `title has no word that tells the data type` | rule 5 |
 | `title has words of more than one data type: ...` | rule 5 |
-| `title says ..., trigger is ...` | rule 6 |
-| `title says production with magnet off` | rule 6 |
+| `title says production, but not "Lambda production"` | rule 6 |
+| `title says pedestal, but not "Pedestal run"` | rule 6 |
+| `title says ..., trigger is ...` | rule 7 |
+| `title says production with magnet off` | rule 7 |
 
 ## How laser and magnet are guessed
 

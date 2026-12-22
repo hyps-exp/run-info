@@ -164,6 +164,13 @@ KEYWORDS = (
     # a word that starts with one of these; not "latest" or "contest"
     ('Test', re.compile(r'(?<![a-z])(?:check|study|test|scan)', re.I)),
 )
+# For these data types the word alone is not enough: the body must have
+# these two words, one after the other.
+PHRASES = {
+    'Production': ('Lambda production',
+                   re.compile(r'\blambda\s+production\b', re.I)),
+    'Pedestal': ('Pedestal run', re.compile(r'\bpedestal\s+run\b', re.I)),
+}
 
 RE_TITLE_MODE = re.compile(r'\b([A-Za-z])[- ]mode\b', re.I)
 _MAGNET = r'(?:mag|b[ -]?field)'
@@ -281,6 +288,11 @@ def guess_data_type(run: Run) -> tuple[str, str]:
     if len(found) > 1:
         return 'Unknown', ('title has words of more than one data type: '
                            + ', '.join(found))
+    if found[0] in PHRASES:
+        phrase, regex = PHRASES[found[0]]
+        if not regex.search(body):
+            return 'Unknown', (f'title says {found[0].lower()}, but not '
+                               f'"{phrase}"')
     problem = contradiction(found[0], run)
     if problem:
         return 'Unknown', problem
