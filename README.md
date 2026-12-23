@@ -5,7 +5,7 @@ tells, for each DAQ run, what the run was taken for (production, cosmic,
 pedestal, ...) and under which conditions (filling mode, polarization,
 laser, magnet).
 
-The information is taken from the DAQ run summary. Only what is sure is
+The information is taken from the run summary. Only what is sure is
 decided by the scripts; the rest is marked `Unknown` and decided by a
 person. The table is used to select the runs for the analysis and to
 write the TOML files of `analysis-tools`.
@@ -37,10 +37,10 @@ ln -s /path/to/runsummary.csv runsummary.csv
 ./check_inputs.py
 ```
 
-The link has to be made by hand. `runsummary.csv`, the run summary of the
-DAQ, is not kept in Git, because where it is depends on the computer. Put
-it in the directory of the scripts (or the one given with `-d`) as a link
-to the file, or as a copy of it.
+The link has to be made by hand. `runsummary.csv`, the run summary, is
+not kept in Git, because where it is depends on the computer. Put it in
+the directory of the scripts (or the one given with `-d`) as a link to
+the file, or as a copy of it.
 
 `generate_runinfo.py` and `check_inputs.py` stop with one line if it is
 not there, the file of the link is not found, or it is not a file.
@@ -48,12 +48,12 @@ not there, the file of the link is not found, or it is not a file.
 ## Inputs and outputs
 
 `generate_runinfo.py` makes `runinfo.csv`, a table with one line for each
-DAQ run taken with the recorder, from the DAQ run summary and four files
+DAQ run taken with the recorder, from the run summary and four files
 written by hand, which are in the directory `config`.
 
 | file | written by | content |
 |---|---|---|
-| `runsummary.csv` | DAQ database | run summary of all runs; not kept in Git (see Installation); do not edit |
+| `runsummary.csv` | Run Summary | all runs; not kept in Git (see Installation); do not edit |
 | `config/filling.toml` | hand | periods of the accelerator filling mode |
 | `config/polarization.toml` | hand | periods of the laser polarization |
 | `config/override.toml` | hand | corrections of runs |

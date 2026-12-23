@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Make runinfo.csv, the run information table, from the DAQ run summary.
+"""Make runinfo.csv, the run information table, from the run summary.
 
 Inputs (in the directory given with -d, default: the directory of this
 script):
-    runsummary.csv            run summary exported from the DAQ database
+    runsummary.csv            the run summary
                               (a file or a link to it; not kept in Git,
                               see README.md)
     config/filling.toml       periods of the accelerator filling mode
