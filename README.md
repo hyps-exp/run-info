@@ -6,13 +6,26 @@ written by hand, which are in the directory `config`.
 
 | file | written by | content |
 |---|---|---|
-| `runsummary.csv` | DAQ database | run summary of all runs; do not edit |
+| `runsummary.csv` | DAQ database | run summary of all runs; not kept in Git (see below); do not edit |
 | `config/filling.toml` | hand | periods of the accelerator filling mode |
 | `config/polarization.toml` | hand | periods of the laser polarization |
 | `config/override.toml` | hand | corrections of single runs |
 | `config/changes.toml` | hand | record of hardware changes |
 | `runinfo.csv` | `generate_runinfo.py` | the run info; do not edit |
 | `unknown_runs.toml` | `generate_runinfo.py` | the runs whose data type is `Unknown`, with the reason; do not edit |
+
+`runsummary.csv` is not kept in Git, because where it is depends on the
+computer. Put it in the directory of the scripts (or the one given with
+`-d`) as a link to the file, or as a copy of it:
+
+```
+ln -s /path/to/runsummary.csv runsummary.csv
+```
+
+`generate_runinfo.py` and `check_inputs.py` stop with one line if it is
+not there, the file of the link is not found, or it is not a file. After
+the run summary is updated (a copy has to be copied again), run
+`./generate_runinfo.py` and commit `runinfo.csv` and `unknown_runs.toml`.
 
 ## Scripts
 

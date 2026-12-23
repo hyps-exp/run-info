@@ -13,6 +13,7 @@ The parts, in the order they are used:
 """
 
 import csv
+import os
 import re
 import tomllib
 from dataclasses import dataclass
@@ -88,7 +89,28 @@ def to_iso_time(text: str, run: int) -> str:
 
 
 # _____________________________________________________________________________
+def check_run_summary(path: Path) -> None:
+    """Tell what is wrong if the run summary cannot be read.
+
+    The run summary is not kept in Git. It is put in the directory given
+    with -d (default: the directory of the scripts) as a file or as a
+    symbolic link.
+    """
+    if path.is_file():
+        return
+    if path.is_symlink() and not path.exists():
+        raise InputError(f'{path.name}: the file of this link is not found: '
+                         f'{os.path.realpath(path)}')
+    if path.exists():
+        raise InputError(f'{path.name}: not a file')
+    raise InputError(f'{path.name}: not found in {path.parent.resolve()}; '
+                     'copy the run summary there or make a link to it '
+                     '(see README.md)')
+
+
+# _____________________________________________________________________________
 def read_run_summary(path: Path) -> dict[int, Run]:
+    check_run_summary(path)
     runs: dict[int, Run] = {}
     rows = []
     try:

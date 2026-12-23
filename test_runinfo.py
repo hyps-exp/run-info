@@ -478,6 +478,34 @@ class FileTest(unittest.TestCase):
         runs, n_changes = load_all(self.dir)
         self.assertEqual((len(runs), n_changes), (21, 0))
 
+    def test_run_summary_place(self):
+        path = self.dir / 'runsummary.csv'
+        real = self.dir / 'real.csv'
+        path.rename(real)
+        with self.assertRaisesRegex(InputError,
+                                    '^runsummary.csv: not found in '):
+            load_all(self.dir)
+        path.symlink_to(real)               # a link to the file
+        self.assertEqual(len(load_all(self.dir)[0]), 21)
+        real.unlink()                       # the link is left alone
+        with self.assertRaisesRegex(
+                InputError, '^runsummary.csv: the file of this link is not '
+                            r'found: /.*/real\.csv$'):
+            load_all(self.dir)
+        path.unlink()
+        path.symlink_to('real.csv')         # the same with a relative link
+        with self.assertRaisesRegex(
+                InputError, '^runsummary.csv: the file of this link is not '
+                            r'found: /.*/real\.csv$'):
+            load_all(self.dir)
+        real.write_text(self.summary, encoding='utf-8')
+        self.assertEqual(len(load_all(self.dir)[0]), 21)
+        path.unlink()
+        path.mkdir()
+        with self.assertRaisesRegex(InputError,
+                                    '^runsummary.csv: not a file$'):
+            load_all(self.dir)
+
 
 if __name__ == '__main__':
     unittest.main()

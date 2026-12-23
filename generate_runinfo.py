@@ -4,6 +4,8 @@
 Inputs (in the directory given with -d, default: the directory of this
 script):
     runsummary.csv            run summary exported from the DAQ database
+                              (a file or a link to it; not kept in Git,
+                              see README.md)
     config/filling.toml       periods of the accelerator filling mode
     config/polarization.toml  periods of the laser polarization
     config/override.toml      corrections of single runs
