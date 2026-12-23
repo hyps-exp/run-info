@@ -1,13 +1,18 @@
-# Corrections of single runs. They win over what generate_runinfo.py guesses.
+# Corrections of runs. They win over what generate_runinfo.py guesses.
 # How to write it is described in README.md.
 # After editing, check it:  ./check_inputs.py
 #
+# `run` is one run ("7123") or a range ("7400-7405": all runs from 7400 to
+# 7405). A list of runs cannot be written.
+# `note` is needed with data_type, laser and magnet. If more than one line
+# names a run, their notes are joined with "; " in the order of the lines.
+#
 # Examples:
-#   { runs = [7123],       data_type = "Junk", note = "HV trip" },
-#   { runs = [7410, 7415], data_type = "Calibration", note = "title was not changed" },
-#   { runs = [7500],       filling = "A", note = "mode changed during the period" },
-#   { runs = [7502],       laser = "off", magnet = "on", note = "not written in the title" },
-#   { runs = [7501],       include = false, note = "file is lost" },
+#   { run = "7123",      data_type = "Junk", note = "HV trip" },
+#   { run = "7400-7405", data_type = "Calibration", note = "title was not changed" },
+#   { run = "7500",      filling = "A", note = "mode changed during the period" },
+#   { run = "7502",      laser = "off", magnet = "on", note = "not written in the title" },
+#   { run = "7501",      include = false, note = "file is lost" },
 
 override = [
 ]

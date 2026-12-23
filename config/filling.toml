@@ -3,8 +3,8 @@
 # After editing, check it:  ./check_inputs.py
 #
 # Example:
-#   { runs = [7677, 7934], mode = "H" },
-#   { runs = [7937, -1],   mode = "A" },
+#   { run = "7677-7934", mode = "H" },
+#   { run = "7937-8061", mode = "A" },
 
 filling = [
 ]

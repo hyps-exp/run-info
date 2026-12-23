@@ -5,7 +5,7 @@
 # `run` is the first run taken after the change.
 #
 # Example:
-#   { run = 7395, detector = "SDC", what = "HV 1800 -> 1750 V" },
+#   { run = "7395", detector = "SDC", what = "HV 1800 -> 1750 V" },
 
 change = [
 ]

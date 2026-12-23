@@ -8,7 +8,8 @@ are printed. If an input is wrong, one line tells the file and the number
 of the entry, and the exit code is 1.
 
 A warning tells the number of runs and the first and the last of them.
-With -l it lists all of them.
+With -l it lists all of them, and tells for each range of override.toml
+how many runs of the run info it holds.
 
 Examples:
     ./check_inputs.py
@@ -22,8 +23,8 @@ from pathlib import Path
 from typing import Optional
 
 from module.runinfo import (InputError, find_warnings, format_warning,
-                            load_all, print_summary, select_runs,
-                            unknown_runs)
+                            load_all, override_ranges, print_summary,
+                            select_runs, unknown_runs)
 
 
 # _____________________________________________________________________________
@@ -37,7 +38,8 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
                         metavar=('FIRST', 'LAST'),
                         help='count and warn only for the runs FIRST to LAST')
     parser.add_argument('-l', '--list-runs', action='store_true',
-                        help='list all runs of each warning')
+                        help='list all runs of each warning, and the number\n'
+                             'of runs in each range of override.toml')
     return parser.parse_args(argv)
 
 
@@ -48,11 +50,17 @@ def main(argv: Optional[list[str]] = None) -> int:
         # The input files are always checked for all runs. Only what is
         # printed and written is limited to the given runs.
         runs, n_changes = load_all(args.directory)
+        ranges = override_ranges(args.directory, runs)
         runs = select_runs(runs, args.runs)
     except (InputError, OSError) as e:
         print(f'error: {e}', file=sys.stderr)
         return 1
     print_summary(runs, n_changes)
+    if args.list_runs:
+        # a range that holds more runs than meant is seen here
+        for entry, first, last, n in ranges:
+            print(f'override.toml: override entry {entry}: runs {first}-'
+                  f'{last}, {n} in the run info')
     for text, numbers in find_warnings(runs):
         print('warning: '
               + format_warning(text, numbers, all_runs=args.list_runs),

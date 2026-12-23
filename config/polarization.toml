@@ -3,8 +3,8 @@
 # After editing, check it:  ./check_inputs.py
 #
 # Example:
-#   { runs = [4027, 4132], polarization = "horizontal" },
-#   { runs = [4133, -1],   polarization = "vertical" },
+#   { run = "4027-4132", polarization = "horizontal" },
+#   { run = "4133-4500", polarization = "vertical" },
 
 polarization = [
 ]

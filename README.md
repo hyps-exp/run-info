@@ -9,7 +9,7 @@ written by hand, which are in the directory `config`.
 | `runsummary.csv` | DAQ database | run summary of all runs; not kept in Git (see below); do not edit |
 | `config/filling.toml` | hand | periods of the accelerator filling mode |
 | `config/polarization.toml` | hand | periods of the laser polarization |
-| `config/override.toml` | hand | corrections of single runs |
+| `config/override.toml` | hand | corrections of runs |
 | `config/changes.toml` | hand | record of hardware changes |
 | `runinfo.csv` | `generate_runinfo.py` | the run info; do not edit |
 | `unknown_runs.toml` | `generate_runinfo.py` | the runs whose data type is `Unknown`, with the reason; do not edit |
@@ -42,6 +42,8 @@ No package has to be installed.
 ```
 ./check_inputs.py            # after editing a TOML file
 ./check_inputs.py -l         # the same, with all runs of each warning
+                             # and the number of runs of each range of
+                             # override.toml
 ./generate_runinfo.py        # then make runinfo.csv
 ./list_runs.py -t Pedestal --laser off
 ./list_runs.py -t Production -f A -p vertical -r 7000 7999
@@ -176,14 +178,15 @@ writes them to `unknown_runs.toml`:
 
 ```toml
 [[unknown]]
-run = 2185
+run = "2185"
 reason = "title says production, trigger is not production"
 title = "(Under laser tuning) Lambda production, Pol=Vertical, C-mode"
 trigger_param = "param/TOFOR.txt"
 events = 1653
 ```
 
-`events` is left out for a run taken without the recorder.
+`events` is left out for a run taken without the recorder. A note written
+for the run in `override.toml` follows the reason, after "; ".
 
 Look at each run, write its data type to `config/override.toml`, and run
 `generate_runinfo.py` again. The file is written again each time; a run
@@ -232,22 +235,27 @@ One line is one period.
 
 ```toml
 filling = [
-  { runs = [7677, 7934], mode = "H" },
-  { runs = [7937, 8061], mode = "A" },
-  { runs = [8062, -1],   mode = "F" },
+  { run = "7677-7934", mode = "H" },
+  { run = "7937-8061", mode = "A" },
+  { run = "8062-8119", mode = "F" },
 ]
 ```
 
 ```toml
 polarization = [
-  { runs = [4027, 4132], polarization = "horizontal" },
-  { runs = [4133, -1],   polarization = "vertical" },
+  { run = "4027-4132", polarization = "horizontal" },
+  { run = "4133-4500", polarization = "vertical" },
 ]
 ```
 
-- `runs = [A, B]`: the value is used for runs A to B, both included. Runs
-  taken without the recorder can be written.
-- `B = -1` means "up to the latest run". Only the last period can have it.
+- `run` is always a text in quotes.
+- `run = "A-B"`: the value is used for all runs from A to B, both
+  included. A and B must be in the run summary; they can be runs taken
+  without the recorder.
+- The last run is always written: `"A-"`, a period without last run, is
+  an error. After new runs are taken, write the new last run by hand;
+  `./check_inputs.py` warns about production runs outside the periods.
+- `run = "A"` is a period of one run.
 - `mode` is one of `A`, `B`, `C`, `D`, `F`, `H`. A new mode has to be
   added to `FILLING_MODES` in `module/runinfo.py`.
 - `polarization` is `vertical` or `horizontal`.
@@ -256,37 +264,61 @@ polarization = [
 
 ### override.toml
 
-One line corrects one run or a range of runs. A correction wins over the
+One line corrects one run or one range of runs. A correction wins over the
 guesses and over the periods.
 
 ```toml
 override = [
-  { runs = [7123],       data_type = "Junk", note = "magnet trip" },
-  { runs = [7775],       data_type = "Production", note = "title says junk, data are good" },
-  { runs = [7410, 7415], data_type = "Calibration" },
-  { runs = [7500],       laser = "off", magnet = "on" },
-  { runs = [7501],       include = false, note = "file is lost" },
+  { run = "7123",      data_type = "Junk", note = "magnet trip" },
+  { run = "7775",      data_type = "Production", note = "title says junk, data are good" },
+  { run = "7400-7405", data_type = "Calibration", note = "title was not changed" },
+  { run = "7500",      laser = "off", magnet = "on", note = "not written in the title" },
+  { run = "7502",      filling = "A" },
+  { run = "1457",      include = true, data_type = "Production", note = "the recorder log has no end of the run" },
 ]
 ```
 
 | key | needed | meaning |
 |---|---|---|
-| `runs = [A]` or `[A, B]` | always | one run, or runs A to B, both included |
+| `run` | always | the run, or the range of runs (see below) |
 | `data_type` | no | data type of the runs |
 | `filling` | no | filling mode of the runs |
 | `polarization` | no | polarization of the runs |
 | `laser`, `magnet` | no | `"on"` or `"off"` |
-| `include` | no | `false`: leave the runs out; `true`: put in runs taken without the recorder |
-| `note` | no | why; written to the `note` column |
+| `include` | no | `false`: leave the run out; `true`: put in a run taken without the recorder |
+| `note` | with `data_type`, `laser` or `magnet` | why; written to the `note` column |
 
-- A line must set at least one key other than `runs` and `note`.
+How `run` is written:
+
+- `run` is always a text in quotes. `run = 7123`, a number without
+  quotes, is an error.
+- `run = "7123"`: one run.
+- `run = "7400-7405"`: all runs with a number from 7400 to
+  7405, both included. Whether the runs between them were taken with the
+  recorder does not matter: a run taken without the recorder is in the
+  range, but it is not in the run info, so nothing happens to it. Spaces
+  can be put around the `-`.
+- A list of runs (`["7123", "7130"]`) cannot be written. Write one line for
+  each run.
+- A range has two different runs, the smaller first: `"7123-7123"` and
+  `"7405-7400"` are errors. So is `"7400-"`, a range without last run.
+- The run, or the first and the last run of a range, must be a run taken
+  with the recorder. This finds a number typed wrong. Only a line with
+  `include = true` names a run taken without the recorder.
+
+`./check_inputs.py -l` tells for each range how many runs of the run info
+it holds. Look at it after writing a range: a run of another kind between
+the first and the last run is corrected too.
+
+- A line must set at least one key other than `run` and `note`.
+- A line that sets `data_type`, `laser` or `magnet` must have a `note`
+  that tells why.
+- `include` can be set for one run only, not for a range.
 - Two lines can name the same run if they do not set the same key to
-  different values.
-- A correction of a run taken without the recorder has no effect unless
-  `include = true` is set for the run.
+  different values. Their notes can differ.
 - The `note` column of a run is the reason of the guess followed by the
-  `note` written here. If `data_type` is set for the run, the reason of
-  the guess is dropped.
+  notes written here, in the order of the lines, with "; " between them.
+  If `data_type` is set for the run, the reason of the guess is dropped.
 
 ### changes.toml
 
@@ -295,12 +327,12 @@ changes are not written to `runinfo.csv`.
 
 ```toml
 change = [
-  { run = 7395, detector = "SDC", what = "HV 1800 -> 1750 V" },
+  { run = "7395", detector = "SDC", what = "HV 1800 -> 1750 V" },
 ]
 ```
 
-- `run`: the first run taken after the change. It can be a run taken
-  without the recorder.
+- `run`: the first run taken after the change, one run in quotes. It can
+  be a run taken without the recorder.
 - `detector`: a name in capital letters. Use the file names of
   `analysis-tools/calib-run-map` (`TOF`, `SDC`, ...) for the detectors.
 - `what`: what was changed.

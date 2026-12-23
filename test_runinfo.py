@@ -17,8 +17,8 @@ from pathlib import Path
 
 from module.runinfo import (CONFIG_DIR, InputError, Run, find_warnings,
                             format_warning, guess_from_title, load_all,
-                            read_entries, unknown_runs, write_run_info,
-                            write_unknown_runs)
+                            override_ranges, read_entries, unknown_runs,
+                            write_run_info, write_unknown_runs)
 
 P = 'param/LambdaProduction_wCLK.txt'
 CLK = 'param/CLK_1kHz.txt'
@@ -260,20 +260,22 @@ class FileTest(unittest.TestCase):
 
     def test_right_files(self):
         self.write('filling.toml', 'filling = [\n'
-                   ' { runs = [1, 10], mode = "A" },\n'
-                   ' { runs = [11, -1], mode = "H" },\n]\n')
+                   ' { run = "1-10", mode = "A" },\n'
+                   ' { run = "11-21", mode = "H" },\n]\n')
         self.write('polarization.toml', 'polarization = ['
-                   '{ runs = [1, 20], polarization = "vertical" }]\n')
+                   '{ run = "1 - 20", polarization = "vertical" }]\n')
         self.write('override.toml', 'override = [\n'
-                   ' { runs = [3, 4], data_type = "Junk", note = "trip" },\n'
-                   ' { runs = [5], laser = "off", magnet = "on" },\n'
-                   ' { runs = [6], include = false },\n'
-                   ' { runs = [21], include = true },\n'
-                   ' { runs = [7], filling = "C" },\n]\n')
+                   ' { run = "3-4", data_type = "Junk", note = "trip" },\n'
+                   ' { run = "5", laser = "off", magnet = "on", note = "x" },\n'
+                   ' { run = "6", include = false },\n'
+                   ' { run = "21", include = true, data_type = "Production",'
+                   ' note = "y" },\n'
+                   ' { run = "7", filling = "C" },\n]\n')
         self.write('changes.toml', 'change = ['
-                   '{ run = 21, detector = "TOF", what = "HV" }]\n')
+                   '{ run = "21", detector = "TOF", what = "HV" }]\n')
         runs, n_changes = load_all(self.dir)
         self.assertEqual(n_changes, 1)
+        self.assertEqual(override_ranges(self.dir, runs), [(1, 3, 4, 2)])
         self.assertEqual(runs[1].filling, 'A')
         self.assertEqual(runs[11].filling, 'H')
         self.assertEqual(runs[21].filling, 'H')
@@ -287,12 +289,14 @@ class FileTest(unittest.TestCase):
         self.assertEqual((runs[5].laser, runs[5].magnet), ('off', 'on'))
         self.assertFalse(runs[6].included)
         self.assertTrue(runs[21].included)
+        self.assertEqual((runs[21].data_type, runs[21].note),
+                         ('Production', 'y'))
         self.assertEqual(runs[1].duration, 30)
         self.assertIsNone(runs[21].duration)
         self.assertEqual((runs[2].events, runs[2].data_size), (2000, 14))
         self.assertEqual((runs[21].events, runs[21].data_size), (None, None))
         path = self.dir / 'runinfo.csv'
-        self.assertEqual(write_run_info(path, runs), 20)
+        self.assertEqual(write_run_info(path, runs), 20)  # 6 out, 21 in
         with open(path, newline='') as f:
             reader = csv.DictReader(f)
             rows = {row['run']: row for row in reader}
@@ -303,45 +307,178 @@ class FileTest(unittest.TestCase):
                          ('', ''))
 
     def test_wrong_files(self):
+        # (file, text, a part of the error)
         wrong = [
-            ('filling.toml', 'filling = [{ runs = [1, 5], mode = "a" }]'),
-            ('filling.toml', 'filling = [{ runs = [1, 5], mode = " A" }]'),
-            ('filling.toml', 'filling = [{ runs = [5, 1], mode = "A" }]'),
-            ('filling.toml', 'filling = [{ runs = [1], mode = "A" }]'),
-            ('filling.toml', 'filling = [{ runs = [1, 99], mode = "A" }]'),
-            ('filling.toml', 'filling = [{ runs = [1, 5], mod = "A" }]'),
-            ('filling.toml', 'filling = [{ runs = [1, 5] }]'),
-            ('filling.toml', 'fillings = [{ runs = [1, 5], mode = "A" }]'),
-            ('filling.toml', 'filling = [{ runs = [1, 5], mode = "A" },'
-                             ' { runs = [5, 9], mode = "H" }]'),
-            ('filling.toml', 'filling = [{ runs = [1, -1], mode = "A" },'
-                             ' { runs = [5, 9], mode = "H" }]'),
-            ('filling.toml', 'filling = [{ runs = [1, 5] mode = "A" }]'),
+            ('filling.toml', 'filling = [{ run = "1-5", mode = "a" }]',
+             'mode must be one of'),
+            ('filling.toml', 'filling = [{ run = "1-5", mode = " A" }]',
+             'mode must be one of'),
+            ('filling.toml', 'filling = [{ run = "5-1", mode = "A" }]',
+             'first run 5 is after last run 1'),
+            ('filling.toml', 'filling = [{ run = "5-5", mode = "A" }]',
+             'is one run; write it as "5"'),
+            ('filling.toml', 'filling = [{ run = [1, 5], mode = "A" }]',
+             'run must be a run \\("A"\\) or "A-B"; a list of runs'),
+            ('filling.toml', 'filling = [{ run = "1-99", mode = "A" }]',
+             'run 99 is not in the run summary'),
+            ('filling.toml', 'filling = [{ run = "1-5", mod = "A" }]',
+             'unknown key'),
+            ('filling.toml', 'filling = [{ run = "1-5" }]',
+             'missing key "mode"'),
+            ('filling.toml', 'filling = [{ runs = [1, 5], mode = "A" }]',
+             "unknown key \\['runs'\\]"),
+            ('filling.toml', 'fillings = [{ run = "1-5", mode = "A" }]',
+             'unknown table'),
+            ('filling.toml', 'filling = [{ run = "1-5", mode = "A" },'
+                             ' { run = "5-9", mode = "H" }]', 'overlap'),
+            ('filling.toml', 'filling = [{ run = "1-5", mode = "A" },'
+                             ' { run = "5", mode = "H" }]',
+             'run 5 overlaps runs 1-5'),
+            # a period without last run
+            ('filling.toml', 'filling = [{ run = "1-5", mode = "A" },'
+                             ' { run = "6-", mode = "H" }]',
+             'run must be a run \\("A"\\) or "A-B"; '
+             'the last run has to be written$'),
             ('polarization.toml',
-             'polarization = [{ runs = [1, 5], polarization = "V" }]'),
-            ('override.toml', 'override = [{ runs = [1], laser = "ON" }]'),
-            ('override.toml', 'override = [{ runs = [1], filling = "" }]'),
-            ('override.toml', 'override = [{ runs = [1], note = "only" }]'),
-            ('override.toml', 'override = [{ runs = [1], include = "no" }]'),
-            ('override.toml', 'override = [{ runs = [1, 2, 3], laser = "on" }]'),
-            ('override.toml', 'override = [{ runs = [0], laser = "on" }]'),
-            ('override.toml', 'override = [{ runs = [99], laser = "on" }]'),
-            ('override.toml', 'override = [{ runs = [1], data_type = "junk" }]'),
-            ('override.toml', 'override = [{ runs = [1, 3], laser = "on" },'
-                              ' { runs = [2], laser = "off" }]'),
+             'polarization = [{ run = "1 - ", polarization = "vertical" }]',
+             'the last run has to be written$'),
+            ('filling.toml', 'filling = [{ run = "-5", mode = "A" }]',
+             'run must be a run \\("A"\\) or "A-B"$'),
+            ('filling.toml', 'filling = [{ run = "1-5" mode = "A" }]',
+             'Unclosed inline table'),
+            ('polarization.toml',
+             'polarization = [{ run = "1-5", polarization = "V" }]',
+             'polarization must be one of'),
+            ('override.toml',
+             'override = [{ run = "1", laser = "ON", note = "x" }]',
+             'laser must be one of'),
+            ('override.toml', 'override = [{ run = "1", filling = "" }]',
+             'filling must be one of'),
+            ('override.toml', 'override = [{ run = "1", note = "only" }]',
+             'nothing to override'),
+            ('override.toml', 'override = [{ run = "1", include = "no" }]',
+             'include must be true or false'),
+            # a list of runs cannot be written
+            ('override.toml', 'override = [{ run = [1, 2], filling = "A" }]',
+             'a list of runs cannot be written'),
+            ('override.toml', 'override = [{ run = "0-3", filling = "A" }]',
+             'run must be a run \\("A"\\) or "A-B"$'),
+            # digits that are not ASCII
+            ('override.toml',
+             'override = [{ run = "\uff11-\uff13", filling = "A" }]',
+             'run must be a run \\("A"\\) or "A-B"$'),
+            ('override.toml',
+             'override = [{ run = "1\u30003", filling = "A" }]',
+             'run must be a run \\("A"\\) or "A-B"$'),
+            ('override.toml', 'override = [{ run = "1,2", filling = "A" }]',
+             'run must be a run \\("A"\\) or "A-B"'),
+            ('override.toml', 'override = [{ run = "1-", filling = "A" }]',
+             'run must be a run \\("A"\\) or "A-B"; '
+             'the last run has to be written$'),
+            # a run without quotes
+            ('override.toml', 'override = [{ run = 1, filling = "A" }]',
+             'run must be written in quotes: "1"$'),
+            ('filling.toml', 'filling = [{ run = 5, mode = "A" }]',
+             'run must be written in quotes: "5"$'),
             ('changes.toml',
-             'change = [{ run = 1, detector = "Tof", what = "x" }]'),
+             'change = [{ run = 1, detector = "TOF", what = "x" }]',
+             'run must be written in quotes: "1"$'),
+            ('override.toml', 'override = [{ run = 0, filling = "A" }]',
+             'run must be a run \\("A"\\) or "A-B"$'),
+            ('override.toml', 'override = [{ run = true, filling = "A" }]',
+             'run must be a run \\("A"\\) or "A-B"$'),
+            ('override.toml', 'override = [{ run = "3-1", filling = "A" }]',
+             'first run 3 is after last run 1'),
+            ('override.toml', 'override = [{ run = "", filling = "A" }]',
+             'run must be a run \\("A"\\) or "A-B"$'),
+            ('override.toml', 'override = [{ run = "0", filling = "A" }]',
+             'run must be a run \\("A"\\) or "A-B"'),
+            ('override.toml', 'override = [{ run = "2-2", filling = "A" }]',
+             'is one run; write it as "2"'),
+            ('override.toml', 'override = [{ run = "99", filling = "A" }]',
+             'run 99 is not in the run summary'),
+            ('override.toml', 'override = [{ run = [1], filling = "A" }]',
+             'run must be a run \\("A"\\) or "A-B"'),
+            ('override.toml',
+             'override = [{ run = "1", data_type = "junk", note = "x" }]',
+             'data_type must be one of'),
+            # the note is needed for data_type, laser and magnet
+            ('override.toml', 'override = [{ run = "1", data_type = "Junk" }]',
+             'data_type is set, so "note" has to tell why'),
+            ('override.toml', 'override = [{ run = "1", laser = "on" }]',
+             'laser is set, so "note" has to tell why'),
+            ('override.toml', 'override = [{ run = "1-3", magnet = "on" }]',
+             'magnet is set, so "note" has to tell why'),
+            ('override.toml',
+             'override = [{ run = "1", magnet = "on", note = " " }]',
+             'note must be a text that is not empty'),
+            # include: for one run only
+            ('override.toml', 'override = [{ run = "1-3", include = false }]',
+             'include can be set for one run only'),
+            ('override.toml', 'override = [{ run = "1-3", include = true }]',
+             'include can be set for one run only'),
+            # run 21 was taken without the recorder
+            ('override.toml', 'override = [{ run = "21", filling = "A" }]',
+             r'run 21 was taken without the recorder \(include = true'),
+            ('override.toml', 'override = [{ run = "21", include = false }]',
+             'run 21 was taken without the recorder$'),
+            # also when another line has put the run in
+            ('override.toml', 'override = [{ run = "21", include = true },'
+                              ' { run = "21", filling = "A" }]',
+             'entry 2: run 21 was taken without the recorder'),
+            ('override.toml', 'override = [{ run = "19-21", filling = "A" }]',
+             'run 21 was taken without the recorder'),
+            ('override.toml', 'override = [{ run = "1-3", filling = "A" },'
+                              ' { run = "2", filling = "H" }]',
+             'run 2: filling is already set by'),
             ('changes.toml',
-             'change = [{ run = 99, detector = "TOF", what = "x" }]'),
+             'change = [{ run = "1", detector = "Tof", what = "x" }]',
+             'detector must be a name'),
             ('changes.toml',
-             'change = [{ run = 1, detector = "TOF", what = " " }]'),
+             'change = [{ run = "99", detector = "TOF", what = "x" }]',
+             'run 99 is not in the run summary'),
+            ('changes.toml',
+             'change = [{ run = "1", detector = "TOF", what = " " }]',
+             'what must be a text'),
+            ('changes.toml',
+             'change = [{ run = "1-2", detector = "TOF", what = "x" }]',
+             'run must be one run, such as "7123"$'),
+            ('changes.toml',
+             'change = [{ run = "1-", detector = "TOF", what = "x" }]',
+             'run must be one run, such as "7123"$'),
+            ('changes.toml',
+             'change = [{ run = "2-1", detector = "TOF", what = "x" }]',
+             'run must be one run, such as "7123"$'),
         ]
-        for name, text in wrong:
+        for name, text, part in wrong:
             self.write(name, text + '\n')
             with self.subTest(text=text):
-                with self.assertRaises(InputError):
+                with self.assertRaisesRegex(InputError, f'^{name}: .*{part}'):
                     load_all(self.dir)
             (self.dir / CONFIG_DIR / name).unlink()
+
+    def test_range_over_no_recorder(self):
+        # runs 2 and 3 taken without the recorder: a range over them is
+        # allowed, and they stay out of the run info
+        text = self.summary
+        for n in (2, 3):
+            old = (f'{n},2026-01/01-00:0{n}:00,2026-01/01-00:0{n}:30,'
+                   f'Lambda production A-mode vertical,{1000 * n},{7 * n},')
+            self.assertEqual(text.count(old), 1)
+            text = text.replace(old, old[:old.index(',Lambda')]
+                                + ',Lambda production A-mode vertical,,,')
+        self.write('runsummary.csv', text)
+        self.write('filling.toml',
+                   'filling = [{ run = "2-3", mode = "A" }]\n')
+        self.write('override.toml', 'override = ['
+                   '{ run = "1-4", data_type = "Junk", note = "trip" }]\n')
+        runs = load_all(self.dir)[0]
+        self.assertEqual([runs[n].included for n in (1, 2, 3, 4)],
+                         [True, False, False, True])
+        self.assertEqual((runs[1].data_type, runs[4].data_type),
+                         ('Junk', 'Junk'))
+        self.assertEqual(override_ranges(self.dir, runs), [(1, 1, 4, 2)])
+        self.assertEqual(write_run_info(self.dir / 'runinfo.csv', runs), 18)
 
     def test_notes(self):
         # run 3: guessed Unknown, with a reason
@@ -353,17 +490,24 @@ class FileTest(unittest.TestCase):
         reason = 'title has no word that tells the data type'
         cases = [
             # the reason stays, the note written by hand follows
-            ('{ runs = [3], laser = "on", note = "a" }', f'{reason}; a'),
-            ('{ runs = [3], laser = "on" }', reason),
+            ('{ run = "3", laser = "on", note = "a" }', f'{reason}; a'),
+            ('{ run = "3", filling = "A" }', reason),
             # data_type drops the reason, in any order of the lines
-            ('{ runs = [3], data_type = "Brems" }', ''),
-            ('{ runs = [3], data_type = "Brems", note = "b" },'
-             '{ runs = [3], data_type = "Brems", laser = "on" }', 'b'),
-            ('{ runs = [3], laser = "on", note = "b" },'
-             '{ runs = [3], data_type = "Brems" }', 'b'),
-            ('{ runs = [2, 4], data_type = "Junk", note = "trip" },'
-             '{ runs = [3], data_type = "Junk", laser = "on" }', 'trip'),
-            (f'{{ runs = [3], laser = "on", note = "{reason}" }}', reason),
+            ('{ run = "3", data_type = "Brems", note = "b" }', 'b'),
+            ('{ run = "3", data_type = "Brems", note = "b" },'
+             '{ run = "3", filling = "A" }', 'b'),
+            ('{ run = "3", laser = "on", note = "b" },'
+             '{ run = "3", data_type = "Brems", note = "b" }', 'b'),
+            ('{ run = "2-4", data_type = "Junk", note = "trip" },'
+             '{ run = "3", filling = "A" }', 'trip'),
+            # each line has its own note; they are joined in their order
+            ('{ run = "2-4", data_type = "Junk", note = "trip" },'
+             '{ run = "3", laser = "on", note = "laser was on" }',
+             'trip; laser was on'),
+            ('{ run = "3", magnet = "on", note = "m" },'
+             '{ run = "2-4", laser = "on", note = "l" },'
+             '{ run = "3", filling = "A", note = "m" }', f'{reason}; m; l'),
+            (f'{{ run = "3", laser = "on", note = "{reason}" }}', reason),
         ]
         for entries, note in cases:
             self.write('override.toml', f'override = [{entries}]\n')
@@ -397,11 +541,11 @@ class FileTest(unittest.TestCase):
     def test_warnings(self):
         text = (self.dir / 'runsummary.csv').read_text()
         self.write('filling.toml',
-                   'filling = [{ runs = [1, 20], mode = "H" }]\n')
+                   'filling = [{ run = "1-20", mode = "H" }]\n')
         self.write('polarization.toml', 'polarization = ['
-                   '{ runs = [1, 10], polarization = "horizontal" }]\n')
+                   '{ run = "1-10", polarization = "horizontal" }]\n')
         self.write('override.toml',
-                   'override = [{ runs = [6], magnet = "off" }]\n')
+                   'override = [{ run = "6", magnet = "off", note = "x" }]\n')
         # run 7 is Unknown: it is not in the warnings, see unknown_runs()
         self.write('runsummary.csv', text.replace(
             '7,2026-01/01-00:07:00,2026-01/01-00:07:30,'
@@ -445,21 +589,23 @@ class FileTest(unittest.TestCase):
         self.assertEqual(write_unknown_runs(path, load_all(self.dir)[0]), 1)
         with open(path, 'rb') as f:
             self.assertEqual(tomllib.load(f), {'unknown': [{
-                'run': 3,
+                'run': '3',
                 'reason': 'title has no word that tells the data type',
                 'title': title,
                 'trigger_param': 'param/LambdaProduction.txt',
                 'events': 3000}]})
         # an override ends it; the file is written again, without runs
         self.write('override.toml',
-                   'override = [{ runs = [3], data_type = "Brems" }]\n')
+                   'override = ['
+                   '{ run = "3", data_type = "Brems", note = "x" }]\n')
         self.assertEqual(write_unknown_runs(path, load_all(self.dir)[0]), 0)
         with open(path, 'rb') as f:
             self.assertEqual(tomllib.load(f), {})
         # a run taken without the recorder has no number of events
         self.write('override.toml',
-                   'override = [{ runs = [3], data_type = "Brems" },'
-                   ' { runs = [21], include = true }]\n')
+                   'override = ['
+                   '{ run = "3", data_type = "Brems", note = "x" },'
+                   ' { run = "21", include = true }]\n')
         self.assertEqual(write_unknown_runs(path, load_all(self.dir)[0]), 1)
         with open(path, 'rb') as f:
             self.assertNotIn('events', tomllib.load(f)['unknown'][0])

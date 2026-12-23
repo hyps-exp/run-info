@@ -8,7 +8,7 @@ script):
                               see README.md)
     config/filling.toml       periods of the accelerator filling mode
     config/polarization.toml  periods of the laser polarization
-    config/override.toml      corrections of single runs
+    config/override.toml      corrections of runs
     config/changes.toml       record of hardware changes
 Outputs:
     runinfo.csv        one line for each run taken with the recorder

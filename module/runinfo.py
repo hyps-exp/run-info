@@ -26,7 +26,8 @@ DATA_TYPES = ('Production', 'Cosmic', 'Pedestal', 'Calibration', 'Brems',
 FILLING_MODES = ('A', 'B', 'C', 'D', 'F', 'H')
 POLARIZATIONS = ('vertical', 'horizontal')
 ON_OFF = ('on', 'off')
-OPEN_ENDED = -1
+# keys of override.toml that need a note
+NOTE_NEEDED = frozenset(('data_type', 'laser', 'magnet'))
 # the directory of the files written by hand (FORMATS)
 CONFIG_DIR = 'config'
 # A run with "junk" in its title that is this long may hold good data; a
@@ -349,34 +350,69 @@ def guess_data_type(run: Run) -> tuple[str, str]:
 # FORMATS is the definition of the four files. read_entries()
 # checks a file against it. README.md describes the same in words.
 # =============================================================================
-def is_run_number(value: Any) -> bool:
-    return isinstance(value, int) and not isinstance(value, bool) \
-        and value >= 1
+# A `run` value is always a text: ASCII digits and spaces only; 9 digits
+# are more than any run number.
+RE_RUN_RANGE = re.compile(r' *([0-9]{1,9}) *(?:- *([0-9]{1,9}) *)?')
+
+
+def run_range(value: Any) -> Optional[tuple[int, int]]:
+    """The first and the last run of a `run` value; None if it is wrong.
+
+    A `run` value is a text: one run ("7123") or a range ("7410-7415":
+    all run numbers from 7410 to 7415). A number without quotes, a list
+    of runs and a range without last run ("7410-") cannot be written: the
+    last run is always named, so that a range does not grow when new runs
+    are taken. "7123-7123" is read here; problem_run_value() refuses it.
+    """
+    if not isinstance(value, str):
+        return None
+    match = RE_RUN_RANGE.fullmatch(value)
+    if not match:
+        return None
+    first = int(match.group(1))
+    last = int(match.group(2)) if match.group(2) else first
+    if first < 1 or last < 1:
+        return None
+    return first, last
+
+
+def problem_run_value(value: Any, forms: str) -> str:
+    """What is wrong with a `run` value ('' if it is right).
+
+    `forms` names the forms that the file allows, for the message.
+    """
+    if isinstance(value, int) and not isinstance(value, bool) \
+            and run_range(str(value)):
+        return f'must be written in quotes: "{value}"'
+    if isinstance(value, list):
+        return f'must be {forms}; a list of runs cannot be written'
+    found = run_range(value)
+    if found is None:
+        if isinstance(value, str) and \
+                re.fullmatch(r' *[0-9]{1,9} *- *', value):
+            return f'must be {forms}; the last run has to be written'
+        return f'must be {forms}'
+    first, last = found
+    if '-' not in value:
+        return ''
+    if first > last:
+        return f'first run {first} is after last run {last}'
+    if first == last:
+        return f'is one run; write it as "{first}"'
+    return ''
 
 
 def problem_run(value: Any) -> str:
-    return '' if is_run_number(value) else 'must be a run number'
-
-
-def problem_period(value: Any) -> str:
-    """[start, stop]; stop can be -1, "up to the latest run"."""
-    if not (isinstance(value, list) and len(value) == 2
-            and is_run_number(value[0])
-            and (is_run_number(value[1]) or value[1] == OPEN_ENDED
-                 and not isinstance(value[1], bool))):
-        return f'must be [start, stop] (stop = {OPEN_ENDED}: latest run)'
-    if value[1] != OPEN_ENDED and value[0] > value[1]:
-        return f'start {value[0]} is after stop {value[1]}'
-    return ''
+    """One run: "A"."""
+    forms = 'one run, such as "7123"'
+    if isinstance(value, str) and '-' in value:
+        return f'must be {forms}'
+    return problem_run_value(value, forms)
 
 
 def problem_run_or_range(value: Any) -> str:
-    if not (isinstance(value, list) and len(value) in (1, 2)
-            and all(is_run_number(n) for n in value)):
-        return 'must be [run] or [start, stop]'
-    if value[0] > value[-1]:
-        return f'start {value[0]} is after stop {value[-1]}'
-    return ''
+    """One run ("A") or "A-B"."""
+    return problem_run_value(value, 'a run ("A") or "A-B"')
 
 
 def problem_true_false(value: Any) -> str:
@@ -417,15 +453,15 @@ class Format:
 
 FORMATS = {
     'filling.toml': Format('filling', {
-        'runs': Key(True, problem_period),
+        'run': Key(True, problem_run_or_range),
         'mode': Key(True, one_of(FILLING_MODES)),
     }),
     'polarization.toml': Format('polarization', {
-        'runs': Key(True, problem_period),
+        'run': Key(True, problem_run_or_range),
         'polarization': Key(True, one_of(POLARIZATIONS)),
     }),
     'override.toml': Format('override', {
-        'runs': Key(True, problem_run_or_range),
+        'run': Key(True, problem_run_or_range),
         'data_type': Key(False, one_of(DATA_TYPES)),
         'filling': Key(False, one_of(FILLING_MODES)),
         'polarization': Key(False, one_of(POLARIZATIONS)),
@@ -492,6 +528,10 @@ def read_entries(directory: Path, name: str) -> list[dict[str, Any]]:
 # =============================================================================
 # 4. Files written by hand: periods and corrections
 # =============================================================================
+def runs_text(first: int, last: int) -> str:
+    return f'run {first}' if first == last else f'runs {first}-{last}'
+
+
 def check_run_exists(where: str, number: int, runs: dict[int, Run]) -> None:
     if number not in runs:
         raise InputError(f'{where}: run {number} is not in the run summary')
@@ -503,30 +543,23 @@ def apply_periods(directory: Path, name: str, value_key: str,
     """Give each run the value of the period that holds it.
 
     Used for filling.toml and polarization.toml. The periods must not
-    overlap; only the last one can be open ended.
+    overlap.
     """
     table = FORMATS[name].table
-    last_run = max(runs)
     periods: list[tuple[int, int, str, str]] = []
     entries = read_entries(directory, name)
     for i, entry in enumerate(entries, start=1):
         where = f'{name}: {table} entry {i}'
-        start, stop = entry['runs']
+        start, stop = run_range(entry['run'])
         check_run_exists(where, start, runs)
-        if stop == OPEN_ENDED:
-            if i != len(entries):
-                raise InputError(f'{where}: only the last entry can have '
-                                 f'stop = {OPEN_ENDED}')
-            stop = last_run
-        else:
-            check_run_exists(where, stop, runs)
+        check_run_exists(where, stop, runs)
         periods.append((start, stop, entry[value_key], where))
 
     periods.sort()
     for before, after in zip(periods, periods[1:]):
         if after[0] <= before[1]:
-            raise InputError(f'{after[3]}: runs {after[0]}-{after[1]} overlap '
-                             f'runs {before[0]}-{before[1]}')
+            raise InputError(f'{after[3]}: {runs_text(*after[:2])} overlaps '
+                             f'{runs_text(*before[:2])}')
     for start, stop, value, _ in periods:
         for number in range(start, stop + 1):
             if number in runs:
@@ -539,19 +572,41 @@ def apply_override(directory: Path, runs: dict[int, Run]) -> None:
     name = 'override.toml'
     # run -> key -> (value, where), to find two entries that disagree
     seen: dict[int, dict[str, tuple[Any, str]]] = {}
+    notes: dict[int, list[str]] = {}    # run -> notes written by hand
     for i, entry in enumerate(read_entries(directory, name), start=1):
         where = f'{name}: override entry {i}'
-        start, stop = entry['runs'][0], entry['runs'][-1]
-        check_run_exists(where, start, runs)
-        check_run_exists(where, stop, runs)
-        values = {k: v for k, v in entry.items() if k != 'runs'}
+        start, stop = run_range(entry['run'])
+        values = {k: v for k, v in entry.items() if k != 'run'}
         if not set(values) - {'note'}:
             raise InputError(f'{where}: nothing to override')
+        if 'include' in values and start != stop:
+            raise InputError(f'{where}: include can be set for one run '
+                             'only, not for a range')
+        needs_note = sorted(set(values) & NOTE_NEEDED)
+        if needs_note and 'note' not in values:
+            raise InputError(f'{where}: {needs_note[0]} is set, so "note" '
+                             'has to tell why')
+        # The first and the last run must be in the run info: a mistyped
+        # number is found here. Only include = true names a run taken
+        # without the recorder.
+        for number in dict.fromkeys((start, stop)):
+            check_run_exists(where, number, runs)
+            if runs[number].events is None \
+                    and values.get('include') is not True:
+                hint = '' if 'include' in values else \
+                    ' (include = true puts it in the run info)'
+                raise InputError(f'{where}: run {number} was taken without '
+                                 f'the recorder{hint}')
 
         numbers = [n for n in range(start, stop + 1) if n in runs]
         for number in numbers:
             run = runs[number]
             for key, value in values.items():
+                if key == 'note':
+                    # each line can tell its own reason
+                    if value not in notes.setdefault(number, []):
+                        notes[number].append(value)
+                    continue
                 old = seen.setdefault(number, {}).get(key)
                 if old is not None and old[0] != value:
                     raise InputError(f'{where}: run {number}: {key} is '
@@ -567,14 +622,30 @@ def apply_override(directory: Path, runs: dict[int, Run]) -> None:
                 run.included = values['include']
 
     # The note of a run: the reason of the guess, if the guess still stands,
-    # then the note written by hand. A run has one note written by hand at
-    # most, because two lines that give different notes are an error.
+    # then the notes written by hand, in the order of the lines.
     for number, keys in seen.items():
         reason = '' if 'data_type' in keys else runs[number].note
-        by_hand = keys['note'][0] if 'note' in keys else ''
-        if by_hand == reason:
-            by_hand = ''
-        runs[number].note = '; '.join(n for n in (reason, by_hand) if n)
+        by_hand = [n for n in notes.get(number, []) if n != reason]
+        runs[number].note = '; '.join(n for n in [reason] + by_hand if n)
+
+
+# _____________________________________________________________________________
+def override_ranges(directory: Path, runs: dict[int, Run]
+                    ) -> list[tuple[int, int, int, int]]:
+    """The ranges of override.toml, to see how many runs each one holds.
+
+    Returns (number of the entry, first run, last run, number of runs in
+    the run info) for each entry with a range. Call it after load_all().
+    """
+    ranges = []
+    for i, entry in enumerate(read_entries(directory, 'override.toml'),
+                              start=1):
+        start, stop = run_range(entry['run'])
+        if start != stop:
+            n = sum(1 for number in range(start, stop + 1)
+                    if number in runs and runs[number].included)
+            ranges.append((i, start, stop, n))
+    return ranges
 
 
 # _____________________________________________________________________________
@@ -582,8 +653,8 @@ def check_changes(directory: Path, runs: dict[int, Run]) -> int:
     """Check the record of hardware changes. Returns the number of them."""
     entries = read_entries(directory, 'changes.toml')
     for i, entry in enumerate(entries, start=1):
-        check_run_exists(f'changes.toml: change entry {i}', entry['run'],
-                         runs)
+        check_run_exists(f'changes.toml: change entry {i}',
+                         run_range(entry['run'])[0], runs)
     return len(entries)
 
 
@@ -732,7 +803,7 @@ def write_unknown_runs(path: Path, runs: dict[int, Run]) -> int:
         '# Runs whose data type is Unknown. Written by generate_runinfo.py;',
         '# do not edit. Look at each run and set its data type in',
         f'# {CONFIG_DIR}/override.toml, such as',
-        '#   { runs = [1234], data_type = "Production", note = "why" },',
+        '#   { run = "1234", data_type = "Production", note = "why" },',
         '#',
         f'# {len(unknown)} runs',
     ]
@@ -740,7 +811,7 @@ def write_unknown_runs(path: Path, runs: dict[int, Run]) -> int:
         lines += [
             '',
             '[[unknown]]',
-            f'run = {run.number}',
+            f'run = "{run.number}"',
             f'reason = {toml_text(run.note)}',
             f'title = {toml_text(run.title)}',
             f'trigger_param = {toml_text(run.trigger_param)}',
