@@ -6,7 +6,7 @@ pedestal, ...) and under which conditions (filling mode, polarization,
 laser, magnet).
 
 The information is taken from the run summary. Only what is sure is
-decided by the scripts; the rest is marked `Unknown` and decided by a
+decided by the scripts; the rest is marked as `Unknown` and decided by a
 person. The table is used to select the runs for the analysis and to
 write the TOML files of `analysis-tools`.
 
