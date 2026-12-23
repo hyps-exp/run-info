@@ -110,7 +110,8 @@ mistake ("Pedetal", "Lamdba") is not found.
 These are looked at in this order, before the rest of the title is read.
 
 1. A run with 0 events is `Junk` (note `0 events`).
-2. A run without stop time is `Unknown` (see Unknown).
+2. A run without stop time, without trigger parameter or without title
+   is `Unknown` (see Unknown).
 3. A run with "junk" as the last word of its title ("-> JUNK",
    "--> Junk", "]Junk") is `Junk` if it is short (note `title: junk`).
 
@@ -128,12 +129,10 @@ body must have what the table asks for, and no word of another data type.
 |---|---|---|
 | `Production` | "Lambda production", the two words one after the other | the trigger parameter is a production file; the title does not say the magnet is off |
 | `Pedestal` | "Pedestal run", the two words one after the other | the trigger parameter is a clock file |
-| `Cosmic` | "cosmic" | the trigger parameter is not a clock file and not a production file |
+| `Cosmic` | "cosmic" | the trigger parameter is a BGO file or a CFT file |
 | `Brems` | "brems" | |
 | `Calibration` | a word with "calib" | |
 | `Test` | a word that starts with "check", "study", "test" or "scan" | |
-
-A run without trigger parameter (old runs) is not checked against it.
 
 ### Unknown
 
@@ -142,6 +141,9 @@ A run that is not decided above is `Unknown`. The `note` column and
 
 - no stop time: the DAQ did not stop the run in the usual way, whatever
   the title says
+- no trigger parameter (mostly old runs, up to run 254): the title cannot
+  be checked against the trigger, whatever it says
+- no title (a title of spaces only is no title)
 - "junk" as the last word of the title of a long run (see Junk)
 - "junk" in the title, but not as the last word ("-> JUNK?")
 - "->" in the title ("-> DAQ check", "->laser tuning"); what is added
@@ -166,9 +168,11 @@ A run that is not decided above is `Unknown`. The `note` column and
   "max trig rate" are not a trigger description.
 - A clock file has a name that starts with "CLK" or "Clock"
   (`param/CLK_1kHz.txt`).
-- A production file has "production" in its name or a name that starts
-  with "HYPS_main" (`param/LambdaProduction_wCLK.txt`). If production data
-  are taken with a trigger file of another name, add the name to
+- A production file has "production" in its name
+  (`param/LambdaProduction_wCLK.txt`, `param/LambdaProduction_CFT.txt`).
+- A BGO file or a CFT file has a name that starts with "BGO" or "CFT"
+  (`param/BGOOR.txt`, `param/CFTphi1xphi2.txt`).
+- If data are taken with a trigger file of another name, add the name to
   `trigger_class` in `module/runinfo.py`.
 
 ## Runs with data type Unknown
@@ -197,6 +201,8 @@ The reasons are:
 | reason | see above |
 |---|---|
 | `run has no stop time` | Unknown |
+| `run has no trigger parameter` | Unknown |
+| `run has no title` | Unknown |
 | `title says junk, but the run is long` | Junk |
 | `title has "junk", but not as the last word` | Unknown |
 | `title has "->"` | Unknown |

@@ -3,1138 +3,1383 @@
 # config/override.toml, such as
 #   { run = "1234", data_type = "Production", note = "why" },
 #
-# 453 runs
+# 496 runs
+
+[[unknown]]
+run = "2"
+reason = "run has no trigger parameter"
+title = "CATCH cosmic w/Mag, BGO trig"
+trigger_param = ""
+events = 106942
+
+[[unknown]]
+run = "5"
+reason = "run has no trigger parameter"
+title = "rate check w/Beam x TOF x ACbar x eevetobar"
+trigger_param = ""
+events = 1005030
+
+[[unknown]]
+run = "6"
+reason = "run has no trigger parameter"
+title = "rate check w/Beam x TOF x eevetobar"
+trigger_param = ""
+events = 954499
+
+[[unknown]]
+run = "7"
+reason = "run has no trigger parameter"
+title = "rate check w/Beam x TOF x ACbar"
+trigger_param = ""
+events = 1008755
+
+[[unknown]]
+run = "8"
+reason = "run has no trigger parameter"
+title = "rate check w/Beam x TOF"
+trigger_param = ""
+events = 1007712
 
 [[unknown]]
 run = "9"
-reason = "title has words of more than one data type: Production, Test"
+reason = "run has no trigger parameter"
 title = "rate check w/production + (Beam x TOF)/1000"
 trigger_param = ""
 events = 1006084
 
 [[unknown]]
+run = "12"
+reason = "run has no trigger parameter"
+title = "TOF, TAG-PL gain check w/ Beam x TOF/100"
+trigger_param = ""
+events = 1000581
+
+[[unknown]]
+run = "13"
+reason = "run has no trigger parameter"
+title = "chamber study condition1 w/ Beam x TOF/50"
+trigger_param = ""
+events = 1001553
+
+[[unknown]]
+run = "14"
+reason = "run has no trigger parameter"
+title = "chamber study condition2 w/ Beam x TOF/20"
+trigger_param = ""
+events = 1003754
+
+[[unknown]]
+run = "15"
+reason = "run has no trigger parameter"
+title = "chamber study condition3 w/ Beam x TOF/20"
+trigger_param = ""
+events = 1002827
+
+[[unknown]]
+run = "16"
+reason = "run has no trigger parameter"
+title = "chamber study condition4 w/ Beam x TOF/20"
+trigger_param = ""
+events = 1004058
+
+[[unknown]]
+run = "17"
+reason = "run has no trigger parameter"
+title = "chamber study condition5 w/ Beam x TOF/20"
+trigger_param = ""
+events = 1003105
+
+[[unknown]]
+run = "18"
+reason = "run has no trigger parameter"
+title = "chamber study condition6 w/ Beam x TOF/20"
+trigger_param = ""
+events = 1000535
+
+[[unknown]]
+run = "19"
+reason = "run has no trigger parameter"
+title = "chamber study condition7 w/ Beam x TOF/20"
+trigger_param = ""
+events = 669168
+
+[[unknown]]
+run = "20"
+reason = "run has no trigger parameter"
+title = "chamber study condition8 w/ Beam x TOF/20"
+trigger_param = ""
+events = 1002374
+
+[[unknown]]
+run = "21"
+reason = "run has no trigger parameter"
+title = "chamber study condition9 w/ Beam x TOF/20"
+trigger_param = ""
+events = 1010941
+
+[[unknown]]
+run = "22"
+reason = "run has no trigger parameter"
+title = "chamber study condition10 w/ Beam x TOF/20"
+trigger_param = ""
+events = 1003051
+
+[[unknown]]
+run = "23"
+reason = "run has no trigger parameter"
+title = "chamber study condition11 w/ Beam x TOF/20"
+trigger_param = ""
+events = 1011954
+
+[[unknown]]
+run = "27"
+reason = "run has no trigger parameter"
+title = "chamber study condition12 w/Beam x TOF/20"
+trigger_param = ""
+events = 1007618
+
+[[unknown]]
+run = "28"
+reason = "run has no trigger parameter"
+title = "chamber study condition13 w/Beam x TOF/20"
+trigger_param = ""
+events = 1006051
+
+[[unknown]]
+run = "29"
+reason = "run has no trigger parameter"
+title = "chamber study condition14 w/Beam x TOF/20"
+trigger_param = ""
+events = 1000885
+
+[[unknown]]
+run = "30"
+reason = "run has no trigger parameter"
+title = "chamber study condition15 w/Beam x TOF/20"
+trigger_param = ""
+events = 1009631
+
+[[unknown]]
+run = "31"
+reason = "run has no trigger parameter"
+title = "chamber study condition16 w/Beam x TOF/20"
+trigger_param = ""
+events = 1007614
+
+[[unknown]]
 run = "33"
-reason = "title has no word that tells the data type"
+reason = "run has no trigger parameter"
 title = "magnet off T0xTOF trig"
 trigger_param = ""
 events = 1154394
 
 [[unknown]]
 run = "34"
-reason = "title has no word that tells the data type"
+reason = "run has no trigger parameter"
 title = "magnet off T0xTOF/40 trig SDC1 2200V"
 trigger_param = ""
 events = 1802377
 
 [[unknown]]
 run = "35"
-reason = "title has no word that tells the data type"
+reason = "run has no trigger parameter"
 title = "magnet off BeamxTOFxACbar x eeVetobar"
 trigger_param = ""
 events = 3112117
 
 [[unknown]]
 run = "39"
-reason = "title has no word that tells the data type"
+reason = "run has no trigger parameter"
 title = "trig. production trigger (detector check)"
 trigger_param = ""
 events = 3364895
 
 [[unknown]]
 run = "41"
-reason = "title has no word that tells the data type"
+reason = "run has no trigger parameter"
 title = "BeamxTOF/80 trig"
 trigger_param = ""
 events = 2142341
 
 [[unknown]]
 run = "42"
-reason = "title has no word that tells the data type"
+reason = "run has no trigger parameter"
 title = "BeamxTOF, SDC Vth changed trig: BeamxTOF/80"
 trigger_param = ""
 events = 3005799
 
 [[unknown]]
 run = "43"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production"
 trigger_param = ""
 events = 3002009
 
 [[unknown]]
 run = "44"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production"
 trigger_param = ""
 events = 3006397
 
 [[unknown]]
 run = "45"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production"
 trigger_param = ""
 events = 3007661
 
 [[unknown]]
 run = "46"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production"
 trigger_param = ""
 events = 1096355
 
 [[unknown]]
 run = "49"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production"
 trigger_param = ""
 events = 3003499
 
 [[unknown]]
 run = "50"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production"
 trigger_param = ""
 events = 855311
 
 [[unknown]]
 run = "51"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production"
 trigger_param = ""
 events = 97882
 
 [[unknown]]
 run = "52"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production"
 trigger_param = ""
 events = 3010765
 
 [[unknown]]
 run = "53"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production"
 trigger_param = ""
 events = 3001251
 
 [[unknown]]
 run = "54"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production"
 trigger_param = ""
 events = 2569529
 
 [[unknown]]
 run = "55"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production"
 trigger_param = ""
 events = 3002336
 
 [[unknown]]
 run = "56"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production"
 trigger_param = ""
 events = 1895072
 
 [[unknown]]
 run = "58"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production"
 trigger_param = ""
 events = 3009246
 
 [[unknown]]
 run = "59"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production"
 trigger_param = ""
 events = 3009124
 
 [[unknown]]
 run = "60"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production"
 trigger_param = ""
 events = 3002723
 
 [[unknown]]
 run = "61"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production"
 trigger_param = ""
 events = 3009926
 
 [[unknown]]
 run = "62"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production"
 trigger_param = ""
 events = 3005216
 
 [[unknown]]
 run = "63"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production"
 trigger_param = ""
 events = 3008463
 
 [[unknown]]
 run = "64"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production"
 trigger_param = ""
 events = 617852
 
 [[unknown]]
 run = "65"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production"
 trigger_param = ""
 events = 3002576
 
 [[unknown]]
 run = "66"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production"
 trigger_param = ""
 events = 91217
 
 [[unknown]]
 run = "67"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production"
 trigger_param = ""
 events = 3003933
 
 [[unknown]]
 run = "68"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production + BeamxTOF/1000"
 trigger_param = ""
 events = 199914
 
 [[unknown]]
 run = "69"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production + BeamxTOF/2000"
 trigger_param = ""
 events = 899731
 
 [[unknown]]
 run = "70"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production + BeamxTOF/2000"
 trigger_param = ""
 events = 439558
 
 [[unknown]]
 run = "71"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production + BeamxTOF/2000"
 trigger_param = ""
 events = 3002384
 
 [[unknown]]
 run = "72"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production + BeamxTOF/2000"
 trigger_param = ""
 events = 3010354
 
 [[unknown]]
 run = "73"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production + BeamxTOF/2000"
 trigger_param = ""
 events = 2122095
 
 [[unknown]]
 run = "74"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production + BeamxTOF/2000"
 trigger_param = ""
 events = 3003121
 
 [[unknown]]
 run = "75"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production + BeamxTOF/2000"
 trigger_param = ""
 events = 301200
 
 [[unknown]]
 run = "76"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production + BeamxTOF/2000"
 trigger_param = ""
 events = 3002404
 
 [[unknown]]
 run = "77"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production + BeamxTOF/2000"
 trigger_param = ""
 events = 1124452
 
 [[unknown]]
 run = "78"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production + BeamxTOF/2000"
 trigger_param = ""
 events = 679351
 
 [[unknown]]
 run = "79"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production + BeamxTOF/2000"
 trigger_param = ""
 events = 22830
 
 [[unknown]]
 run = "80"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production + BeamxTOF/2000"
 trigger_param = ""
 events = 3011225
 
 [[unknown]]
 run = "81"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production + BeamxTOF/2000"
 trigger_param = ""
 events = 3008321
 
 [[unknown]]
 run = "82"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production + BeamxTOF/2000"
 trigger_param = ""
 events = 3007740
 
 [[unknown]]
 run = "83"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production + BeamxTOF/2000"
 trigger_param = ""
 events = 3001144
 
 [[unknown]]
 run = "84"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production + BeamxTOF/2000"
 trigger_param = ""
 events = 3004517
 
 [[unknown]]
 run = "85"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production + BeamxTOF/2000"
 trigger_param = ""
 events = 3007255
 
 [[unknown]]
+run = "86"
+reason = "run has no trigger parameter"
+title = "TAG signal check"
+trigger_param = ""
+events = 3007021
+
+[[unknown]]
 run = "87"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production + BeamxTOF/2000"
 trigger_param = ""
 events = 118130
 
 [[unknown]]
 run = "88"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production + BeamxTOF/2000"
 trigger_param = ""
 events = 179126
 
 [[unknown]]
 run = "90"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production + BeamxTOF/2000"
 trigger_param = ""
 events = 334161
 
 [[unknown]]
 run = "91"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production"
 trigger_param = ""
 events = 3007101
 
 [[unknown]]
 run = "92"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig: production"
 trigger_param = ""
 events = 3008711
 
 [[unknown]]
+run = "93"
+reason = "run has no trigger parameter"
+title = "pedestal run"
+trigger_param = ""
+events = 111308
+
+[[unknown]]
 run = "95"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 1341515
 
 [[unknown]]
 run = "96"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 3019367
 
 [[unknown]]
 run = "99"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 1512863
 
 [[unknown]]
 run = "101"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production"
 trigger_param = ""
 events = 2218623
 
 [[unknown]]
 run = "102"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 3000859
 
 [[unknown]]
 run = "103"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 826947
 
 [[unknown]]
 run = "104"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 3001437
 
 [[unknown]]
 run = "105"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 3001413
 
 [[unknown]]
 run = "106"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 3008816
 
 [[unknown]]
 run = "107"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 1553950
 
 [[unknown]]
 run = "108"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 404537
 
 [[unknown]]
 run = "109"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 3005288
 
 [[unknown]]
 run = "110"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 2042118
 
 [[unknown]]
 run = "111"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 336197
 
 [[unknown]]
 run = "112"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 266189
 
 [[unknown]]
 run = "113"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 888044
 
 [[unknown]]
 run = "120"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production +BeamxTOF/2000"
 trigger_param = ""
 events = 2754380
 
 [[unknown]]
 run = "121"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production +BeamxTOF/2000"
 trigger_param = ""
 events = 2273960
 
 [[unknown]]
 run = "123"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production +BeamxTOF/2000"
 trigger_param = ""
 events = 3002377
 
 [[unknown]]
 run = "124"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production +BeamxTOF/2000"
 trigger_param = ""
 events = 2326403
 
 [[unknown]]
 run = "125"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production +BeamxTOF/2000"
 trigger_param = ""
 events = 1349332
 
 [[unknown]]
 run = "126"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production +BeamxTOF/2000"
 trigger_param = ""
 events = 3009763
 
 [[unknown]]
 run = "127"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production +BeamxTOF/2000"
 trigger_param = ""
 events = 3001683
 
 [[unknown]]
 run = "129"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production +BeamxTOF/2000"
 trigger_param = ""
 events = 336876
 
 [[unknown]]
 run = "130"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production +BeamxTOF/2000"
 trigger_param = ""
 events = 3009239
 
 [[unknown]]
 run = "131"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production +BeamxTOF/2000"
 trigger_param = ""
 events = 2989768
 
 [[unknown]]
 run = "132"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production +BeamxTOF/2000"
 trigger_param = ""
 events = 1573387
 
 [[unknown]]
 run = "133"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production +BeamxTOF/2000"
 trigger_param = ""
 events = 3005855
 
 [[unknown]]
 run = "134"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production +BeamxTOF/2000"
 trigger_param = ""
 events = 3007963
 
 [[unknown]]
 run = "135"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production +BeamxTOF/2000"
 trigger_param = ""
 events = 3011415
 
 [[unknown]]
 run = "136"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production +BeamxTOF/2000"
 trigger_param = ""
 events = 3013002
 
 [[unknown]]
 run = "137"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production +BeamxTOF/2000"
 trigger_param = ""
 events = 3003486
 
 [[unknown]]
 run = "138"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production +BeamxTOF/2000"
 trigger_param = ""
 events = 1047329
 
 [[unknown]]
 run = "140"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production +BeamxTOF/2000"
 trigger_param = ""
 events = 940268
 
 [[unknown]]
 run = "141"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production +BeamxTOF/2000"
 trigger_param = ""
 events = 47988
 
 [[unknown]]
 run = "142"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production +BeamxTOF/2000"
 trigger_param = ""
 events = 2243043
 
 [[unknown]]
 run = "143"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production +BeamxTOF/2000"
 trigger_param = ""
 events = 1069800
 
 [[unknown]]
 run = "144"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production +BeamxTOF/2000"
 trigger_param = ""
 events = 3008712
 
 [[unknown]]
 run = "150"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production + BeamxTOF/2000 (before 20250122)"
 trigger_param = ""
 events = 1378859
 
 [[unknown]]
 run = "151"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production + BeamxTOF/2000 (before 20250122)"
 trigger_param = ""
 events = 2610741
 
 [[unknown]]
 run = "152"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production + BeamxTOF/2000 after trigger tune"
 trigger_param = ""
 events = 3009023
 
 [[unknown]]
 run = "153"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production + BeamxTOF/2000 after trigger tune"
 trigger_param = ""
 events = 1630983
 
 [[unknown]]
 run = "154"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production + BeamxTOF/2000 after trigger tune"
 trigger_param = ""
 events = 3004712
 
 [[unknown]]
 run = "155"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production + BeamxTOF/2000 after trigger tune"
 trigger_param = ""
 events = 3003934
 
 [[unknown]]
 run = "156"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production + BeamxTOF/2000 after trigger tune"
 trigger_param = ""
 events = 3009209
 
 [[unknown]]
 run = "157"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production + BeamxTOF/2000 after trigger tune"
 trigger_param = ""
 events = 3011116
 
 [[unknown]]
 run = "158"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production trig: production + BeamxTOF/2000 after trigger tune"
 trigger_param = ""
 events = 3002479
 
 [[unknown]]
 run = "166"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 2643961
 
 [[unknown]]
 run = "167"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 2789554
 
 [[unknown]]
 run = "168"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 1106134
 
 [[unknown]]
 run = "169"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 691126
 
 [[unknown]]
 run = "170"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 2793534
 
 [[unknown]]
 run = "171"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 3002259
 
 [[unknown]]
 run = "172"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 3011112
 
 [[unknown]]
 run = "173"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 1613162
 
 [[unknown]]
 run = "174"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 90140
 
 [[unknown]]
 run = "175"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run trig:production + BeamxTOF/2000"
 trigger_param = ""
 events = 2195245
 
 [[unknown]]
+run = "176"
+reason = "run has no trigger parameter"
+title = "pedestal run"
+trigger_param = ""
+events = 124508
+
+[[unknown]]
+run = "177"
+reason = "run has no trigger parameter"
+title = "CATCH cosmic run trig:CFT phi1xphi2"
+trigger_param = ""
+events = 4409
+
+[[unknown]]
+run = "178"
+reason = "run has no trigger parameter"
+title = "CATCH cosmic run trig:CFT phi1xphi2"
+trigger_param = ""
+events = 758927
+
+[[unknown]]
 run = "185"
-reason = "title has no word that tells the data type"
+reason = "run has no trigger parameter"
 title = "BeamxTOF trig:BeamxTOF/50"
 trigger_param = ""
 events = 308514
 
 [[unknown]]
 run = "186"
-reason = "title has no word that tells the data type"
+reason = "run has no trigger parameter"
 title = "BeamxTOF trig:BeamxTOF/50"
 trigger_param = ""
 events = 2801114
 
 [[unknown]]
 run = "187"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only"
 trigger_param = ""
 events = 3008325
 
 [[unknown]]
 run = "188"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 3003754
 
 [[unknown]]
 run = "189"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 3011369
 
 [[unknown]]
 run = "190"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 1167933
 
 [[unknown]]
 run = "191"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 3004954
 
 [[unknown]]
 run = "192"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 3009102
 
 [[unknown]]
 run = "193"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 3004195
 
 [[unknown]]
 run = "194"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 3004639
 
 [[unknown]]
 run = "195"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 3010417
 
 [[unknown]]
 run = "196"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 3003828
 
 [[unknown]]
 run = "197"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 3010759
 
 [[unknown]]
 run = "198"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 3010121
 
 [[unknown]]
 run = "199"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 3002145
 
 [[unknown]]
 run = "200"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 3007764
 
 [[unknown]]
 run = "201"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 75085
 
 [[unknown]]
 run = "202"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 3005655
 
 [[unknown]]
 run = "203"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 166025
 
 [[unknown]]
 run = "204"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 2093584
 
 [[unknown]]
 run = "205"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 3011107
 
 [[unknown]]
 run = "206"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 17039
 
 [[unknown]]
 run = "207"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 668405
 
 [[unknown]]
 run = "208"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 1705600
 
 [[unknown]]
 run = "209"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 2651145
 
 [[unknown]]
 run = "210"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 1661429
 
 [[unknown]]
 run = "211"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 1384772
 
 [[unknown]]
 run = "213"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 3011255
 
 [[unknown]]
 run = "214"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 288528
 
 [[unknown]]
 run = "215"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 657554
 
 [[unknown]]
+run = "218"
+reason = "run has no trigger parameter"
+title = "DAQ check"
+trigger_param = ""
+events = 6909
+
+[[unknown]]
 run = "219"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 3005240
 
 [[unknown]]
 run = "220"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 2235034
 
 [[unknown]]
 run = "221"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 3004570
 
 [[unknown]]
 run = "222"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 18663
 
 [[unknown]]
 run = "223"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 13601
 
 [[unknown]]
 run = "224"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 3010189
 
 [[unknown]]
 run = "225"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 3005933
 
 [[unknown]]
 run = "226"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 10007755
 
 [[unknown]]
 run = "227"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 1510660
 
 [[unknown]]
 run = "228"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 10002210
 
 [[unknown]]
 run = "229"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 2240196
 
 [[unknown]]
 run = "230"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "production trig:production only + BeamxTOF/2000"
 trigger_param = ""
 events = 10003163
 
 [[unknown]]
+run = "231"
+reason = "run has no trigger parameter"
+title = "pedestal run"
+trigger_param = ""
+events = 111096
+
+[[unknown]]
+run = "232"
+reason = "run has no trigger parameter"
+title = "CATCH cosmic run"
+trigger_param = ""
+events = 7414
+
+[[unknown]]
+run = "234"
+reason = "run has no trigger parameter"
+title = "CATCH cosmic run"
+trigger_param = ""
+events = 73850
+
+[[unknown]]
+run = "236"
+reason = "run has no trigger parameter"
+title = "DAQ test trig=clock"
+trigger_param = ""
+events = 15160
+
+[[unknown]]
+run = "237"
+reason = "run has no trigger parameter"
+title = "Detector check trig:production+BeamxTOF+clock10Hz"
+trigger_param = ""
+events = 52137
+
+[[unknown]]
 run = "238"
-reason = "title has \"->\""
+reason = "run has no trigger parameter"
 title = "Detector check trig:production+BeamxTOF+clock10Hz --> Production run"
 trigger_param = ""
 events = 3502448
 
 [[unknown]]
 run = "239"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run, trig:production+BeamxTOF+clock10Hz"
 trigger_param = ""
 events = 2856540
 
 [[unknown]]
 run = "240"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run, trig:production+BeamxTOF+clock10Hz"
 trigger_param = ""
 events = 5763189
 
 [[unknown]]
+run = "242"
+reason = "run has no trigger parameter"
+title = "daq test"
+trigger_param = ""
+events = 126
+
+[[unknown]]
 run = "243"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run, trig:production+BeamxTOF+clock10Hz"
 trigger_param = ""
 events = 8667401
 
 [[unknown]]
 run = "244"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run, trig:production+BeamxTOF+clock10Hz"
 trigger_param = ""
 events = 3299455
 
 [[unknown]]
 run = "245"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run, trig:production+BeamxTOF+clock10Hz"
 trigger_param = ""
 events = 1946161
 
 [[unknown]]
 run = "246"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run, trig:production+BeamxTOF+clock10Hz"
 trigger_param = ""
 events = 7801505
 
 [[unknown]]
 run = "247"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run, trig:production+BeamxTOF+clock10Hz"
 trigger_param = ""
 events = 10007389
 
 [[unknown]]
 run = "248"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run, trig:production+BeamxTOF+clock10Hz"
 trigger_param = ""
 events = 7409189
 
 [[unknown]]
+run = "250"
+reason = "run has no trigger parameter"
+title = "daq test"
+trigger_param = ""
+events = 52
+
+[[unknown]]
 run = "251"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run, trig:production+BeamxTOF+clock10Hz"
 trigger_param = ""
 events = 1131497
 
 [[unknown]]
 run = "254"
-reason = "title says production, but not \"Lambda production\""
+reason = "run has no trigger parameter"
 title = "CH2 production run, trig:production+BeamxTOF+clock10Hz"
 trigger_param = ""
 events = 1864216
@@ -2267,6 +2512,34 @@ trigger_param = "param/Clock.txt"
 events = 339975
 
 [[unknown]]
+run = "613"
+reason = "title says cosmic, trigger is not BGO or CFT"
+title = "TOF Cosmic Vth=100mV [Trig: TOFOR]"
+trigger_param = "param/TOFOR.txt"
+events = 1001263
+
+[[unknown]]
+run = "614"
+reason = "title says cosmic, trigger is not BGO or CFT"
+title = "TOF Cosmic Vth=50mV [Trig: TOFOR]"
+trigger_param = "param/TOFOR.txt"
+events = 1002815
+
+[[unknown]]
+run = "615"
+reason = "title says cosmic, trigger is not BGO or CFT"
+title = "TOF Cosmic Vth=50mV [Trig: TOFOR]"
+trigger_param = "param/TOFOR.txt"
+events = 3001903
+
+[[unknown]]
+run = "616"
+reason = "title says cosmic, trigger is not BGO or CFT"
+title = "TOF Cosmic Vth=75mV [Trig: TOFOR]"
+trigger_param = "param/TOFOR.txt"
+events = 3000214
+
+[[unknown]]
 run = "884"
 reason = "title has no word that tells the data type"
 title = "BeamxTOF w/ Level2"
@@ -2687,6 +2960,34 @@ trigger_param = "param/HYPS_production_only_woL2_20250413.txt"
 events = 1888123
 
 [[unknown]]
+run = "1759"
+reason = "title says cosmic, trigger is not BGO or CFT"
+title = "TOF cosmic run [Trig: TOFOR]"
+trigger_param = "param/TOFOR_20250429.txt"
+events = 10000949
+
+[[unknown]]
+run = "1760"
+reason = "title says cosmic, trigger is not BGO or CFT"
+title = "TOF cosmic run [Trig: TOFOR]"
+trigger_param = "param/TOFOR_20250429.txt"
+events = 10000904
+
+[[unknown]]
+run = "1761"
+reason = "title says cosmic, trigger is not BGO or CFT"
+title = "TOF cosmic run [Trig: TOFOR]"
+trigger_param = "param/TOFOR_20250429.txt"
+events = 10001855
+
+[[unknown]]
+run = "1762"
+reason = "title says cosmic, trigger is not BGO or CFT"
+title = "TOF cosmic run [Trig: TOFOR]"
+trigger_param = "param/TOFOR_20250429.txt"
+events = 33404
+
+[[unknown]]
 run = "1841"
 reason = "title has words of more than one data type: Cosmic, Test"
 title = "CATCH cosmic (for DAQ check w/ L2) [Trig: phi1xphi2, L2: phi3xphi4]"
@@ -3101,7 +3402,7 @@ events = 10007362
 
 [[unknown]]
 run = "6903"
-reason = "title says cosmic, trigger is clock"
+reason = "title says cosmic, trigger is not BGO or CFT"
 title = "cosmic run [Trig:CFTOR]"
 trigger_param = "param/CLK_1kHz.txt"
 events = 1058815
@@ -3164,7 +3465,7 @@ events = 1093775
 
 [[unknown]]
 run = "7405"
-reason = "title says cosmic, trigger is production"
+reason = "title says cosmic, trigger is not BGO or CFT"
 title = "cosmic run [Trig: CFT]"
 trigger_param = "param/LambdaProduction_wCLK.txt"
 events = 51707

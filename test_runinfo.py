@@ -22,6 +22,7 @@ from module.runinfo import (CONFIG_DIR, InputError, Run, find_warnings,
 
 P = 'param/LambdaProduction_wCLK.txt'
 CLK = 'param/CLK_1kHz.txt'
+X = 'param/TOFOR.txt'       # a trigger that is none of the known ones
 
 # (title, trigger parameter, events, data type, laser, magnet)
 GUESS = [
@@ -35,7 +36,7 @@ GUESS = [
     ('Run for calibration [Trig: T0xeVetoxTOF/10]',
      'param/T0xeVetoxTOF.txt', 100, 'Calibration', '', ''),
     ('DAQ study for vme03 [Trig: CLK 1kHz]', CLK, 100, 'Test', '', ''),
-    ('pedestal run', '', 111308, 'Pedestal', '', ''),
+    ('pedestal run', CLK, 111308, 'Pedestal', '', ''),
     # the expander scan is a condition of a production run
     ('Lambda production, C-mode, vertical in expander scan '
      '[Trig: LambdaProduction_wCLK]', P, 100, 'Production', '', ''),
@@ -51,18 +52,18 @@ GUESS = [
      '[Trig: Production]', 'param/LambdaProduction.txt', 100,
      'Production', '', ''),
     # words of two data types: a person has to decide
-    ('rate check w/production x (Beam x TOF)/1000', '', 1006084,
+    ('rate check w/production x (Beam x TOF)/1000', X, 1006084,
      'Unknown', '', ''),
     ('Production_CFT check', P, 100, 'Unknown', '', ''),
     ('Lambda production, H-mode, pol: vertical, RF TDC check '
      '[Trig: LambdaProduction_wCLK]', P, 100, 'Unknown', '', ''),
-    ('BGO gain check, cosmic ray', '', 100, 'Unknown', '', ''),
+    ('BGO gain check, cosmic ray', X, 100, 'Unknown', '', ''),
     # what follows the start of the trigger description is not used
     ('TOF Vth study [Trig: Production only] Vth=75 mV',
      'param/Production_only.txt', 100, 'Test', '', ''),
     # "Trigger check" and "trig rate" are not a trigger description
-    ('Trigger check', '', 100, 'Test', '', ''),
-    ('Trigger rate study w/ laser', '', 100, 'Test', 'on', ''),
+    ('Trigger check', X, 100, 'Test', '', ''),
+    ('Trigger rate study w/ laser', X, 100, 'Test', 'on', ''),
     ('laser tuning for max trig rate, Lambda production',
      'param/LambdaProduction.txt', 100, 'Production', '', ''),
     # only the trigger is written: nothing tells what the run is for
@@ -84,7 +85,7 @@ GUESS = [
      'Unknown', '', 'off'),
     ('Brems run w/ production trigger', 'param/T0xTOF.txt', 100,
      'Unknown', '', ''),
-    ('check w/ Production trig', '', 100, 'Unknown', '', ''),
+    ('check w/ Production trig', X, 100, 'Unknown', '', ''),
     ('Lambda production, C-mode, Pol=Horizontal [Tirg: Production_CFT]',
      'param/Production_CFT.txt', 100, 'Production', '', ''),
     # junk
@@ -92,8 +93,8 @@ GUESS = [
      ' --> Junk', P, 24593, 'Junk', '', ''),
     ('Pedestal run [Trig: CLK] ->junk', CLK, 100, 'Junk', '', ''),
     ('Cosmic run [Trig: BGO]Junk', 'param/BGOOR.txt', 100, 'Junk', '', ''),
-    ('JUNK', '', 100, 'Junk', '', ''),
-    ('Trigger check -> JUNK', '', 499999, 'Junk', '', ''),
+    ('JUNK', X, 100, 'Junk', '', ''),
+    ('Trigger check -> JUNK', X, 499999, 'Junk', '', ''),
     # a long run with "junk" may hold good data: a person has to decide
     ('Lambda production, H-mode, pol: vertical [Trig: LambdaProduction_wCLK]'
      ' --> Junk', P, 500000, 'Unknown', '', ''),
@@ -102,9 +103,9 @@ GUESS = [
      '-> DAQ check', P, 100, 'Unknown', '', ''),
     ('Lambda production [Trig: Production + T0x/eVetoxTOF/130]->laser tuning',
      'param/LambdaProduction.txt', 100, 'Unknown', '', ''),
-    ('RAYRAW test rayraw-1->v1', '', 100, 'Unknown', '', ''),
+    ('RAYRAW test rayraw-1->v1', X, 100, 'Unknown', '', ''),
     # "junk" that is not the last word: a person has to decide
-    ('trigger check ->JUNK?', '', 100, 'Unknown', '', ''),
+    ('trigger check ->JUNK?', X, 100, 'Unknown', '', ''),
     ('junk removed, Lambda production', P, 100, 'Unknown', '', ''),
     ('Lambda production [Trig: Production]', 'param/LambdaProduction.txt',
      0, 'Junk', '', ''),
@@ -130,13 +131,38 @@ GUESS = [
     ('Empty run during expander scan [Trig: Lambda production], B-mode',
      'param/LambdaProduction.txt', 100, 'Unknown', '', ''),
     # words that only look like the keywords
-    ('HV protection test', '', 100, 'Test', '', ''),
-    ('latest firmware, cosmic run', '', 100, 'Cosmic', '', ''),
-    ('tight gate, Lambda production', '', 100, 'Production', '', ''),
+    ('HV protection test', X, 100, 'Test', '', ''),
+    ('latest firmware, cosmic run', 'param/CFT.txt', 100, 'Cosmic', '', ''),
+    ('tight gate, Lambda production', P, 100, 'Production', '', ''),
+    # the trigger parameter decides with the title
+    ('Cosmic run', 'param/BGO_20250411.txt', 100, 'Cosmic', '', ''),
+    ('Cosmic run', 'param/CFT_phi1xphi2.txt', 100, 'Cosmic', '', ''),
+    ('Cosmic run', 'param/TOFOR.txt', 100, 'Unknown', '', ''),
+    ('Cosmic run', 'param/LambdaProduction_CFT.txt', 100, 'Unknown', '', ''),
+    # BGO or CFT is the start of the name, and "production" comes first
+    ('Cosmic run', 'param/T0xCFT.txt', 100, 'Unknown', '', ''),
+    ('Cosmic run', 'param/CFT_production.txt', 100, 'Unknown', '', ''),
+    ('Lambda production', 'param/CFT_production.txt', 100,
+     'Production', '', ''),
+    ('Lambda production', 'param/LambdaProduction_CFT.txt', 100,
+     'Production', '', ''),
+    ('Lambda production', 'param/HYPS_production_woL2_20250413.txt', 100,
+     'Production', '', ''),
+    ('Lambda production', 'param/HYPS_main_20250410.txt', 100,
+     'Unknown', '', ''),
+    # no trigger parameter (old runs) or no title: a person decides
+    ('Lambda production', '', 100, 'Unknown', '', ''),
+    ('Pedestal run', '', 100, 'Unknown', '', ''),
+    ('Cosmic run', '', 100, 'Unknown', '', ''),
+    # laser and magnet are still read from the title
+    ('Pedestal run w/ laser, w/o magnet', '', 100, 'Unknown', 'on', 'off'),
+    ('Trigger check', '', 100, 'Unknown', '', ''),
+    ('Trigger check -> JUNK', '', 100, 'Unknown', '', ''),
+    ('Pedestal run', X, 100, 'Unknown', '', ''),
     # laser and magnet
     ('Pedestal run w/o Laser, w/o MBS [Trig: CLK 1kHz]', CLK, 217837,
      'Pedestal', 'off', ''),
-    ('pedestal run (w/olaser, w/mag)', '', 100, 'Pedestal', 'off', 'on'),
+    ('pedestal run (w/olaser, w/mag)', CLK, 100, 'Pedestal', 'off', 'on'),
     ('Pedestal run w magnet, w/o laser [Trig: CLK 1kHz]', CLK, 100,
      'Pedestal', 'off', 'on'),
     ('CATCH cosmic run w/o Magnet [Trig: CFTOR]', 'param/CFTOR.txt', 100,
@@ -200,15 +226,19 @@ class GuessTest(unittest.TestCase):
             guess_from_title(run)
             with self.subTest(events=events, title=title):
                 self.assertEqual((run.data_type, run.note), (data_type, note))
+        # no stop time comes before no trigger parameter
+        run = Run(1, START, '', 100, '', 'Lambda production')
+        guess_from_title(run)
+        self.assertEqual(run.note, 'run has no stop time')
 
     def test_reason(self):
         cases = [
             ('Lambda production', P, 0, '0 events'),
-            ('x -> JUNK', '', 5, 'title: junk'),
-            ('x -> JUNK?', '', 5,
+            ('x -> JUNK', X, 5, 'title: junk'),
+            ('x -> JUNK?', X, 5,
              'title has "junk", but not as the last word'),
             ('Lambda production -> DAQ check', P, 5, 'title has "->"'),
-            ('T0xTOF', '', 5, 'title has no word that tells the data type'),
+            ('T0xTOF', X, 5, 'title has no word that tells the data type'),
             ('Production_CFT check', P, 5,
              'title has words of more than one data type: Production, Test'),
             ('pedestal run', P, 5,
@@ -219,7 +249,17 @@ class GuessTest(unittest.TestCase):
              'title says pedestal, but not "Pedestal run"'),
             ('Lambda production', CLK, 5,
              'title says production, trigger is not production'),
-            ('cosmic run', CLK, 5, 'title says cosmic, trigger is clock'),
+            ('cosmic run', CLK, 5,
+             'title says cosmic, trigger is not BGO or CFT'),
+            ('cosmic run', X, 5,
+             'title says cosmic, trigger is not BGO or CFT'),
+            ('Lambda production', X, 5,
+             'title says production, trigger is not production'),
+            ('Lambda production', '', 5, 'run has no trigger parameter'),
+            ('x -> JUNK', '', 5, 'run has no trigger parameter'),
+            ('Lambda production', '', 0, '0 events'),
+            ('', P, 5, 'run has no title'),
+            ('', '', 5, 'run has no trigger parameter'),
             ('Lambda production w/o magnet', P, 5,
              'title says production with magnet off'),
             ('Production trigger w/ Level2', P, 5,

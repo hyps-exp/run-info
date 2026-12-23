@@ -256,19 +256,20 @@ def title_polarization(title: str) -> str:
 
 # _____________________________________________________________________________
 def trigger_class(trigger_param: str) -> str:
-    """'clock', 'production', 'other', or '' if there is no parameter.
+    """'clock', 'production', 'cosmic' or 'other'.
 
-    param/CLK_1kHz.txt and param/2025July/Clock.txt are clock triggers;
-    param/LambdaProduction_wCLK.txt and param/HYPS_main.txt are production
-    triggers.
+    param/CLK_1kHz.txt and param/2025July/Clock.txt are clock triggers,
+    param/LambdaProduction_wCLK.txt and param/LambdaProduction_CFT.txt
+    are production triggers, param/BGOOR.txt and param/CFTphi1xphi2.txt
+    are cosmic triggers.
     """
-    if not trigger_param:
-        return ''
     name = trigger_param.split('/')[-1].lower()
     if name.startswith(('clk', 'clock')):
         return 'clock'
-    if 'production' in name or name.startswith('hyps_main'):
+    if 'production' in name:
         return 'production'
+    if name.startswith(('bgo', 'cft')):
+        return 'cosmic'
     return 'other'
 
 
@@ -280,12 +281,12 @@ def contradiction(data_type: str, run: Run) -> str:
     the DAQ. When the two tell different things, a person has to decide.
     """
     trigger = trigger_class(run.trigger_param)
-    if data_type == 'Pedestal' and trigger in ('production', 'other'):
+    if data_type == 'Pedestal' and trigger != 'clock':
         return 'title says pedestal, trigger is not clock'
-    if data_type == 'Production' and trigger in ('clock', 'other'):
+    if data_type == 'Production' and trigger != 'production':
         return 'title says production, trigger is not production'
-    if data_type == 'Cosmic' and trigger in ('clock', 'production'):
-        return f'title says cosmic, trigger is {trigger}'
+    if data_type == 'Cosmic' and trigger != 'cosmic':
+        return 'title says cosmic, trigger is not BGO or CFT'
     if data_type == 'Production' and run.magnet == 'off':
         return 'title says production with magnet off'
     return ''
@@ -311,6 +312,11 @@ def guess_data_type(run: Run) -> tuple[str, str]:
     if not run.stop:
         # the DAQ did not stop the run in the usual way
         return 'Unknown', 'run has no stop time'
+    if not run.trigger_param:
+        # the title cannot be checked against the trigger
+        return 'Unknown', 'run has no trigger parameter'
+    if not run.title:
+        return 'Unknown', 'run has no title'
     if RE_JUNK_END.search(run.title):
         if run.events is not None and run.events >= LONG_JUNK_EVENTS \
                 or run.duration >= LONG_JUNK_SECONDS:

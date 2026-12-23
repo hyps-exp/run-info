@@ -1,217 +1,217 @@
 run,start,stop,duration_s,events,data_size,trigger_param,title,data_type,filling,polarization,laser,magnet,data_type_source,note
-2,2025-01-20T12:39:21,2025-01-20T13:43:36,3855,106942,1192660620,,"CATCH cosmic w/Mag, BGO trig",Cosmic,,,,on,auto,
-5,2025-01-20T14:09:58,2025-01-20T14:13:47,229,1005030,12120524408,,rate check w/Beam x TOF x ACbar x eevetobar,Test,,,,,auto,
-6,2025-01-20T14:15:29,2025-01-20T14:18:47,198,954499,11144328524,,rate check w/Beam x TOF x eevetobar,Test,,,,,auto,
-7,2025-01-20T14:19:56,2025-01-20T14:23:30,214,1008755,11689793804,,rate check w/Beam x TOF x ACbar,Test,,,,,auto,
-8,2025-01-20T14:24:41,2025-01-20T14:28:02,201,1007712,11658708208,,rate check w/Beam x TOF,Test,,,,,auto,
-9,2025-01-20T14:33:09,2025-01-20T14:37:08,239,1006084,12018994444,,rate check w/production + (Beam x TOF)/1000,Unknown,,,,,auto,"title has words of more than one data type: Production, Test"
-12,2025-01-20T15:58:00,2025-01-20T16:07:26,566,1000581,11434226308,,"TOF, TAG-PL gain check w/ Beam x TOF/100",Test,,,,,auto,
-13,2025-01-20T16:22:03,2025-01-20T16:33:14,671,1001553,11016560864,,chamber study condition1 w/ Beam x TOF/50,Test,,,,,auto,
-14,2025-01-20T16:38:17,2025-01-20T16:42:02,225,1003754,11136552960,,chamber study condition2 w/ Beam x TOF/20,Test,,,,,auto,
-15,2025-01-20T16:48:04,2025-01-20T16:52:34,270,1002827,11088131476,,chamber study condition3 w/ Beam x TOF/20,Test,,,,,auto,
-16,2025-01-20T16:57:49,2025-01-20T17:02:54,305,1004058,11136287560,,chamber study condition4 w/ Beam x TOF/20,Test,,,,,auto,
-17,2025-01-20T17:07:39,2025-01-20T17:13:54,375,1003105,11164779140,,chamber study condition5 w/ Beam x TOF/20,Test,,,,,auto,
-18,2025-01-20T17:27:20,2025-01-20T17:37:10,590,1000535,10947448144,,chamber study condition6 w/ Beam x TOF/20,Test,,,,,auto,
-19,2025-01-20T17:41:15,2025-01-20T17:51:21,606,669168,7309036832,,chamber study condition7 w/ Beam x TOF/20,Test,,,,,auto,
-20,2025-01-20T17:55:41,2025-01-20T17:59:32,231,1002374,11230782828,,chamber study condition8 w/ Beam x TOF/20,Test,,,,,auto,
-21,2025-01-20T18:04:36,2025-01-20T18:08:20,224,1010941,11234957756,,chamber study condition9 w/ Beam x TOF/20,Test,,,,,auto,
-22,2025-01-20T18:11:32,2025-01-20T18:15:06,214,1003051,17943737140,,chamber study condition10 w/ Beam x TOF/20,Test,,,,,auto,
-23,2025-01-20T18:16:20,2025-01-20T18:19:36,196,1011954,13418214112,,chamber study condition11 w/ Beam x TOF/20,Test,,,,,auto,
-27,2025-01-20T19:06:25,2025-01-20T19:10:27,242,1007618,11209906364,,chamber study condition12 w/Beam x TOF/20,Test,,,,,auto,
-28,2025-01-20T19:12:45,2025-01-20T19:16:03,198,1006051,11219723248,,chamber study condition13 w/Beam x TOF/20,Test,,,,,auto,
-29,2025-01-20T19:17:43,2025-01-20T19:21:08,205,1000885,11163693892,,chamber study condition14 w/Beam x TOF/20,Test,,,,,auto,
-30,2025-01-20T19:23:35,2025-01-20T19:27:13,218,1009631,11222064524,,chamber study condition15 w/Beam x TOF/20,Test,,,,,auto,
-31,2025-01-20T19:32:27,2025-01-20T19:36:22,235,1007614,11199151500,,chamber study condition16 w/Beam x TOF/20,Test,,,,,auto,
-33,2025-01-20T19:56:53,2025-01-20T20:00:44,231,1154394,13267891736,,magnet off T0xTOF trig,Unknown,,,,off,auto,title has no word that tells the data type
-34,2025-01-20T20:03:37,2025-01-20T20:09:51,374,1802377,20677395344,,magnet off T0xTOF/40 trig SDC1 2200V,Unknown,,,,off,auto,title has no word that tells the data type
-35,2025-01-20T20:10:36,2025-01-20T20:20:32,596,3112117,36627041804,,magnet off BeamxTOFxACbar x eeVetobar,Unknown,,,,off,auto,title has no word that tells the data type
-39,2025-01-21T11:28:12,2025-01-21T11:48:15,1203,3364895,40850252060,,trig. production trigger (detector check),Unknown,,,,,auto,title has no word that tells the data type
-41,2025-01-21T12:11:13,2025-01-21T12:20:29,556,2142341,25036856288,,BeamxTOF/80 trig,Unknown,,,,,auto,title has no word that tells the data type
-42,2025-01-21T12:24:29,2025-01-21T12:36:08,699,3005799,35280745564,,"BeamxTOF, SDC Vth changed trig: BeamxTOF/80",Unknown,,,,,auto,title has no word that tells the data type
-43,2025-01-21T12:40:05,2025-01-21T12:53:07,782,3002009,36438788572,,CH2 production run trig: production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-44,2025-01-21T12:53:13,2025-01-21T13:04:41,688,3006397,36743961220,,CH2 production run trig: production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-45,2025-01-21T13:04:47,2025-01-21T13:15:09,622,3007661,36985984232,,CH2 production run trig: production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-46,2025-01-21T13:15:15,2025-01-21T13:19:37,262,1096355,13509898248,,CH2 production run trig: production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-49,2025-01-21T13:23:10,2025-01-21T13:32:48,578,3003499,37087712076,,CH2 production run trig: production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-50,2025-01-21T13:33:04,2025-01-21T13:42:54,590,855311,10577664412,,CH2 production run trig: production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-51,2025-01-21T13:43:38,2025-01-21T13:44:22,44,97882,1212087336,,CH2 production run trig: production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-52,2025-01-21T13:44:40,2025-01-21T13:54:16,576,3010765,37271632468,,CH2 production run trig: production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-53,2025-01-21T13:54:23,2025-01-21T14:04:02,579,3001251,36949042936,,CH2 production run trig: production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-54,2025-01-21T14:04:08,2025-01-21T14:12:51,523,2569529,31458696428,,CH2 production run trig: production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-55,2025-01-21T14:13:44,2025-01-21T14:25:24,700,3002336,36256963740,,CH2 production run trig: production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-56,2025-01-21T14:25:31,2025-01-21T14:33:00,449,1895072,23116692196,,CH2 production run trig: production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
+2,2025-01-20T12:39:21,2025-01-20T13:43:36,3855,106942,1192660620,,"CATCH cosmic w/Mag, BGO trig",Unknown,,,,on,auto,run has no trigger parameter
+5,2025-01-20T14:09:58,2025-01-20T14:13:47,229,1005030,12120524408,,rate check w/Beam x TOF x ACbar x eevetobar,Unknown,,,,,auto,run has no trigger parameter
+6,2025-01-20T14:15:29,2025-01-20T14:18:47,198,954499,11144328524,,rate check w/Beam x TOF x eevetobar,Unknown,,,,,auto,run has no trigger parameter
+7,2025-01-20T14:19:56,2025-01-20T14:23:30,214,1008755,11689793804,,rate check w/Beam x TOF x ACbar,Unknown,,,,,auto,run has no trigger parameter
+8,2025-01-20T14:24:41,2025-01-20T14:28:02,201,1007712,11658708208,,rate check w/Beam x TOF,Unknown,,,,,auto,run has no trigger parameter
+9,2025-01-20T14:33:09,2025-01-20T14:37:08,239,1006084,12018994444,,rate check w/production + (Beam x TOF)/1000,Unknown,,,,,auto,run has no trigger parameter
+12,2025-01-20T15:58:00,2025-01-20T16:07:26,566,1000581,11434226308,,"TOF, TAG-PL gain check w/ Beam x TOF/100",Unknown,,,,,auto,run has no trigger parameter
+13,2025-01-20T16:22:03,2025-01-20T16:33:14,671,1001553,11016560864,,chamber study condition1 w/ Beam x TOF/50,Unknown,,,,,auto,run has no trigger parameter
+14,2025-01-20T16:38:17,2025-01-20T16:42:02,225,1003754,11136552960,,chamber study condition2 w/ Beam x TOF/20,Unknown,,,,,auto,run has no trigger parameter
+15,2025-01-20T16:48:04,2025-01-20T16:52:34,270,1002827,11088131476,,chamber study condition3 w/ Beam x TOF/20,Unknown,,,,,auto,run has no trigger parameter
+16,2025-01-20T16:57:49,2025-01-20T17:02:54,305,1004058,11136287560,,chamber study condition4 w/ Beam x TOF/20,Unknown,,,,,auto,run has no trigger parameter
+17,2025-01-20T17:07:39,2025-01-20T17:13:54,375,1003105,11164779140,,chamber study condition5 w/ Beam x TOF/20,Unknown,,,,,auto,run has no trigger parameter
+18,2025-01-20T17:27:20,2025-01-20T17:37:10,590,1000535,10947448144,,chamber study condition6 w/ Beam x TOF/20,Unknown,,,,,auto,run has no trigger parameter
+19,2025-01-20T17:41:15,2025-01-20T17:51:21,606,669168,7309036832,,chamber study condition7 w/ Beam x TOF/20,Unknown,,,,,auto,run has no trigger parameter
+20,2025-01-20T17:55:41,2025-01-20T17:59:32,231,1002374,11230782828,,chamber study condition8 w/ Beam x TOF/20,Unknown,,,,,auto,run has no trigger parameter
+21,2025-01-20T18:04:36,2025-01-20T18:08:20,224,1010941,11234957756,,chamber study condition9 w/ Beam x TOF/20,Unknown,,,,,auto,run has no trigger parameter
+22,2025-01-20T18:11:32,2025-01-20T18:15:06,214,1003051,17943737140,,chamber study condition10 w/ Beam x TOF/20,Unknown,,,,,auto,run has no trigger parameter
+23,2025-01-20T18:16:20,2025-01-20T18:19:36,196,1011954,13418214112,,chamber study condition11 w/ Beam x TOF/20,Unknown,,,,,auto,run has no trigger parameter
+27,2025-01-20T19:06:25,2025-01-20T19:10:27,242,1007618,11209906364,,chamber study condition12 w/Beam x TOF/20,Unknown,,,,,auto,run has no trigger parameter
+28,2025-01-20T19:12:45,2025-01-20T19:16:03,198,1006051,11219723248,,chamber study condition13 w/Beam x TOF/20,Unknown,,,,,auto,run has no trigger parameter
+29,2025-01-20T19:17:43,2025-01-20T19:21:08,205,1000885,11163693892,,chamber study condition14 w/Beam x TOF/20,Unknown,,,,,auto,run has no trigger parameter
+30,2025-01-20T19:23:35,2025-01-20T19:27:13,218,1009631,11222064524,,chamber study condition15 w/Beam x TOF/20,Unknown,,,,,auto,run has no trigger parameter
+31,2025-01-20T19:32:27,2025-01-20T19:36:22,235,1007614,11199151500,,chamber study condition16 w/Beam x TOF/20,Unknown,,,,,auto,run has no trigger parameter
+33,2025-01-20T19:56:53,2025-01-20T20:00:44,231,1154394,13267891736,,magnet off T0xTOF trig,Unknown,,,,off,auto,run has no trigger parameter
+34,2025-01-20T20:03:37,2025-01-20T20:09:51,374,1802377,20677395344,,magnet off T0xTOF/40 trig SDC1 2200V,Unknown,,,,off,auto,run has no trigger parameter
+35,2025-01-20T20:10:36,2025-01-20T20:20:32,596,3112117,36627041804,,magnet off BeamxTOFxACbar x eeVetobar,Unknown,,,,off,auto,run has no trigger parameter
+39,2025-01-21T11:28:12,2025-01-21T11:48:15,1203,3364895,40850252060,,trig. production trigger (detector check),Unknown,,,,,auto,run has no trigger parameter
+41,2025-01-21T12:11:13,2025-01-21T12:20:29,556,2142341,25036856288,,BeamxTOF/80 trig,Unknown,,,,,auto,run has no trigger parameter
+42,2025-01-21T12:24:29,2025-01-21T12:36:08,699,3005799,35280745564,,"BeamxTOF, SDC Vth changed trig: BeamxTOF/80",Unknown,,,,,auto,run has no trigger parameter
+43,2025-01-21T12:40:05,2025-01-21T12:53:07,782,3002009,36438788572,,CH2 production run trig: production,Unknown,,,,,auto,run has no trigger parameter
+44,2025-01-21T12:53:13,2025-01-21T13:04:41,688,3006397,36743961220,,CH2 production run trig: production,Unknown,,,,,auto,run has no trigger parameter
+45,2025-01-21T13:04:47,2025-01-21T13:15:09,622,3007661,36985984232,,CH2 production run trig: production,Unknown,,,,,auto,run has no trigger parameter
+46,2025-01-21T13:15:15,2025-01-21T13:19:37,262,1096355,13509898248,,CH2 production run trig: production,Unknown,,,,,auto,run has no trigger parameter
+49,2025-01-21T13:23:10,2025-01-21T13:32:48,578,3003499,37087712076,,CH2 production run trig: production,Unknown,,,,,auto,run has no trigger parameter
+50,2025-01-21T13:33:04,2025-01-21T13:42:54,590,855311,10577664412,,CH2 production run trig: production,Unknown,,,,,auto,run has no trigger parameter
+51,2025-01-21T13:43:38,2025-01-21T13:44:22,44,97882,1212087336,,CH2 production run trig: production,Unknown,,,,,auto,run has no trigger parameter
+52,2025-01-21T13:44:40,2025-01-21T13:54:16,576,3010765,37271632468,,CH2 production run trig: production,Unknown,,,,,auto,run has no trigger parameter
+53,2025-01-21T13:54:23,2025-01-21T14:04:02,579,3001251,36949042936,,CH2 production run trig: production,Unknown,,,,,auto,run has no trigger parameter
+54,2025-01-21T14:04:08,2025-01-21T14:12:51,523,2569529,31458696428,,CH2 production run trig: production,Unknown,,,,,auto,run has no trigger parameter
+55,2025-01-21T14:13:44,2025-01-21T14:25:24,700,3002336,36256963740,,CH2 production run trig: production,Unknown,,,,,auto,run has no trigger parameter
+56,2025-01-21T14:25:31,2025-01-21T14:33:00,449,1895072,23116692196,,CH2 production run trig: production,Unknown,,,,,auto,run has no trigger parameter
 57,2025-01-21T14:33:57,2025-01-21T14:34:12,15,0,0,,CH2 production run trig: production,Junk,,,,,auto,0 events
-58,2025-01-21T14:34:29,2025-01-21T14:44:10,581,3009246,37108387800,,CH2 production run trig: production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-59,2025-01-21T14:44:17,2025-01-21T14:54:16,599,3009124,36683018888,,CH2 production run trig: production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-60,2025-01-21T14:54:23,2025-01-21T15:05:42,679,3002723,36287000064,,CH2 production run trig: production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-61,2025-01-21T15:05:49,2025-01-21T15:21:52,963,3009926,36322348992,,CH2 production run trig: production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-62,2025-01-21T15:21:59,2025-01-21T15:32:08,609,3005216,36685722884,,CH2 production run trig: production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-63,2025-01-21T15:32:15,2025-01-21T15:42:40,625,3008463,36613791784,,CH2 production run trig: production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-64,2025-01-21T15:42:47,2025-01-21T15:46:27,220,617852,7465884056,,CH2 production run trig: production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-65,2025-01-21T15:46:39,2025-01-21T16:00:49,850,3002576,36058176300,,CH2 production run trig: production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-66,2025-01-21T16:03:34,2025-01-21T16:04:34,60,91217,1124436484,,CH2 production run trig: production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-67,2025-01-21T16:04:42,2025-01-21T16:14:24,582,3003933,37023986396,,CH2 production run trig: production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-68,2025-01-21T16:15:18,2025-01-21T16:16:03,45,199914,2451927796,,CH2 production run trig: production + BeamxTOF/1000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-69,2025-01-21T16:17:07,2025-01-21T16:20:11,184,899731,11016771108,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-70,2025-01-21T16:20:54,2025-01-21T16:22:38,104,439558,5347745020,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-71,2025-01-21T16:23:05,2025-01-21T16:32:58,593,3002384,36616714416,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-72,2025-01-21T16:35:56,2025-01-21T16:45:34,578,3010354,37115792984,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-73,2025-01-21T16:45:59,2025-01-21T16:52:46,407,2122095,26186477960,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-74,2025-01-21T16:53:51,2025-01-21T17:03:22,571,3003121,36877155924,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-75,2025-01-21T17:05:07,2025-01-21T17:07:17,130,301200,3661385748,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-76,2025-01-21T17:08:00,2025-01-21T17:18:50,650,3002404,36465719764,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-77,2025-01-21T17:19:49,2025-01-21T17:25:39,350,1124452,13832642032,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-78,2025-01-21T17:28:16,2025-01-21T17:30:32,136,679351,8383930728,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-79,2025-01-21T17:30:47,2025-01-21T17:30:58,11,22830,281928472,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-80,2025-01-21T17:31:24,2025-01-21T17:40:57,573,3011225,37074829572,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-81,2025-01-21T17:42:08,2025-01-21T17:51:46,578,3008321,36864655768,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-82,2025-01-21T17:51:54,2025-01-21T18:01:47,593,3007740,36607848316,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-83,2025-01-21T18:01:54,2025-01-21T18:12:02,608,3001144,36807681452,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-84,2025-01-21T18:12:10,2025-01-21T18:21:57,587,3004517,36975926476,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-85,2025-01-21T18:22:04,2025-01-21T18:31:44,580,3007255,36995848696,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-86,2025-01-21T18:32:05,2025-01-21T18:41:49,584,3007021,36774599588,,TAG signal check,Test,,,,,auto,
-87,2025-01-21T18:41:58,2025-01-21T18:42:47,49,118130,1448576692,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-88,2025-01-21T18:43:09,2025-01-21T18:43:59,50,179126,2183200696,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
+58,2025-01-21T14:34:29,2025-01-21T14:44:10,581,3009246,37108387800,,CH2 production run trig: production,Unknown,,,,,auto,run has no trigger parameter
+59,2025-01-21T14:44:17,2025-01-21T14:54:16,599,3009124,36683018888,,CH2 production run trig: production,Unknown,,,,,auto,run has no trigger parameter
+60,2025-01-21T14:54:23,2025-01-21T15:05:42,679,3002723,36287000064,,CH2 production run trig: production,Unknown,,,,,auto,run has no trigger parameter
+61,2025-01-21T15:05:49,2025-01-21T15:21:52,963,3009926,36322348992,,CH2 production run trig: production,Unknown,,,,,auto,run has no trigger parameter
+62,2025-01-21T15:21:59,2025-01-21T15:32:08,609,3005216,36685722884,,CH2 production run trig: production,Unknown,,,,,auto,run has no trigger parameter
+63,2025-01-21T15:32:15,2025-01-21T15:42:40,625,3008463,36613791784,,CH2 production run trig: production,Unknown,,,,,auto,run has no trigger parameter
+64,2025-01-21T15:42:47,2025-01-21T15:46:27,220,617852,7465884056,,CH2 production run trig: production,Unknown,,,,,auto,run has no trigger parameter
+65,2025-01-21T15:46:39,2025-01-21T16:00:49,850,3002576,36058176300,,CH2 production run trig: production,Unknown,,,,,auto,run has no trigger parameter
+66,2025-01-21T16:03:34,2025-01-21T16:04:34,60,91217,1124436484,,CH2 production run trig: production,Unknown,,,,,auto,run has no trigger parameter
+67,2025-01-21T16:04:42,2025-01-21T16:14:24,582,3003933,37023986396,,CH2 production run trig: production,Unknown,,,,,auto,run has no trigger parameter
+68,2025-01-21T16:15:18,2025-01-21T16:16:03,45,199914,2451927796,,CH2 production run trig: production + BeamxTOF/1000,Unknown,,,,,auto,run has no trigger parameter
+69,2025-01-21T16:17:07,2025-01-21T16:20:11,184,899731,11016771108,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+70,2025-01-21T16:20:54,2025-01-21T16:22:38,104,439558,5347745020,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+71,2025-01-21T16:23:05,2025-01-21T16:32:58,593,3002384,36616714416,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+72,2025-01-21T16:35:56,2025-01-21T16:45:34,578,3010354,37115792984,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+73,2025-01-21T16:45:59,2025-01-21T16:52:46,407,2122095,26186477960,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+74,2025-01-21T16:53:51,2025-01-21T17:03:22,571,3003121,36877155924,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+75,2025-01-21T17:05:07,2025-01-21T17:07:17,130,301200,3661385748,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+76,2025-01-21T17:08:00,2025-01-21T17:18:50,650,3002404,36465719764,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+77,2025-01-21T17:19:49,2025-01-21T17:25:39,350,1124452,13832642032,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+78,2025-01-21T17:28:16,2025-01-21T17:30:32,136,679351,8383930728,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+79,2025-01-21T17:30:47,2025-01-21T17:30:58,11,22830,281928472,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+80,2025-01-21T17:31:24,2025-01-21T17:40:57,573,3011225,37074829572,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+81,2025-01-21T17:42:08,2025-01-21T17:51:46,578,3008321,36864655768,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+82,2025-01-21T17:51:54,2025-01-21T18:01:47,593,3007740,36607848316,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+83,2025-01-21T18:01:54,2025-01-21T18:12:02,608,3001144,36807681452,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+84,2025-01-21T18:12:10,2025-01-21T18:21:57,587,3004517,36975926476,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+85,2025-01-21T18:22:04,2025-01-21T18:31:44,580,3007255,36995848696,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+86,2025-01-21T18:32:05,2025-01-21T18:41:49,584,3007021,36774599588,,TAG signal check,Unknown,,,,,auto,run has no trigger parameter
+87,2025-01-21T18:41:58,2025-01-21T18:42:47,49,118130,1448576692,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+88,2025-01-21T18:43:09,2025-01-21T18:43:59,50,179126,2183200696,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
 89,2025-01-21T18:44:28,2025-01-21T18:44:53,25,0,0,,CH2 production run trig: production + BeamxTOF/2000,Junk,,,,,auto,0 events
-90,2025-01-21T18:45:14,2025-01-21T18:46:28,74,334161,4068286788,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-91,2025-01-21T18:47:44,2025-01-21T18:58:11,627,3007101,36469142044,,CH2 production run trig: production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-92,2025-01-21T18:58:23,2025-01-21T19:12:29,846,3008711,36287187516,,CH2 production run trig: production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-93,2025-01-21T19:16:52,2025-01-21T19:19:48,176,111308,5355561832,,pedestal run,Pedestal,,,,,auto,
-95,2025-01-22T10:45:47,2025-01-22T10:51:29,342,1341515,16278637540,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-96,2025-01-22T10:52:41,2025-01-22T11:07:56,915,3019367,36183773148,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-99,2025-01-22T11:25:12,2025-01-22T11:33:31,499,1512863,18200782972,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
+90,2025-01-21T18:45:14,2025-01-21T18:46:28,74,334161,4068286788,,CH2 production run trig: production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+91,2025-01-21T18:47:44,2025-01-21T18:58:11,627,3007101,36469142044,,CH2 production run trig: production,Unknown,,,,,auto,run has no trigger parameter
+92,2025-01-21T18:58:23,2025-01-21T19:12:29,846,3008711,36287187516,,CH2 production run trig: production,Unknown,,,,,auto,run has no trigger parameter
+93,2025-01-21T19:16:52,2025-01-21T19:19:48,176,111308,5355561832,,pedestal run,Unknown,,,,,auto,run has no trigger parameter
+95,2025-01-22T10:45:47,2025-01-22T10:51:29,342,1341515,16278637540,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+96,2025-01-22T10:52:41,2025-01-22T11:07:56,915,3019367,36183773148,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+99,2025-01-22T11:25:12,2025-01-22T11:33:31,499,1512863,18200782972,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
 100,2025-01-22T11:34:03,2025-01-22T11:35:12,69,0,0,,CH2 production run trig:production,Junk,,,,,auto,0 events
-101,2025-01-22T11:35:28,2025-01-22T11:46:51,683,2218623,26757583828,,CH2 production run trig:production,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-102,2025-01-22T11:47:05,2025-01-22T12:00:55,830,3000859,36119218236,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-103,2025-01-22T12:01:03,2025-01-22T12:04:32,209,826947,10002599840,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-104,2025-01-22T12:05:05,2025-01-22T12:17:35,750,3001437,36273453844,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-105,2025-01-22T12:17:43,2025-01-22T12:29:49,726,3001413,36314248144,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-106,2025-01-22T12:30:27,2025-01-22T12:42:04,697,3008816,36509083768,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-107,2025-01-22T12:42:11,2025-01-22T12:48:11,360,1553950,18871734296,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-108,2025-01-22T12:52:22,2025-01-22T12:54:25,123,404537,4893585160,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-109,2025-01-22T12:54:43,2025-01-22T13:06:02,679,3005288,36485770388,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-110,2025-01-22T13:06:09,2025-01-22T13:14:24,495,2042118,24849874748,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-111,2025-01-22T13:14:46,2025-01-22T13:16:04,78,336197,4099755464,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-112,2025-01-22T13:16:33,2025-01-22T13:17:39,66,266189,3249271992,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-113,2025-01-22T13:22:25,2025-01-22T13:26:45,260,888044,10838720956,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
+101,2025-01-22T11:35:28,2025-01-22T11:46:51,683,2218623,26757583828,,CH2 production run trig:production,Unknown,,,,,auto,run has no trigger parameter
+102,2025-01-22T11:47:05,2025-01-22T12:00:55,830,3000859,36119218236,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+103,2025-01-22T12:01:03,2025-01-22T12:04:32,209,826947,10002599840,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+104,2025-01-22T12:05:05,2025-01-22T12:17:35,750,3001437,36273453844,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+105,2025-01-22T12:17:43,2025-01-22T12:29:49,726,3001413,36314248144,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+106,2025-01-22T12:30:27,2025-01-22T12:42:04,697,3008816,36509083768,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+107,2025-01-22T12:42:11,2025-01-22T12:48:11,360,1553950,18871734296,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+108,2025-01-22T12:52:22,2025-01-22T12:54:25,123,404537,4893585160,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+109,2025-01-22T12:54:43,2025-01-22T13:06:02,679,3005288,36485770388,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+110,2025-01-22T13:06:09,2025-01-22T13:14:24,495,2042118,24849874748,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+111,2025-01-22T13:14:46,2025-01-22T13:16:04,78,336197,4099755464,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+112,2025-01-22T13:16:33,2025-01-22T13:17:39,66,266189,3249271992,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+113,2025-01-22T13:22:25,2025-01-22T13:26:45,260,888044,10838720956,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
 114,2025-01-22T13:27:17,2025-01-22T13:31:56,279,0,0,,dummy,Junk,,,,,auto,0 events
 119,2025-01-22T13:50:13,2025-01-22T13:50:39,26,0,0,,CH2 production trig: production +BeamxTOF/2000,Junk,,,,,auto,0 events
-120,2025-01-22T13:51:14,2025-01-22T14:04:21,787,2754380,33327213620,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-121,2025-01-22T14:04:42,2025-01-22T14:15:03,621,2273960,27460008240,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
+120,2025-01-22T13:51:14,2025-01-22T14:04:21,787,2754380,33327213620,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+121,2025-01-22T14:04:42,2025-01-22T14:15:03,621,2273960,27460008240,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
 122,2025-01-22T14:15:20,2025-01-22T14:16:24,64,0,0,,CH2 production trig: production +BeamxTOF/2000,Junk,,,,,auto,0 events
-123,2025-01-22T14:18:38,2025-01-22T14:32:29,831,3002377,36077330800,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-124,2025-01-22T14:32:48,2025-01-22T14:45:47,779,2326403,27825231212,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-125,2025-01-22T14:47:33,2025-01-22T14:52:16,283,1349332,16555274312,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-126,2025-01-22T14:52:43,2025-01-22T15:02:31,588,3009763,36755983188,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-127,2025-01-22T15:02:39,2025-01-22T15:13:57,678,3001683,36341282776,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-129,2025-01-22T15:33:50,2025-01-22T15:35:04,74,336876,4131480816,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-130,2025-01-22T15:35:35,2025-01-22T15:45:19,584,3009239,36919169652,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-131,2025-01-22T15:45:27,2025-01-22T15:55:36,609,2989768,36454888452,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-132,2025-01-22T15:56:07,2025-01-22T16:01:52,345,1573387,19084168320,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-133,2025-01-22T16:02:12,2025-01-22T16:14:53,761,3005855,36215315076,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-134,2025-01-22T16:15:01,2025-01-22T16:33:19,1098,3007963,36180098976,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-135,2025-01-22T16:33:27,2025-01-22T16:43:05,578,3011415,37107959160,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-136,2025-01-22T16:43:13,2025-01-22T16:52:52,579,3013002,37005652764,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-137,2025-01-22T16:52:59,2025-01-22T17:03:09,610,3003486,36556248368,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-138,2025-01-22T17:03:17,2025-01-22T17:07:05,228,1047329,12742623048,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
+123,2025-01-22T14:18:38,2025-01-22T14:32:29,831,3002377,36077330800,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+124,2025-01-22T14:32:48,2025-01-22T14:45:47,779,2326403,27825231212,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+125,2025-01-22T14:47:33,2025-01-22T14:52:16,283,1349332,16555274312,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+126,2025-01-22T14:52:43,2025-01-22T15:02:31,588,3009763,36755983188,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+127,2025-01-22T15:02:39,2025-01-22T15:13:57,678,3001683,36341282776,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+129,2025-01-22T15:33:50,2025-01-22T15:35:04,74,336876,4131480816,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+130,2025-01-22T15:35:35,2025-01-22T15:45:19,584,3009239,36919169652,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+131,2025-01-22T15:45:27,2025-01-22T15:55:36,609,2989768,36454888452,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+132,2025-01-22T15:56:07,2025-01-22T16:01:52,345,1573387,19084168320,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+133,2025-01-22T16:02:12,2025-01-22T16:14:53,761,3005855,36215315076,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+134,2025-01-22T16:15:01,2025-01-22T16:33:19,1098,3007963,36180098976,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+135,2025-01-22T16:33:27,2025-01-22T16:43:05,578,3011415,37107959160,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+136,2025-01-22T16:43:13,2025-01-22T16:52:52,579,3013002,37005652764,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+137,2025-01-22T16:52:59,2025-01-22T17:03:09,610,3003486,36556248368,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+138,2025-01-22T17:03:17,2025-01-22T17:07:05,228,1047329,12742623048,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
 139,2025-01-22T17:07:40,2025-01-22T17:08:22,42,0,0,,CH2 production trig: production +BeamxTOF/2000,Junk,,,,,auto,0 events
-140,2025-01-22T17:08:42,2025-01-22T17:12:37,235,940268,11408455792,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-141,2025-01-22T17:13:05,2025-01-22T17:13:25,20,47988,576199652,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-142,2025-01-22T17:13:51,2025-01-22T17:22:37,526,2243043,27473041368,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-143,2025-01-22T17:23:01,2025-01-22T17:26:31,210,1069800,13208767120,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-144,2025-01-22T17:26:55,2025-01-22T17:36:30,575,3008712,37041109880,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-150,2025-01-23T11:36:23,2025-01-23T11:44:18,475,1378859,16505464856,,CH2 production trig: production + BeamxTOF/2000 (before 20250122),Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-151,2025-01-23T11:44:26,2025-01-23T11:57:16,770,2610741,31407100412,,CH2 production trig: production + BeamxTOF/2000 (before 20250122),Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-152,2025-01-23T12:37:16,2025-01-23T12:50:42,806,3009023,36677506000,,CH2 production trig: production + BeamxTOF/2000 after trigger tune,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-153,2025-01-23T12:51:51,2025-01-23T12:57:19,328,1630983,20083899752,,CH2 production trig: production + BeamxTOF/2000 after trigger tune,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-154,2025-01-23T12:57:47,2025-01-23T13:07:44,597,3004712,36880216824,,CH2 production trig: production + BeamxTOF/2000 after trigger tune,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-155,2025-01-23T13:07:51,2025-01-23T13:18:02,611,3003934,36761920808,,CH2 production trig: production + BeamxTOF/2000 after trigger tune,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-156,2025-01-23T13:18:09,2025-01-23T13:28:30,621,3009209,36750402836,,CH2 production trig: production + BeamxTOF/2000 after trigger tune,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-157,2025-01-23T13:28:37,2025-01-23T13:39:08,631,3011116,36690738428,,CH2 production trig: production + BeamxTOF/2000 after trigger tune,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-158,2025-01-23T13:39:15,2025-01-23T13:50:40,685,3002479,36513879852,,CH2 production trig: production + BeamxTOF/2000 after trigger tune,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-166,2025-01-23T18:01:25,2025-01-23T18:10:02,517,2643961,32563083164,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-167,2025-01-23T18:11:16,2025-01-23T18:20:17,541,2789554,34228366312,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-168,2025-01-23T18:20:32,2025-01-23T18:24:13,221,1106134,13485447668,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-169,2025-01-23T18:24:30,2025-01-23T18:27:02,152,691126,8394023948,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-170,2025-01-23T18:27:29,2025-01-23T18:37:27,598,2793534,33883039612,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-171,2025-01-23T18:37:42,2025-01-23T18:47:23,581,3002259,36988655512,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-172,2025-01-23T18:47:29,2025-01-23T18:57:23,594,3011112,36838346280,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-173,2025-01-23T18:57:29,2025-01-23T19:03:09,340,1613162,19797691572,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-174,2025-01-23T19:03:51,2025-01-23T19:04:15,24,90140,1112482140,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-175,2025-01-23T19:04:31,2025-01-23T19:11:35,424,2195245,27086421168,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-176,2025-01-23T19:13:21,2025-01-23T19:15:41,140,124508,5980425920,,pedestal run,Pedestal,,,,,auto,
-177,2025-01-23T19:31:10,2025-01-23T19:35:57,287,4409,48893996,,CATCH cosmic run trig:CFT phi1xphi2,Cosmic,,,,,auto,
-178,2025-01-23T19:37:39,2025-01-24T09:03:05,48326,758927,8427244748,,CATCH cosmic run trig:CFT phi1xphi2,Cosmic,,,,,auto,
-185,2025-01-24T11:11:03,2025-01-24T11:12:58,115,308514,3603090428,,BeamxTOF trig:BeamxTOF/50,Unknown,,,,,auto,title has no word that tells the data type
-186,2025-01-24T12:45:52,2025-01-24T12:55:49,597,2801114,32705183352,,BeamxTOF trig:BeamxTOF/50,Unknown,,,,,auto,title has no word that tells the data type
-187,2025-01-24T12:57:03,2025-01-24T13:08:14,671,3008325,36772597984,,production trig:production only,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-188,2025-01-24T13:08:36,2025-01-24T13:19:16,640,3003754,36392332576,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-189,2025-01-24T13:19:23,2025-01-24T13:31:12,709,3011369,36293243852,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-190,2025-01-24T13:31:19,2025-01-24T13:35:37,258,1167933,14212583324,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-191,2025-01-24T13:36:06,2025-01-24T13:46:22,616,3004954,36475032460,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-192,2025-01-24T13:46:29,2025-01-24T13:56:58,629,3009102,36459527536,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-193,2025-01-24T13:57:05,2025-01-24T14:07:24,619,3004195,36466849372,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-194,2025-01-24T14:07:31,2025-01-24T14:17:44,613,3004639,36478156048,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-195,2025-01-24T14:17:51,2025-01-24T14:28:00,609,3010417,36755020888,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-196,2025-01-24T14:28:07,2025-01-24T14:37:46,579,3003828,36917096976,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-197,2025-01-24T14:37:53,2025-01-24T14:47:31,578,3010759,36941612704,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-198,2025-01-24T14:47:37,2025-01-24T14:57:17,580,3010121,37014006284,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-199,2025-01-24T14:57:23,2025-01-24T15:07:00,577,3002145,36933490772,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-200,2025-01-24T15:07:07,2025-01-24T15:16:51,584,3007764,36907007504,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-201,2025-01-24T15:16:57,2025-01-24T15:17:21,24,75085,912798608,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-202,2025-01-24T15:17:40,2025-01-24T15:27:40,600,3005655,36553659152,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-203,2025-01-24T15:27:47,2025-01-24T15:28:29,42,166025,2017677924,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-204,2025-01-24T15:28:46,2025-01-24T15:36:09,443,2093584,25476179936,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-205,2025-01-24T15:36:21,2025-01-24T15:46:05,584,3011107,36847470900,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-206,2025-01-24T15:46:12,2025-01-24T15:46:23,11,17039,208454692,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-207,2025-01-24T15:46:37,2025-01-24T15:48:52,135,668405,8195401836,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-208,2025-01-24T15:49:04,2025-01-24T15:54:37,333,1705600,20857230264,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-209,2025-01-24T15:54:49,2025-01-24T16:03:19,510,2651145,32446619728,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-210,2025-01-24T16:03:38,2025-01-24T16:09:12,334,1661429,20185152852,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-211,2025-01-24T16:09:22,2025-01-24T16:14:15,293,1384772,16758031716,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
+140,2025-01-22T17:08:42,2025-01-22T17:12:37,235,940268,11408455792,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+141,2025-01-22T17:13:05,2025-01-22T17:13:25,20,47988,576199652,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+142,2025-01-22T17:13:51,2025-01-22T17:22:37,526,2243043,27473041368,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+143,2025-01-22T17:23:01,2025-01-22T17:26:31,210,1069800,13208767120,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+144,2025-01-22T17:26:55,2025-01-22T17:36:30,575,3008712,37041109880,,CH2 production trig: production +BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+150,2025-01-23T11:36:23,2025-01-23T11:44:18,475,1378859,16505464856,,CH2 production trig: production + BeamxTOF/2000 (before 20250122),Unknown,,,,,auto,run has no trigger parameter
+151,2025-01-23T11:44:26,2025-01-23T11:57:16,770,2610741,31407100412,,CH2 production trig: production + BeamxTOF/2000 (before 20250122),Unknown,,,,,auto,run has no trigger parameter
+152,2025-01-23T12:37:16,2025-01-23T12:50:42,806,3009023,36677506000,,CH2 production trig: production + BeamxTOF/2000 after trigger tune,Unknown,,,,,auto,run has no trigger parameter
+153,2025-01-23T12:51:51,2025-01-23T12:57:19,328,1630983,20083899752,,CH2 production trig: production + BeamxTOF/2000 after trigger tune,Unknown,,,,,auto,run has no trigger parameter
+154,2025-01-23T12:57:47,2025-01-23T13:07:44,597,3004712,36880216824,,CH2 production trig: production + BeamxTOF/2000 after trigger tune,Unknown,,,,,auto,run has no trigger parameter
+155,2025-01-23T13:07:51,2025-01-23T13:18:02,611,3003934,36761920808,,CH2 production trig: production + BeamxTOF/2000 after trigger tune,Unknown,,,,,auto,run has no trigger parameter
+156,2025-01-23T13:18:09,2025-01-23T13:28:30,621,3009209,36750402836,,CH2 production trig: production + BeamxTOF/2000 after trigger tune,Unknown,,,,,auto,run has no trigger parameter
+157,2025-01-23T13:28:37,2025-01-23T13:39:08,631,3011116,36690738428,,CH2 production trig: production + BeamxTOF/2000 after trigger tune,Unknown,,,,,auto,run has no trigger parameter
+158,2025-01-23T13:39:15,2025-01-23T13:50:40,685,3002479,36513879852,,CH2 production trig: production + BeamxTOF/2000 after trigger tune,Unknown,,,,,auto,run has no trigger parameter
+166,2025-01-23T18:01:25,2025-01-23T18:10:02,517,2643961,32563083164,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+167,2025-01-23T18:11:16,2025-01-23T18:20:17,541,2789554,34228366312,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+168,2025-01-23T18:20:32,2025-01-23T18:24:13,221,1106134,13485447668,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+169,2025-01-23T18:24:30,2025-01-23T18:27:02,152,691126,8394023948,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+170,2025-01-23T18:27:29,2025-01-23T18:37:27,598,2793534,33883039612,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+171,2025-01-23T18:37:42,2025-01-23T18:47:23,581,3002259,36988655512,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+172,2025-01-23T18:47:29,2025-01-23T18:57:23,594,3011112,36838346280,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+173,2025-01-23T18:57:29,2025-01-23T19:03:09,340,1613162,19797691572,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+174,2025-01-23T19:03:51,2025-01-23T19:04:15,24,90140,1112482140,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+175,2025-01-23T19:04:31,2025-01-23T19:11:35,424,2195245,27086421168,,CH2 production run trig:production + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+176,2025-01-23T19:13:21,2025-01-23T19:15:41,140,124508,5980425920,,pedestal run,Unknown,,,,,auto,run has no trigger parameter
+177,2025-01-23T19:31:10,2025-01-23T19:35:57,287,4409,48893996,,CATCH cosmic run trig:CFT phi1xphi2,Unknown,,,,,auto,run has no trigger parameter
+178,2025-01-23T19:37:39,2025-01-24T09:03:05,48326,758927,8427244748,,CATCH cosmic run trig:CFT phi1xphi2,Unknown,,,,,auto,run has no trigger parameter
+185,2025-01-24T11:11:03,2025-01-24T11:12:58,115,308514,3603090428,,BeamxTOF trig:BeamxTOF/50,Unknown,,,,,auto,run has no trigger parameter
+186,2025-01-24T12:45:52,2025-01-24T12:55:49,597,2801114,32705183352,,BeamxTOF trig:BeamxTOF/50,Unknown,,,,,auto,run has no trigger parameter
+187,2025-01-24T12:57:03,2025-01-24T13:08:14,671,3008325,36772597984,,production trig:production only,Unknown,,,,,auto,run has no trigger parameter
+188,2025-01-24T13:08:36,2025-01-24T13:19:16,640,3003754,36392332576,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+189,2025-01-24T13:19:23,2025-01-24T13:31:12,709,3011369,36293243852,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+190,2025-01-24T13:31:19,2025-01-24T13:35:37,258,1167933,14212583324,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+191,2025-01-24T13:36:06,2025-01-24T13:46:22,616,3004954,36475032460,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+192,2025-01-24T13:46:29,2025-01-24T13:56:58,629,3009102,36459527536,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+193,2025-01-24T13:57:05,2025-01-24T14:07:24,619,3004195,36466849372,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+194,2025-01-24T14:07:31,2025-01-24T14:17:44,613,3004639,36478156048,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+195,2025-01-24T14:17:51,2025-01-24T14:28:00,609,3010417,36755020888,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+196,2025-01-24T14:28:07,2025-01-24T14:37:46,579,3003828,36917096976,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+197,2025-01-24T14:37:53,2025-01-24T14:47:31,578,3010759,36941612704,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+198,2025-01-24T14:47:37,2025-01-24T14:57:17,580,3010121,37014006284,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+199,2025-01-24T14:57:23,2025-01-24T15:07:00,577,3002145,36933490772,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+200,2025-01-24T15:07:07,2025-01-24T15:16:51,584,3007764,36907007504,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+201,2025-01-24T15:16:57,2025-01-24T15:17:21,24,75085,912798608,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+202,2025-01-24T15:17:40,2025-01-24T15:27:40,600,3005655,36553659152,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+203,2025-01-24T15:27:47,2025-01-24T15:28:29,42,166025,2017677924,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+204,2025-01-24T15:28:46,2025-01-24T15:36:09,443,2093584,25476179936,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+205,2025-01-24T15:36:21,2025-01-24T15:46:05,584,3011107,36847470900,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+206,2025-01-24T15:46:12,2025-01-24T15:46:23,11,17039,208454692,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+207,2025-01-24T15:46:37,2025-01-24T15:48:52,135,668405,8195401836,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+208,2025-01-24T15:49:04,2025-01-24T15:54:37,333,1705600,20857230264,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+209,2025-01-24T15:54:49,2025-01-24T16:03:19,510,2651145,32446619728,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+210,2025-01-24T16:03:38,2025-01-24T16:09:12,334,1661429,20185152852,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+211,2025-01-24T16:09:22,2025-01-24T16:14:15,293,1384772,16758031716,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
 212,2025-01-24T16:14:32,2025-01-24T16:14:47,15,0,0,,production trig:production only + BeamxTOF/2000,Junk,,,,,auto,0 events
-213,2025-01-24T16:15:23,2025-01-24T16:26:45,682,3011255,36474493824,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-214,2025-01-24T16:26:52,2025-01-24T16:27:54,62,288528,3528482220,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-215,2025-01-24T16:28:30,2025-01-24T16:30:45,135,657554,8036418584,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
+213,2025-01-24T16:15:23,2025-01-24T16:26:45,682,3011255,36474493824,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+214,2025-01-24T16:26:52,2025-01-24T16:27:54,62,288528,3528482220,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+215,2025-01-24T16:28:30,2025-01-24T16:30:45,135,657554,8036418584,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
 216,2025-01-24T16:31:00,2025-01-24T16:31:14,14,0,0,,production trig:production only + BeamxTOF/2000,Junk,,,,,auto,0 events
 217,2025-01-24T16:32:15,2025-01-24T16:32:28,13,0,0,,production trig:production only + BeamxTOF/2000,Junk,,,,,auto,0 events
-218,2025-01-24T16:37:44,2025-01-24T16:37:58,14,6909,72933028,,DAQ check,Test,,,,,auto,
-219,2025-01-24T16:40:10,2025-01-24T16:54:21,851,3005240,35963572508,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-220,2025-01-24T16:54:28,2025-01-24T17:06:13,705,2235034,26750357408,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-221,2025-01-24T17:07:03,2025-01-24T17:16:41,578,3004570,36884270172,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-222,2025-01-24T17:16:49,2025-01-24T17:17:00,11,18663,228692160,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-223,2025-01-24T17:17:13,2025-01-24T17:17:23,10,13601,167201088,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-224,2025-01-24T17:17:41,2025-01-24T17:27:21,580,3010189,37018139328,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-225,2025-01-24T17:27:29,2025-01-24T17:37:05,576,3005933,36813808368,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-226,2025-01-24T17:37:40,2025-01-24T18:10:39,1979,10007755,122003965476,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-227,2025-01-24T18:10:47,2025-01-24T18:15:58,311,1510660,18437678316,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-228,2025-01-24T18:16:34,2025-01-24T18:48:17,1903,10002210,122684483956,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-229,2025-01-24T18:48:25,2025-01-24T18:55:43,438,2240196,27436850880,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-230,2025-01-24T18:55:57,2025-01-24T19:28:09,1932,10003163,122137985180,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-231,2025-01-24T19:30:34,2025-01-24T19:32:41,127,111096,5330587524,,pedestal run,Pedestal,,,,,auto,
-232,2025-01-24T19:47:47,2025-01-24T19:55:54,487,7414,83346852,,CATCH cosmic run,Cosmic,,,,,auto,
+218,2025-01-24T16:37:44,2025-01-24T16:37:58,14,6909,72933028,,DAQ check,Unknown,,,,,auto,run has no trigger parameter
+219,2025-01-24T16:40:10,2025-01-24T16:54:21,851,3005240,35963572508,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+220,2025-01-24T16:54:28,2025-01-24T17:06:13,705,2235034,26750357408,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+221,2025-01-24T17:07:03,2025-01-24T17:16:41,578,3004570,36884270172,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+222,2025-01-24T17:16:49,2025-01-24T17:17:00,11,18663,228692160,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+223,2025-01-24T17:17:13,2025-01-24T17:17:23,10,13601,167201088,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+224,2025-01-24T17:17:41,2025-01-24T17:27:21,580,3010189,37018139328,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+225,2025-01-24T17:27:29,2025-01-24T17:37:05,576,3005933,36813808368,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+226,2025-01-24T17:37:40,2025-01-24T18:10:39,1979,10007755,122003965476,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+227,2025-01-24T18:10:47,2025-01-24T18:15:58,311,1510660,18437678316,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+228,2025-01-24T18:16:34,2025-01-24T18:48:17,1903,10002210,122684483956,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+229,2025-01-24T18:48:25,2025-01-24T18:55:43,438,2240196,27436850880,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+230,2025-01-24T18:55:57,2025-01-24T19:28:09,1932,10003163,122137985180,,production trig:production only + BeamxTOF/2000,Unknown,,,,,auto,run has no trigger parameter
+231,2025-01-24T19:30:34,2025-01-24T19:32:41,127,111096,5330587524,,pedestal run,Unknown,,,,,auto,run has no trigger parameter
+232,2025-01-24T19:47:47,2025-01-24T19:55:54,487,7414,83346852,,CATCH cosmic run,Unknown,,,,,auto,run has no trigger parameter
 233,2025-01-24T19:56:56,2025-01-24T19:57:24,28,0,0,,"trig test (main, mixed clock)",Junk,,,,,auto,0 events
-234,2025-01-24T20:03:21,2025-01-25T09:02:24,46743,73850,818377712,,CATCH cosmic run,Cosmic,,,,,auto,
+234,2025-01-24T20:03:21,2025-01-25T09:02:24,46743,73850,818377712,,CATCH cosmic run,Unknown,,,,,auto,run has no trigger parameter
 235,2025-01-25T09:30:34,2025-01-25T09:31:27,53,0,0,,DAQ test trig.:clock,Junk,,,,,auto,0 events
-236,2025-01-25T10:05:45,2025-01-25T10:06:08,23,15160,159862184,,DAQ test trig=clock,Test,,,,,auto,
-237,2025-01-25T10:08:45,2025-01-25T10:09:24,39,52137,622219716,,Detector check trig:production+BeamxTOF+clock10Hz,Test,,,,,auto,
-238,2025-01-25T10:09:36,2025-01-25T10:29:18,1182,3502448,41821127904,,Detector check trig:production+BeamxTOF+clock10Hz --> Production run,Unknown,,,,,auto,"title has ""->"""
-239,2025-01-25T10:30:15,2025-01-25T10:40:54,639,2856540,34595527208,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-240,2025-01-25T10:41:24,2025-01-25T11:06:08,1484,5763189,69713142340,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,"title says production, but not ""Lambda production"""
+236,2025-01-25T10:05:45,2025-01-25T10:06:08,23,15160,159862184,,DAQ test trig=clock,Unknown,,,,,auto,run has no trigger parameter
+237,2025-01-25T10:08:45,2025-01-25T10:09:24,39,52137,622219716,,Detector check trig:production+BeamxTOF+clock10Hz,Unknown,,,,,auto,run has no trigger parameter
+238,2025-01-25T10:09:36,2025-01-25T10:29:18,1182,3502448,41821127904,,Detector check trig:production+BeamxTOF+clock10Hz --> Production run,Unknown,,,,,auto,run has no trigger parameter
+239,2025-01-25T10:30:15,2025-01-25T10:40:54,639,2856540,34595527208,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,run has no trigger parameter
+240,2025-01-25T10:41:24,2025-01-25T11:06:08,1484,5763189,69713142340,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,run has no trigger parameter
 241,2025-01-25T11:08:08,2025-01-25T11:08:35,27,0,0,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Junk,,,,,auto,0 events
-242,2025-01-25T11:22:48,2025-01-25T11:23:12,24,126,1331204,,daq test,Test,,,,,auto,
-243,2025-01-25T11:25:43,2025-01-25T12:00:30,2087,8667401,104989248644,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-244,2025-01-25T12:00:44,2025-01-25T12:11:34,650,3299455,40588031600,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-245,2025-01-25T12:12:47,2025-01-25T12:20:03,436,1946161,23909928888,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-246,2025-01-25T12:20:14,2025-01-25T12:46:03,1549,7801505,95556832144,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-247,2025-01-25T12:46:12,2025-01-25T13:20:29,2057,10007389,122420933164,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,"title says production, but not ""Lambda production"""
-248,2025-01-25T13:20:35,2025-01-25T13:45:16,1481,7409189,90659290492,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,"title says production, but not ""Lambda production"""
+242,2025-01-25T11:22:48,2025-01-25T11:23:12,24,126,1331204,,daq test,Unknown,,,,,auto,run has no trigger parameter
+243,2025-01-25T11:25:43,2025-01-25T12:00:30,2087,8667401,104989248644,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,run has no trigger parameter
+244,2025-01-25T12:00:44,2025-01-25T12:11:34,650,3299455,40588031600,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,run has no trigger parameter
+245,2025-01-25T12:12:47,2025-01-25T12:20:03,436,1946161,23909928888,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,run has no trigger parameter
+246,2025-01-25T12:20:14,2025-01-25T12:46:03,1549,7801505,95556832144,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,run has no trigger parameter
+247,2025-01-25T12:46:12,2025-01-25T13:20:29,2057,10007389,122420933164,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,run has no trigger parameter
+248,2025-01-25T13:20:35,2025-01-25T13:45:16,1481,7409189,90659290492,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,run has no trigger parameter
 249,2025-01-25T13:45:48,2025-01-25T13:46:02,14,0,0,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Junk,,,,,auto,0 events
-250,2025-01-25T14:01:21,2025-01-25T14:01:38,17,52,546792,,daq test,Test,,,,,auto,
-251,2025-01-25T14:08:06,2025-01-25T14:12:40,274,1131497,13610975100,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,"title says production, but not ""Lambda production"""
+250,2025-01-25T14:01:21,2025-01-25T14:01:38,17,52,546792,,daq test,Unknown,,,,,auto,run has no trigger parameter
+251,2025-01-25T14:08:06,2025-01-25T14:12:40,274,1131497,13610975100,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,run has no trigger parameter
 252,2025-01-25T14:12:49,2025-01-25T14:13:15,26,0,0,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Junk,,,,,auto,0 events
 253,2025-01-25T14:13:26,2025-01-25T14:13:44,18,0,0,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Junk,,,,,auto,0 events
-254,2025-01-25T14:13:59,2025-01-25T14:21:20,441,1864216,22622702120,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,"title says production, but not ""Lambda production"""
+254,2025-01-25T14:13:59,2025-01-25T14:21:20,441,1864216,22622702120,,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,run has no trigger parameter
 255,2025-01-25T14:21:44,2025-01-25T14:25:38,234,1184455,14509614908,param/HYPS_main.txt,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,"title says production, but not ""Lambda production"""
 256,2025-01-25T14:26:50,2025-01-25T14:27:04,14,24484,299241364,param/HYPS_main.txt,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,"title says production, but not ""Lambda production"""
 257,2025-01-25T14:27:14,2025-01-25T14:38:14,660,3279879,40055652728,param/HYPS_main.txt,"CH2 production run, trig:production+BeamxTOF+clock10Hz",Unknown,,,,,auto,"title says production, but not ""Lambda production"""
@@ -430,10 +430,10 @@ run,start,stop,duration_s,events,data_size,trigger_param,title,data_type,filling
 598,2025-03-27T16:26:04,2025-03-27T16:31:10,306,279583,1413088480,param/TOFOR.txt,TOF check [Trig: TOFOR],Test,,,,,auto,
 611,2025-03-27T19:26:33,2025-03-27T19:27:27,54,42449,75060528,param/TOFOR.txt,TOF Cosmic [Trig: TOFOR] -> JUNK,Junk,,,,,auto,title: junk
 612,2025-03-27T19:28:33,2025-03-27T19:30:58,145,129776,229475708,param/TOFOR.txt,TOF Cosmic Vth=100mV [Trig: TOFOR] -> JUNK,Junk,,,,,auto,title: junk
-613,2025-03-27T19:34:08,2025-03-27T19:52:07,1079,1001263,1770465152,param/TOFOR.txt,TOF Cosmic Vth=100mV [Trig: TOFOR],Cosmic,,,,,auto,
-614,2025-03-28T11:20:33,2025-03-28T11:27:42,429,1002815,1772756404,param/TOFOR.txt,TOF Cosmic Vth=50mV [Trig: TOFOR],Cosmic,,,,,auto,
-615,2025-03-28T11:42:27,2025-03-28T12:03:36,1269,3001903,5306702096,param/TOFOR.txt,TOF Cosmic Vth=50mV [Trig: TOFOR],Cosmic,,,,,auto,
-616,2025-03-28T13:24:52,2025-03-28T13:58:54,2042,3000214,5303617928,param/TOFOR.txt,TOF Cosmic Vth=75mV [Trig: TOFOR],Cosmic,,,,,auto,
+613,2025-03-27T19:34:08,2025-03-27T19:52:07,1079,1001263,1770465152,param/TOFOR.txt,TOF Cosmic Vth=100mV [Trig: TOFOR],Unknown,,,,,auto,"title says cosmic, trigger is not BGO or CFT"
+614,2025-03-28T11:20:33,2025-03-28T11:27:42,429,1002815,1772756404,param/TOFOR.txt,TOF Cosmic Vth=50mV [Trig: TOFOR],Unknown,,,,,auto,"title says cosmic, trigger is not BGO or CFT"
+615,2025-03-28T11:42:27,2025-03-28T12:03:36,1269,3001903,5306702096,param/TOFOR.txt,TOF Cosmic Vth=50mV [Trig: TOFOR],Unknown,,,,,auto,"title says cosmic, trigger is not BGO or CFT"
+616,2025-03-28T13:24:52,2025-03-28T13:58:54,2042,3000214,5303617928,param/TOFOR.txt,TOF Cosmic Vth=75mV [Trig: TOFOR],Unknown,,,,,auto,"title says cosmic, trigger is not BGO or CFT"
 624,2025-03-28T16:59:39,2025-03-28T17:01:27,108,101186,123574220,param/Clock_PS.txt,DAQ study w/ vme01 node [Trig: CLK 1kHz],Test,,,,,auto,
 625,2025-03-28T17:02:04,2025-03-28T17:03:03,59,102168,124773340,param/Clock_PS.txt,DAQ study w/ vme01 node [Trig: CLK 2kHz],Test,,,,,auto,
 626,2025-03-28T17:03:23,2025-03-28T17:04:07,44,106457,130011076,param/Clock_PS.txt,DAQ study w/ vme01 node [Trig: CLK 3kHz],Test,,,,,auto,
@@ -965,10 +965,10 @@ run,start,stop,duration_s,events,data_size,trigger_param,title,data_type,filling
 1748,2025-04-29T15:42:41,2025-04-29T15:44:45,124,108021,5238012704,param/Clock_20250413.txt,TOF check [Trig: CLK 1kHz] compressor off Mag off,Test,,,,off,auto,
 1757,2025-04-29T19:09:22,2025-04-29T19:34:34,1512,999100,50137666016,param/HYPS_production_woL2_20250413.txt,TOF check [Trig: Production + T0 x TOF],Test,,,,,auto,
 1758,2025-04-29T19:35:20,2025-04-29T19:37:25,125,108228,5249669148,param/Clock_20250413.txt,Pedestal run [Trig: CLK 1kHz],Pedestal,,,,,auto,
-1759,2025-04-29T19:51:02,2025-04-29T22:59:34,11312,10000949,125459893916,param/TOFOR_20250429.txt,TOF cosmic run [Trig: TOFOR],Cosmic,,,,,auto,
-1760,2025-04-29T22:59:45,2025-04-30T02:07:45,11280,10000904,125500396108,param/TOFOR_20250429.txt,TOF cosmic run [Trig: TOFOR],Cosmic,,,,,auto,
-1761,2025-04-30T02:07:55,2025-04-30T05:15:23,11248,10001855,125572763892,param/TOFOR_20250429.txt,TOF cosmic run [Trig: TOFOR],Cosmic,,,,,auto,
-1762,2025-04-30T05:15:34,2025-04-30T13:01:55,27981,33404,419459544,param/TOFOR_20250429.txt,TOF cosmic run [Trig: TOFOR],Cosmic,,,,,auto,
+1759,2025-04-29T19:51:02,2025-04-29T22:59:34,11312,10000949,125459893916,param/TOFOR_20250429.txt,TOF cosmic run [Trig: TOFOR],Unknown,,,,,auto,"title says cosmic, trigger is not BGO or CFT"
+1760,2025-04-29T22:59:45,2025-04-30T02:07:45,11280,10000904,125500396108,param/TOFOR_20250429.txt,TOF cosmic run [Trig: TOFOR],Unknown,,,,,auto,"title says cosmic, trigger is not BGO or CFT"
+1761,2025-04-30T02:07:55,2025-04-30T05:15:23,11248,10001855,125572763892,param/TOFOR_20250429.txt,TOF cosmic run [Trig: TOFOR],Unknown,,,,,auto,"title says cosmic, trigger is not BGO or CFT"
+1762,2025-04-30T05:15:34,2025-04-30T13:01:55,27981,33404,419459544,param/TOFOR_20250429.txt,TOF cosmic run [Trig: TOFOR],Unknown,,,,,auto,"title says cosmic, trigger is not BGO or CFT"
 1768,2025-04-30T13:52:14,2025-04-30T17:53:24,14470,315298,4150109312,param/CFTphi1xphi2_20250429.txt,CATCH cosmic ray [Trig : phi1xphi2],Cosmic,,,,,auto,
 1770,2025-04-30T18:11:44,2025-05-01T16:12:07,79223,1499535,19775445036,param/CFTphi1xphi2_20250429.txt,CATCH cosmic ray [Trig : phi1xphi2],Cosmic,,,,,auto,
 1772,2025-05-01T16:13:33,2025-05-01T17:18:40,3907,82300,1069338480,param/CFTphi1xphi2_20250429.txt,CATCH cosmic ray [Trig : phi1xphi2],Cosmic,,,,,auto,
@@ -5339,7 +5339,7 @@ run,start,stop,duration_s,events,data_size,trigger_param,title,data_type,filling
 6898,2026-09-27T15:46:31,2026-09-27T15:47:44,73,122121,3322701016,param/CLK_1kHz.txt,RAYRAW test [Trig:TOFOR],Test,,,,,auto,
 6899,2026-09-27T15:48:00,2026-09-27T15:49:09,69,2564,69783684,param/CLK_1kHz.txt,RAYRAW test [Trig:TOFOR],Test,,,,,auto,
 6900,2026-09-27T15:49:38,2026-09-27T15:50:05,27,0,0,param/CLK_1kHz.txt,RAYRAW test [Trig:TOFOR],Junk,,,,,auto,0 events
-6903,2026-09-27T15:57:35,2026-09-28T10:56:41,68346,1058815,16618477688,param/CLK_1kHz.txt,cosmic run [Trig:CFTOR],Unknown,,,,,auto,"title says cosmic, trigger is clock"
+6903,2026-09-27T15:57:35,2026-09-28T10:56:41,68346,1058815,16618477688,param/CLK_1kHz.txt,cosmic run [Trig:CFTOR],Unknown,,,,,auto,"title says cosmic, trigger is not BGO or CFT"
 6907,2026-09-28T11:14:33,2026-09-28T11:16:30,117,30483,837105292,param/CLK_1kHz.txt,RAYRAW test new FW [Trig:TOFOR],Test,,,,,auto,
 6908,2026-09-28T11:18:31,2026-09-28T11:21:23,172,314800,8647085956,param/CLK_1kHz.txt,RAYRAW test new FW [Trig:TOFOR],Test,,,,,auto,
 6909,2026-09-28T11:22:28,2026-09-28T11:38:10,942,1829717,50291411208,param/CLK_1kHz.txt,RAYRAW test new FW [Trig:TOFOR],Test,,,,,auto,
@@ -5755,7 +5755,7 @@ run,start,stop,duration_s,events,data_size,trigger_param,title,data_type,filling
 7402,2026-10-26T08:21:17,2026-10-26T09:47:31,5174,10001689,164568373636,param/LambdaProduction_wCLK.txt,"Lambda production, C-mode, vertical [Trig: LambdaProduction_wCLK]",Production,,,,,auto,
 7403,2026-10-26T09:47:41,2026-10-26T10:04:26,1005,1917708,31543705436,param/LambdaProduction_wCLK.txt,"Lambda production, C-mode, vertical [Trig: LambdaProduction_wCLK]",Production,,,,,auto,
 7404,2026-10-26T10:08:33,2026-10-26T10:28:04,1171,1093775,53390945420,param/LambdaProduction_wCLK.txt,pedestal run [Trig: CLK 1kHz],Unknown,,,,,auto,"title says pedestal, trigger is not clock"
-7405,2026-10-26T10:32:12,2026-10-26T11:28:13,3361,51707,798421312,param/LambdaProduction_wCLK.txt,cosmic run [Trig: CFT],Unknown,,,,,auto,"title says cosmic, trigger is production"
+7405,2026-10-26T10:32:12,2026-10-26T11:28:13,3361,51707,798421312,param/LambdaProduction_wCLK.txt,cosmic run [Trig: CFT],Unknown,,,,,auto,"title says cosmic, trigger is not BGO or CFT"
 7418,2026-10-26T20:39:50,2026-10-26T22:05:21,5131,5407539,208849631952,param/LambdaProduction_wRAYRAW.txt,"Lambda production w/ rayraw, F-mode, pol: vertical [Trig: LambdaProduction_wRAYRAW]",Production,,,,,auto,
 7419,2026-10-26T22:05:37,2026-10-26T23:15:37,4200,5001335,193408204832,param/LambdaProduction_wRAYRAW.txt,"Lambda production w/ rayraw, F-mode, pol: vertical [Trig: LambdaProduction_wRAYRAW]",Production,,,,,auto,
 7420,2026-10-26T23:55:07,2026-10-27T01:07:00,4313,5002919,193387981360,param/LambdaProduction_wRAYRAW.txt,"Lambda production w/ rayraw, F-mode, pol: vertical [Trig: LambdaProduction_wRAYRAW]",Production,,,,,auto,
