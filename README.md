@@ -1,4 +1,28 @@
-# Run info
+# run-info
+
+This is a repository for generating the run information: a table that
+tells, for each DAQ run, what the run was taken for (production, cosmic,
+pedestal, ...) and under which conditions (filling mode, polarization,
+laser, magnet).
+
+The information is taken from the DAQ run summary. Only what is sure is
+decided by the scripts; the rest is marked `Unknown` and decided by a
+person. The table is used to select the runs for the analysis and to
+write the TOML files of `analysis-tools`.
+
+## Contents
+
+- [Inputs and outputs](#inputs-and-outputs)
+- [Scripts](#scripts)
+- [Which runs are in the run info](#which-runs-are-in-the-run-info)
+- [Columns of runinfo.csv](#columns-of-runinfocsv)
+- [How the data type is guessed](#how-the-data-type-is-guessed)
+- [Runs with data type Unknown](#runs-with-data-type-unknown)
+- [How laser and magnet are guessed](#how-laser-and-magnet-are-guessed)
+- [Files written by hand](#files-written-by-hand)
+- [Warnings](#warnings)
+
+## Inputs and outputs
 
 `generate_runinfo.py` makes `runinfo.csv`, a table with one line for each
 DAQ run taken with the recorder, from the DAQ run summary and four files
