@@ -5,11 +5,14 @@ runinfo.csv is read as it is: make it again with generate_runinfo.py after
 changing an input file.
 
 Examples:
-    ./list_runs.py -t Pedestal
-    ./list_runs.py -t Production -f A
-    ./list_runs.py -f H -r 7000 7999
-    ./list_runs.py -t Pedestal --laser off --magnet on
-    ./list_runs.py -t Junk --numbers      only the run numbers
+    ./list_runs.py --type Pedestal
+    ./list_runs.py --type Production --filling A --pol vertical
+    ./list_runs.py --filling H --run 7000 7999
+    ./list_runs.py --type Pedestal --laser off --magnet on
+    ./list_runs.py --type Junk --numbers      only the run numbers
+
+Capital and small letters of a value are not told apart: "--type junk"
+is "--type Junk".
 """
 
 import argparse
@@ -24,6 +27,21 @@ from module.runinfo import (DATA_TYPES, FILLING_MODES, ON_OFF,
 
 
 # _____________________________________________________________________________
+def any_case(values: tuple[str, ...]):
+    """Read a value of an option without telling capital and small letters.
+
+    Returns the value as it is written in `values`. A value that is not in
+    `values` is returned as it is; argparse then tells the choices.
+    """
+    def read(text: str) -> str:
+        for value in values:
+            if value.lower() == text.lower():
+                return value
+        return text
+    return read
+
+
+# _____________________________________________________________________________
 def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
@@ -31,20 +49,24 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
                         default=Path(__file__).resolve().parent / 'runinfo.csv',
                         help='run info to read (default: runinfo.csv next '
                              'to this script)')
-    parser.add_argument('-t', '--data-type', choices=DATA_TYPES, default=None,
-                        help='only the runs of this data type')
-    parser.add_argument('-f', '--filling', choices=FILLING_MODES,
-                        default=None,
+    parser.add_argument('--type', '-t', dest='data_type',
+                        type=any_case(DATA_TYPES), choices=DATA_TYPES,
+                        default=None, help='only the runs of this data type')
+    parser.add_argument('--filling', '-f', type=any_case(FILLING_MODES),
+                        choices=FILLING_MODES, default=None,
                         help='only the runs of this filling mode')
-    parser.add_argument('-p', '--polarization', choices=POLARIZATIONS,
+    parser.add_argument('--pol', '-p', dest='polarization',
+                        type=any_case(POLARIZATIONS), choices=POLARIZATIONS,
                         default=None,
                         help='only the runs of this laser polarization')
-    parser.add_argument('--laser', choices=ON_OFF, default=None,
+    parser.add_argument('--laser', type=any_case(ON_OFF), choices=ON_OFF,
+                        default=None,
                         help='only the runs whose laser is told on or off')
-    parser.add_argument('--magnet', choices=ON_OFF, default=None,
+    parser.add_argument('--magnet', type=any_case(ON_OFF), choices=ON_OFF,
+                        default=None,
                         help='only the runs whose magnet is told on or off')
-    parser.add_argument('-r', '--runs', type=int, nargs=2, default=None,
-                        metavar=('FIRST', 'LAST'),
+    parser.add_argument('--run', '-r', dest='runs', type=int, nargs=2,
+                        default=None, metavar=('FIRST', 'LAST'),
                         help='only the runs FIRST to LAST')
     parser.add_argument('--numbers', action='store_true',
                         help='print only the run numbers')

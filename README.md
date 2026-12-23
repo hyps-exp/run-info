@@ -84,9 +84,9 @@ What they share is in `module/runinfo.py`.
                              # and the number of runs of each range of
                              # override.toml
 ./generate_runinfo.py        # then make runinfo.csv
-./list_runs.py -t Pedestal --laser off
-./list_runs.py -t Production -f A -p vertical -r 7000 7999
-./list_runs.py -t Junk --numbers
+./list_runs.py --type Pedestal --laser off
+./list_runs.py --type Production --filling A --pol vertical --run 7000 7999
+./list_runs.py --type junk --numbers
 ```
 
 `check_inputs.py` and `generate_runinfo.py` print the number of runs of
@@ -96,8 +96,9 @@ warning tells runs to look at and does not stop anything. It is one short
 line with the number of runs, the first and the last of them;
 `./check_inputs.py -l` lists all of them.
 
-`list_runs.py` reads `runinfo.csv` as it is. Make it again with
-`generate_runinfo.py` after changing an input file.
+`list_runs.py` does not tell capital and small letters of a value apart:
+`--type junk` is `--type Junk`. It reads `runinfo.csv` as it is. Make it
+again with `generate_runinfo.py` after changing an input file.
 
 To try with a part of the runs, give the first and the last run with `-r`.
 The input files are still checked for all runs; only what is printed and

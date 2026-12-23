@@ -9,12 +9,15 @@ Add a line when a title is found that the rules get wrong, then change
 the rules until all lines pass.
 """
 
+import contextlib
 import csv
+import io
 import tempfile
 import tomllib
 import unittest
 from pathlib import Path
 
+import list_runs
 from module.runinfo import (CONFIG_DIR, InputError, Run, find_warnings,
                             format_warning, guess_from_title, load_all,
                             override_ranges, read_entries, unknown_runs,
@@ -691,6 +694,39 @@ class FileTest(unittest.TestCase):
         with self.assertRaisesRegex(InputError,
                                     '^runsummary.csv: not a file$'):
             load_all(self.dir)
+
+
+class ListRunsTest(unittest.TestCase):
+    def test_options(self):
+        # words as options; capital and small letters are not told apart
+        args = list_runs.parse_args(
+            ['--type', 'production', '--filling', 'a', '--pol', 'VERTICAL',
+             '--laser', 'ON', '--magnet', 'Off', '--run', '1', '5'])
+        self.assertEqual(
+            (args.data_type, args.filling, args.polarization, args.laser,
+             args.magnet, args.runs),
+            ('Production', 'A', 'vertical', 'on', 'off', [1, 5]))
+        args = list_runs.parse_args(['-t', 'Junk', '-f', 'H', '-p',
+                                     'horizontal', '-r', '2', '3'])
+        self.assertEqual(
+            (args.data_type, args.filling, args.polarization, args.runs),
+            ('Junk', 'H', 'horizontal', [2, 3]))
+        with self.assertRaises(SystemExit), \
+                contextlib.redirect_stderr(io.StringIO()):
+            list_runs.parse_args(['--type', 'prod'])
+
+    def test_print(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'runinfo.csv'
+            runs = {n: Run(n, START, STOP, 100, P, 'x', included=True)
+                    for n in (1, 2)}
+            runs[1].data_type, runs[2].data_type = 'Junk', 'Test'
+            write_run_info(path, runs)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(list_runs.main(
+                    ['-i', str(path), '--type', 'junk', '--numbers']), 0)
+            self.assertEqual(out.getvalue(), '1\n')
 
 
 if __name__ == '__main__':
