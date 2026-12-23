@@ -1,5 +1,5 @@
 # Periods of the accelerator filling mode.
-# How to write it is described in README.md.
+# How to write it is described in docs/config.md.
 # After editing, check it:  ./check_inputs.py
 #
 # Example:

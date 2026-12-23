@@ -1,5 +1,5 @@
 # Record of hardware changes.
-# How to write it is described in README.md.
+# How to write it is described in docs/config.md.
 # After editing, check it:  ./check_inputs.py
 #
 # `run` is the first run taken after the change.

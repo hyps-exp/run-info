@@ -17,7 +17,7 @@ Outputs:
                        config/override.toml
 
 The inputs are checked first. If one is wrong, nothing is written. How to
-write the four TOML files in config/ is described in README.md.
+write the four TOML files in config/ is described in docs/config.md.
 
 Examples:
     ./generate_runinfo.py

@@ -1,5 +1,5 @@
 # Corrections of runs. They win over what generate_runinfo.py guesses.
-# How to write it is described in README.md.
+# How to write it is described in docs/config.md.
 # After editing, check it:  ./check_inputs.py
 #
 # `run` is one run ("7123") or a range ("7400-7405": all runs from 7400 to

@@ -1,7 +1,8 @@
 """Read the inputs of the run info and work out the run info.
 
 Used by generate_runinfo.py and check_inputs.py. The files are described
-in README.md.
+in README.md, the rules in docs/guess.md, the files written by hand in
+docs/config.md.
 
 The parts, in the order they are used:
     1. read the run summary
@@ -354,7 +355,7 @@ def guess_data_type(run: Run) -> tuple[str, str]:
 # 3. Files written by hand: format
 #
 # FORMATS is the definition of the four files. read_entries()
-# checks a file against it. README.md describes the same in words.
+# checks a file against it. docs/config.md describes the same in words.
 # =============================================================================
 # A `run` value is always a text: ASCII digits and spaces only; 9 digits
 # are more than any run number.
