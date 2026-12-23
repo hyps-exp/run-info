@@ -149,12 +149,14 @@ GUESS = [
 
 SUMMARY_HEAD = ('Run Number,Start Time,Stop Time,Comment,Events,'
                 'Data Size (bytes),Trigger Param')
+START = '2026-01-01T00:00:00'
+STOP = '2026-01-01T00:00:30'
 
 
 class GuessTest(unittest.TestCase):
     def test_guess(self):
         for title, param, events, data_type, laser, magnet in GUESS:
-            run = Run(1, '2026-01-01T00:00:00', '', events, param, title)
+            run = Run(1, START, STOP, events, param, title)
             guess_from_title(run)
             with self.subTest(title=title):
                 self.assertEqual((run.data_type, run.laser, run.magnet),
@@ -166,24 +168,38 @@ class GuessTest(unittest.TestCase):
             ('2026-01-01T00:04:59', 499999, 'Junk'),
             ('2026-01-01T00:05:00', 100, 'Unknown'),
             ('2026-01-01T00:00:30', 500000, 'Unknown'),
-            ('', 499999, 'Junk'),           # no stop time
-            ('', 500000, 'Unknown'),
             # taken without the recorder: no number of events
             ('2026-01-01T00:04:59', None, 'Junk'),
             ('2026-01-01T00:05:00', None, 'Unknown'),
             ('2026-01-01T02:00:00', 0, 'Junk'),     # 0 events comes first
         ]
         for stop, events, data_type in cases:
-            run = Run(1, '2026-01-01T00:00:00', stop, events, P,
+            run = Run(1, START, stop, events, P,
                       'Lambda production -> JUNK')
             guess_from_title(run)
             with self.subTest(stop=stop, events=events):
                 self.assertEqual(run.data_type, data_type)
         self.assertEqual(run.note, '0 events')
-        run = Run(1, '2026-01-01T00:00:00', '2026-01-01T00:05:00', 100, P,
+        run = Run(1, START, '2026-01-01T00:05:00', 100, P,
                   'Lambda production -> JUNK')
         guess_from_title(run)
         self.assertEqual(run.note, 'title says junk, but the run is long')
+
+    def test_no_stop(self):
+        # (events, title, data type, note)
+        cases = [
+            (5000000, 'Lambda production', 'Unknown', 'run has no stop time'),
+            (100, 'Lambda production -> JUNK', 'Unknown',
+             'run has no stop time'),
+            (0, 'Lambda production', 'Junk', '0 events'),
+            # taken without the recorder: no number of events
+            (None, 'Lambda production', 'Unknown', 'run has no stop time'),
+        ]
+        for events, title, data_type, note in cases:
+            run = Run(1, START, '', events, P, title)
+            guess_from_title(run)
+            with self.subTest(events=events, title=title):
+                self.assertEqual((run.data_type, run.note), (data_type, note))
 
     def test_reason(self):
         cases = [
@@ -212,7 +228,7 @@ class GuessTest(unittest.TestCase):
             ('Lambda production', P, 5, ''),
         ]
         for title, param, events, note in cases:
-            run = Run(1, '2026-01-01T00:00:00', '', events, param, title)
+            run = Run(1, START, STOP, events, param, title)
             guess_from_title(run)
             with self.subTest(title=title):
                 self.assertEqual(run.note, note)

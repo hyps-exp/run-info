@@ -285,10 +285,12 @@ def guess_data_type(run: Run) -> tuple[str, str]:
     """
     if run.events == 0:
         return 'Junk', '0 events'
+    if not run.stop:
+        # the DAQ did not stop the run in the usual way
+        return 'Unknown', 'run has no stop time'
     if RE_JUNK_END.search(run.title):
-        duration = run.duration
         if run.events is not None and run.events >= LONG_JUNK_EVENTS \
-                or duration is not None and duration >= LONG_JUNK_SECONDS:
+                or run.duration >= LONG_JUNK_SECONDS:
             return 'Unknown', 'title says junk, but the run is long'
         return 'Junk', 'title: junk'
     if 'junk' in run.title.lower():

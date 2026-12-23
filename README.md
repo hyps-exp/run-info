@@ -92,21 +92,21 @@ mistake ("Pedetal", "Lamdba") is not found.
 
 ### Junk
 
-Junk is looked at first. A run is `Junk` if one of these is true, whatever
-else its title says.
+These are looked at in this order, before the rest of the title is read.
 
-- It has 0 events (note `0 events`).
-- "junk" is the last word of its title ("-> JUNK", "--> Junk", "]Junk")
-  and the run is short (note `title: junk`).
+1. A run with 0 events is `Junk` (note `0 events`).
+2. A run without stop time is `Unknown` (see Unknown).
+3. A run with "junk" as the last word of its title ("-> JUNK",
+   "--> Junk", "]Junk") is `Junk` if it is short (note `title: junk`).
 
 A run with "junk" as the last word of its title is `Unknown` if it has
 500000 events or more, or is 5 minutes or longer: it may hold good data.
-A run without stop time is judged by its events only. The two numbers are
-`LONG_JUNK_EVENTS` and `LONG_JUNK_SECONDS` in `module/runinfo.py`.
+The two numbers are `LONG_JUNK_EVENTS` and `LONG_JUNK_SECONDS` in
+`module/runinfo.py`.
 
 ### The other data types
 
-A run that is not junk gets its data type from the body of its title. The
+A run not decided above gets its data type from the body of its title. The
 body must have what the table asks for, and no word of another data type.
 
 | data type | the body has | and |
@@ -125,6 +125,8 @@ A run without trigger parameter (old runs) is not checked against it.
 A run that is not decided above is `Unknown`. The `note` column and
 `unknown_runs.toml` tell which of these was found:
 
+- no stop time: the DAQ did not stop the run in the usual way, whatever
+  the title says
 - "junk" as the last word of the title of a long run (see Junk)
 - "junk" in the title, but not as the last word ("-> JUNK?")
 - "->" in the title ("-> DAQ check", "->laser tuning"); what is added
@@ -178,6 +180,7 @@ The reasons are:
 
 | reason | see above |
 |---|---|
+| `run has no stop time` | Unknown |
 | `title says junk, but the run is long` | Junk |
 | `title has "junk", but not as the last word` | Unknown |
 | `title has "->"` | Unknown |
