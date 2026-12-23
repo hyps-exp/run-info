@@ -3,12 +3,12 @@
 # config/override.toml, such as
 #   { runs = [1234], data_type = "Production", note = "why" },
 #
-# 451 runs
+# 453 runs
 
 [[unknown]]
 run = 9
 reason = "title has words of more than one data type: Production, Test"
-title = "rate check w/production x (Beam x TOF)/1000"
+title = "rate check w/production + (Beam x TOF)/1000"
 trigger_param = ""
 events = 1006084
 
@@ -2813,6 +2813,13 @@ trigger_param = "param/2025July/LambdaProduction_CFT.txt"
 events = 254173
 
 [[unknown]]
+run = 2689
+reason = "run has no stop time"
+title = "Lambda production, C-mode, Pol=Vertical [Trig: Production_CFT]"
+trigger_param = ""
+events = 2777912
+
+[[unknown]]
 run = 2711
 reason = "title says production, but not \"Lambda production\""
 title = "Production run w/ Laser [Trig: CLK 1kHz]"
@@ -3084,6 +3091,13 @@ reason = "title has words of more than one data type: Production, Test"
 title = "[Laser current scan] Lambda Production, C-mode, Pol=Vertical [Trig: Lambda Production]"
 trigger_param = "param/LambdaProduction.txt"
 events = 2953102
+
+[[unknown]]
+run = 6466
+reason = "title says junk, but the run is long"
+title = "CATCH cosmic run w/o Magnet [Trig:CFTOR] -> JUNK"
+trigger_param = "param/CFT.txt"
+events = 10007362
 
 [[unknown]]
 run = 6903
