@@ -9,6 +9,7 @@ Add a line when a title is found that the rules get wrong, then change
 the rules until all lines pass.
 """
 
+import csv
 import tempfile
 import tomllib
 import unittest
@@ -16,7 +17,8 @@ from pathlib import Path
 
 from module.runinfo import (CONFIG_DIR, InputError, Run, find_warnings,
                             format_warning, guess_from_title, load_all,
-                            read_entries, unknown_runs, write_unknown_runs)
+                            read_entries, unknown_runs, write_run_info,
+                            write_unknown_runs)
 
 P = 'param/LambdaProduction_wCLK.txt'
 CLK = 'param/CLK_1kHz.txt'
@@ -145,7 +147,8 @@ GUESS = [
      100, 'Brems', '', 'off'),
 ]
 
-SUMMARY_HEAD = 'Run Number,Start Time,Stop Time,Comment,Events,Trigger Param'
+SUMMARY_HEAD = ('Run Number,Start Time,Stop Time,Comment,Events,'
+                'Data Size (bytes),Trigger Param')
 
 
 class GuessTest(unittest.TestCase):
@@ -223,20 +226,21 @@ class FileTest(unittest.TestCase):
         for n in range(1, 21):
             rows.append(f'{n},2026-01/01-00:{n:02}:00,2026-01/01-00:{n:02}:30,'
                         f'Lambda production A-mode vertical,{1000 * n},'
-                        'param/LambdaProduction.txt')
-        rows.append('21,2026-01/01-01:00:00,,no recorder,,')
-        (self.dir / 'runsummary.csv').write_text('\n'.join(rows) + '\n')
+                        f'{7 * n},param/LambdaProduction.txt')
+        rows.append('21,2026-01/01-01:00:00,,no recorder,,,')
+        self.summary = '\n'.join(rows) + '\n'
+        self.write('runsummary.csv', self.summary)
 
     def tearDown(self):
         self.tmp.cleanup()
 
     def write(self, name, text):
-        """Write runsummary.csv, or a file written by hand in config/."""
+        """Write an input file; a file written by hand goes to config/."""
         path = self.dir / name
         if name.endswith('.toml'):
             path = self.dir / CONFIG_DIR / name
             path.parent.mkdir(exist_ok=True)
-        path.write_text(text)
+        path.write_text(text, encoding='utf-8')
 
     def test_right_files(self):
         self.write('filling.toml', 'filling = [\n'
@@ -269,6 +273,18 @@ class FileTest(unittest.TestCase):
         self.assertTrue(runs[21].included)
         self.assertEqual(runs[1].duration, 30)
         self.assertIsNone(runs[21].duration)
+        self.assertEqual((runs[2].events, runs[2].data_size), (2000, 14))
+        self.assertEqual((runs[21].events, runs[21].data_size), (None, None))
+        path = self.dir / 'runinfo.csv'
+        self.assertEqual(write_run_info(path, runs), 20)
+        with open(path, newline='') as f:
+            reader = csv.DictReader(f)
+            rows = {row['run']: row for row in reader}
+        self.assertEqual(reader.fieldnames[4:6], ['events', 'data_size'])
+        self.assertEqual((rows['2']['events'], rows['2']['data_size']),
+                         ('2000', '14'))
+        self.assertEqual((rows['21']['events'], rows['21']['data_size']),
+                         ('', ''))
 
     def test_wrong_files(self):
         wrong = [
@@ -339,22 +355,24 @@ class FileTest(unittest.TestCase):
                 self.assertEqual(load_all(self.dir)[0][3].note, note)
 
     def test_wrong_summary(self):
-        good = (self.dir / 'runsummary.csv').read_text()
+        good = self.summary
         wrong = [
             good + '22,2026-01/01-02:00:00\n',             # cut off
-            good + '22,2026-01/01-02:00:00,,"x,5,\n',       # open quote
-            good + '22,2026-01/01-02:00:00,,x,5,p,extra\n',
+            good + '22,2026-01/01-02:00:00,,"x,5,9,\n',     # open quote
+            good + '22,2026-01/01-02:00:00,,x,5,9,p,extra\n',
             # a quote in the wrong place, with the right number of fields
-            good + '22,2026-01/01-02:00:00,,"x"y,5,p\n',
-            good + '20,2026-01/01-02:00:00,,x,5,p\n',       # twice
-            good + '22,,,x,5,p\n',                          # no start
-            good + '22,2026-01/01-02:00:00,,x,many,p\n',
+            good + '22,2026-01/01-02:00:00,,"x"y,5,9,p\n',
+            good + '20,2026-01/01-02:00:00,,x,5,9,p\n',     # twice
+            good + '22,,,x,5,9,p\n',                        # no start
+            good + '22,2026-01/01-02:00:00,,x,many,9,p\n',
+            good + '22,2026-01/01-02:00:00,,x,5,,p\n',      # no data size
+            good + '22,2026-01/01-02:00:00,,x,,9,p\n',      # no events
             good.replace('Events', 'Event'),
         ]
         for text in wrong:
             self.write('runsummary.csv', text)
             with self.subTest(text=text[-40:]):
-                with self.assertRaises(InputError):
+                with self.assertRaisesRegex(InputError, '^runsummary.csv: '):
                     load_all(self.dir)
         (self.dir / 'runsummary.csv').write_bytes(
             b'\xef\xbb\xbf' + good.encode())

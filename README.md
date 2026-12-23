@@ -66,7 +66,8 @@ Junk runs stay in the table with `data_type = Junk`.
 | `run` | run number |
 | `start`, `stop` | time, such as `2026-12-09T05:39:38` (`stop` can be empty) |
 | `duration_s` | length of the run in seconds (empty if no `stop`) |
-| `events` | number of events |
+| `events` | number of events (empty for a run taken without the recorder) |
+| `data_size` | `Data Size (bytes)` of the run summary (empty when `events` is empty) |
 | `trigger_param` | trigger parameter file, as in the run summary |
 | `title` | `Comment` of the run summary |
 | `data_type` | `Production`, `Cosmic`, `Pedestal`, `Calibration`, `Brems`, `Test`, `Junk` or `Unknown` |

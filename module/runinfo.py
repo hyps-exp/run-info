@@ -34,11 +34,11 @@ CONFIG_DIR = 'config'
 LONG_JUNK_EVENTS = 500_000
 LONG_JUNK_SECONDS = 300
 SUMMARY_COLUMNS = ('Run Number', 'Start Time', 'Stop Time', 'Comment',
-                   'Events', 'Trigger Param')
+                   'Events', 'Data Size (bytes)', 'Trigger Param')
 OUTPUT_COLUMNS = ('run', 'start', 'stop', 'duration_s', 'events',
-                  'trigger_param', 'title', 'data_type', 'filling',
-                  'polarization', 'laser', 'magnet', 'data_type_source',
-                  'note')
+                  'data_size', 'trigger_param', 'title', 'data_type',
+                  'filling', 'polarization', 'laser', 'magnet',
+                  'data_type_source', 'note')
 
 
 class InputError(Exception):
@@ -53,6 +53,7 @@ class Run:
     events: Optional[int]       # None: taken without the recorder
     trigger_param: str
     title: str
+    data_size: Optional[int] = None     # bytes; None as for events
     data_type: str = 'Unknown'
     data_type_source: str = 'auto'
     filling: str = ''
@@ -113,8 +114,13 @@ def read_run_summary(path: Path) -> dict[int, Run]:
             number = int(row['Run Number'])
             events_text = row['Events'].strip()
             events = int(events_text) if events_text else None
+            size_text = row['Data Size (bytes)'].strip()
+            data_size = int(size_text) if size_text else None
         except ValueError as e:
             raise InputError(f'{path.name}: line {len(runs) + 2}: {e}')
+        if (events is None) != (data_size is None):
+            raise InputError(f'{path.name}: run {number}: only one of Events '
+                             'and Data Size (bytes) is given')
         if number in runs:
             raise InputError(f'{path.name}: run {number} appears twice')
         start = to_iso_time(row['Start Time'], number)
@@ -127,6 +133,7 @@ def read_run_summary(path: Path) -> dict[int, Run]:
             events=events,
             trigger_param=row['Trigger Param'].strip(),
             title=' '.join(row['Comment'].split()),
+            data_size=data_size,
             included=events is not None)
     if not runs:
         raise InputError(f'{path.name}: no run')
@@ -659,6 +666,7 @@ def write_run_info(path: Path, runs: dict[int, Run]) -> int:
     rows = [(r.number, r.start, r.stop,
              '' if r.duration is None else r.duration,
              '' if r.events is None else r.events,
+             '' if r.data_size is None else r.data_size,
              r.trigger_param, r.title, r.data_type, r.filling,
              r.polarization, r.laser, r.magnet, r.data_type_source, r.note)
             for r in runs.values() if r.included]
