@@ -12,6 +12,7 @@ write the TOML files of `analysis-tools`.
 
 ## Contents
 
+- [Requirements](#requirements)
 - [Installation](#installation)
 - [Inputs and outputs](#inputs-and-outputs)
 - [Scripts](#scripts)
@@ -26,9 +27,17 @@ Other documents:
 - [docs/config.md](docs/config.md): how the four files in `config` are
   written
 
-## Installation
+## Requirements
 
-Python 3.11 or later is needed. No package has to be installed.
+Python 3.11 or later. No package has to be installed.
+
+Tested environments:
+
+| OS | Python |
+|---|---|
+| macOS 27.2 | 3.15.3 |
+
+## Installation
 
 ```
 git clone https://github.com/hyps-exp/run-info.git
