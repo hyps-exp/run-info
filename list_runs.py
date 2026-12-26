@@ -15,10 +15,15 @@ Capital and small letters of a value are not told apart: "--type junk"
 is "--type Junk".
 """
 
+import sys
+
+if sys.version_info < (3, 11):      # before the imports that need it
+    sys.exit('error: Python 3.11 or later is needed (this is '
+             f'{sys.version_info.major}.{sys.version_info.minor})')
+
 import argparse
 import csv
 import os
-import sys
 from pathlib import Path
 from typing import Optional
 

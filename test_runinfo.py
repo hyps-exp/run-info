@@ -9,6 +9,12 @@ Add a line when a title is found that the rules get wrong, then change
 the rules until all lines pass.
 """
 
+import sys
+
+if sys.version_info < (3, 11):      # before the imports that need it
+    sys.exit('error: Python 3.11 or later is needed (this is '
+             f'{sys.version_info.major}.{sys.version_info.minor})')
+
 import contextlib
 import csv
 import io

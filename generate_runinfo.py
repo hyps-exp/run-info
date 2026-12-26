@@ -25,8 +25,13 @@ Examples:
                                           unknown_runs_7000-7100.toml
 """
 
-import argparse
 import sys
+
+if sys.version_info < (3, 11):      # before the imports that need it
+    sys.exit('error: Python 3.11 or later is needed (this is '
+             f'{sys.version_info.major}.{sys.version_info.minor})')
+
+import argparse
 from pathlib import Path
 from typing import Optional
 
